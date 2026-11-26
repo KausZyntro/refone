@@ -13,8 +13,36 @@ import ReelsSection from "@/components/home/ReelsSection";
 import { blogService } from "@/services/blogService";
 
 export const metadata: Metadata = {
+  title: "Buy Refurbished iPhone India | 100% Certified SUPER Grade | Refone",
+  description:
+    "Buy certified refurbished iPhones in India at up to 70% off the retail price. Every phone features 90%+ battery health, 52-point inspection, 12-month warranty & 7-day replacement. Shop now!",
+  keywords: [
+    "buy refurbished iPhone India",
+    "certified refurbished iPhone",
+    "SUPER grade refurbished iPhone",
+    "refurbished iPhone with warranty India",
+    "refurbished iPhone 13",
+    "refurbished iPhone 14",
+    "refurbished iPhone 15",
+    "best refurbished iPhone store India",
+  ],
   alternates: {
     canonical: "/",
+  },
+  openGraph: {
+    title: "Buy Refurbished iPhone India | 100% Certified SUPER Grade | Refone",
+    description:
+      "Buy certified refurbished iPhones in India at up to 70% off the retail price. Every phone features 90%+ battery health, 52-point inspection, 12-month warranty & 7-day replacement. Shop now!",
+    url: "https://refone.co.in/",
+    siteName: "Refone",
+    type: "website",
+    locale: "en_IN",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Buy Refurbished iPhone India | 100% Certified SUPER Grade | Refone",
+    description:
+      "Buy certified refurbished iPhones across India from Refone. 52-point check, 90%+ battery, 12-month warranty & 7-day replacement.",
   },
 };
 
