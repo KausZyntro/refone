@@ -2,6 +2,16 @@ import Link from "next/link";
 import styles from "./HomePageSeoData.module.css";
 import { faqs } from "@/data/faqs";
 
+const siteBaseUrl = (
+  process.env.NEXT_PUBLIC_BASE_URL || "https://refone.co.in"
+).replace(/\/+$/, "");
+
+const underFiftyThousandUrl = `${siteBaseUrl}/blog/best-iphone-under-50000-india`;
+const underThirtyThousandUrl = `${siteBaseUrl}/blog/best-refurbished-iphone-under-30000-in-india`;
+
+const howrahStoreUrl =
+  "https://www.google.com/search?sca_esv=912f7c93a37788d4&hl=en-GB&authuser=0&sxsrf=AKL5yDiR7tKr1eXj4dj6VqiNcx4BCyJPug:1795677434897&kgmid=/g/11zz69j7z6&q=Refone&shem=dlvs1,epsd1,esd2e,ltae,rimspwouoe,sdpie&shndl=30&source=sh/x/loc/uni/m1/1&kgs=740020a700a1e27e&utm_source=dlvs1,epsd1,esd2e,ltae,rimspwouoe,sdpie,sh/x/loc/uni/m1/1";
+
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -35,6 +45,29 @@ const businessSchema = {
       sameAs: ["https://www.instagram.com/refone.co.in/"],
     },
     {
+      "@type": "WebSite",
+      "@id": "https://refone.co.in/#website",
+      url: "https://refone.co.in/",
+      name: "Refone",
+      inLanguage: "en-IN",
+      publisher: { "@id": "https://refone.co.in/#organization" },
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://refone.co.in/#webpage",
+      url: "https://refone.co.in/",
+      name: "Buy Refurbished iPhone India | 100% Certified SUPER Grade | Refone",
+      description:
+        "Buy certified refurbished iPhones in India at up to 70% off the retail price, with 90%+ battery health, a 52-point inspection, 12-month warranty and 7-day replacement.",
+      isPartOf: { "@id": "https://refone.co.in/#website" },
+      publisher: { "@id": "https://refone.co.in/#organization" },
+      inLanguage: "en-IN",
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: "https://refone.co.in/logo-original.png",
+      },
+    },
+    {
       "@type": "ElectronicsStore",
       "@id": "https://refone.co.in/#localbusiness-varanasi",
       name: "Refone Head Office, Varanasi",
@@ -64,6 +97,7 @@ const businessSchema = {
       "@id": "https://refone.co.in/#localbusiness-howrah",
       name: "Refone Store, Howrah, Kolkata",
       url: "https://refone.co.in/",
+      hasMap: howrahStoreUrl,
       image: "https://refone.co.in/logo-original.png",
       telephone: "+91-7044410051",
       priceRange: "₹15000 - ₹90000",
@@ -115,7 +149,16 @@ export default function HomePageSeoData() {
             <p>
               Refone is a certified refurbished iPhone specialist headquartered
               in <strong>Varanasi, Uttar Pradesh</strong>, with a physical store
-              in <strong>Howrah, Kolkata</strong>, serving customers across{" "}
+              in{" "}
+              <a
+                href={howrahStoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.link}
+              >
+                <strong>Howrah, Kolkata</strong>
+              </a>
+              , serving customers across{" "}
               <strong>Pan-India</strong>. Our goal is simple:
               make genuine Apple iPhones accessible across India without
               compromising on quality.
@@ -229,7 +272,10 @@ export default function HomePageSeoData() {
                     <th scope="row">iPhone 13</th>
                     <td>Best value pick, smooth A15 Bionic performance</td>
                     <td>
-                      <Link href="/allProduct" className={styles.link}>
+                      <Link
+                        href="/products/refurbished-iphone-13"
+                        className={styles.link}
+                      >
                         Check Price
                       </Link>
                     </td>
@@ -241,7 +287,10 @@ export default function HomePageSeoData() {
                       camera
                     </td>
                     <td>
-                      <Link href="/allProduct" className={styles.link}>
+                      <Link
+                        href="/products/refurbished-iphone-14"
+                        className={styles.link}
+                      >
                         Check Price
                       </Link>
                     </td>
@@ -250,7 +299,10 @@ export default function HomePageSeoData() {
                     <th scope="row">iPhone 15</th>
                     <td>Dynamic Island, USB-C and a high-resolution camera</td>
                     <td>
-                      <Link href="/allProduct" className={styles.link}>
+                      <Link
+                        href="/products/refurbished-iphone-15"
+                        className={styles.link}
+                      >
                         Check Price
                       </Link>
                     </td>
@@ -259,7 +311,10 @@ export default function HomePageSeoData() {
                     <th scope="row">iPhone 15 Pro</th>
                     <td>Power users and creators</td>
                     <td>
-                      <Link href="/allProduct" className={styles.link}>
+                      <Link
+                        href="/products/refurbished-iphone-15-pro"
+                        className={styles.link}
+                      >
                         Check Price
                       </Link>
                     </td>
@@ -278,18 +333,15 @@ export default function HomePageSeoData() {
 
             <p>
               <strong>Shop by budget:</strong>{" "}
-              <Link href="/allProduct" className={styles.link}>
+              <a href={underFiftyThousandUrl} className={styles.link}>
                 Refurbished iPhones under ₹50,000
-              </Link>
+              </a>
               ,{" "}
-              <Link href="/allProduct" className={styles.link}>
+              <a href={underThirtyThousandUrl} className={styles.link}>
                 Refurbished iPhones under ₹30,000
-              </Link>
+              </a>
               ,{" "}
-              <Link href="/allProduct" className={styles.link}>
-                Pro and Pro Max models
-              </Link>
-              .
+              Pro and Pro Max models.
             </p>
 
             <h2 className={styles.subHeading}>
@@ -362,9 +414,16 @@ export default function HomePageSeoData() {
                 221002
               </li>
               <li>
-                <strong>Store, Howrah (Kolkata):</strong> Ground Floor,
-                Gagananchal Apartment, Dr Abani Dutta Rd, Babudanga, Pilkhana,
-                Salkia, Howrah, West Bengal 711106
+                <strong>Store, Howrah (Kolkata):</strong>{" "}
+                <a
+                  href={howrahStoreUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.link}
+                >
+                  Ground Floor, Gagananchal Apartment, Dr Abani Dutta Rd,
+                  Babudanga, Pilkhana, Salkia, Howrah, West Bengal 711106
+                </a>
               </li>
               <li>
                 <strong>Pan-India delivery:</strong> Delhi, Mumbai, Bengaluru,

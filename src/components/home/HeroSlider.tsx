@@ -64,7 +64,7 @@ const HeroSlider = () => {
             <Link href="/allProduct" className="discount-banner-slide">
               <Image
                 src="/discounted.webp"
-                alt="Discount Banner"
+                alt="Refurbished iPhones at up to 70% off in India — Refone sale banner"
                 width={1600}
                 height={566}
                 sizes={HERO_DESKTOP_SIZES}
@@ -74,7 +74,7 @@ const HeroSlider = () => {
               />
               <Image
                 src="/discounted-mobile.webp"
-                alt="Discount Banner"
+                alt="Refurbished iPhones at up to 70% off in India — Refone sale banner"
                 width={800}
                 height={649}
                 sizes={HERO_MOBILE_SIZES}
@@ -89,7 +89,7 @@ const HeroSlider = () => {
           <Link href="/allProduct" className="deals-banner-slide">
             <Image
               src="/deals.webp"
-              alt="Premium Phones"
+              alt="Certified refurbished iPhone deals at Refone India"
               width={1360}
               height={480}
               sizes={HERO_DESKTOP_SIZES}
@@ -99,7 +99,7 @@ const HeroSlider = () => {
             />
             <Image
               src="/deals-mobile.webp"
-              alt="Premium Phones"
+              alt="Certified refurbished iPhone deals at Refone India"
               width={370}
               height={300}
               sizes={HERO_MOBILE_SIZES}
@@ -114,7 +114,7 @@ const HeroSlider = () => {
             <Link href="/exchange-phone" className="sell-banner-slide">
               <Image
                 src="/sell.webp"
-                alt="Sell Banner"
+                alt="Sell or exchange your old phone online in India with Refone"
                 width={1600}
                 height={565}
                 sizes={HERO_DESKTOP_SIZES}
@@ -124,7 +124,7 @@ const HeroSlider = () => {
               />
               <Image
                 src="/sell-mobile.webp"
-                alt="Sell Banner"
+                alt="Sell or exchange your old phone online in India with Refone"
                 width={555}
                 height={450}
                 sizes={HERO_MOBILE_SIZES}

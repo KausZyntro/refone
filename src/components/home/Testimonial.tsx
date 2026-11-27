@@ -73,7 +73,7 @@ const Testimonial = () => {
                   height={48}
                   sizes="48px"
                 />
-                <h4>{item.name}</h4>
+                <h3>{item.name}</h3>
               </div>
               <p className="testimonial-text">{item.text}</p>
             </div>

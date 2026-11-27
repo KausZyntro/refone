@@ -73,7 +73,7 @@ const FAQSection = () => {
           <div className="faq-image-container">
             <Image
               src="/faq_hero.webp"
-              alt="FAQ Illustration"
+              alt="Inspected refurbished iPhone shown next to the Refone FAQ list"
               width={900}
               height={806}
               sizes="(max-width: 1023px) 1px, (max-width: 1200px) 320px, 400px"

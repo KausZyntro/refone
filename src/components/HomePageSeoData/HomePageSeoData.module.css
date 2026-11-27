@@ -51,6 +51,10 @@
   text-decoration: underline;
 }
 
+.content a strong {
+  color: inherit;
+}
+
 .list {
   margin: 0 0 18px;
   padding-left: 22px;

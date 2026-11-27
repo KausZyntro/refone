@@ -29,6 +29,17 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     title: "Buy Refurbished iPhone India | 100% Certified SUPER Grade | Refone",
     description:
@@ -37,12 +48,21 @@ export const metadata: Metadata = {
     siteName: "Refone",
     type: "website",
     locale: "en_IN",
+    images: [
+      {
+        url: "/logo-original.png",
+        width: 1800,
+        height: 900,
+        alt: "Refone — certified SUPER Grade refurbished iPhones in India",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Buy Refurbished iPhone India | 100% Certified SUPER Grade | Refone",
     description:
       "Buy certified refurbished iPhones across India from Refone. 52-point check, 90%+ battery, 12-month warranty & 7-day replacement.",
+    images: ["/logo-original.png"],
   },
 };
 
@@ -55,7 +75,7 @@ async function RecentArticles() {
 
 export default function Home() {
   return (
-    <div>
+    <main>
       <HeroSlider />
       <PhoneDetail />
       {/* <ProductSlider products={products} /> */}
@@ -72,6 +92,6 @@ export default function Home() {
       <AppLink />
       <HomePageSeoData />
       {/* <ExchangePopup /> */}
-    </div>
+    </main>
   );
 }
