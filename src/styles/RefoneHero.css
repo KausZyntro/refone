@@ -1,7 +1,7 @@
 .refone-hero-container {
   background: linear-gradient(135deg, #eef7ff 0%, #ffffff 100%);
   padding: 60px 20px;
-  margin-top: 100px; /* Adjusted for navbar */
+  margin-top: 140px; /* Adjusted for navbar + menu bar */
   border-radius: 20px;
   max-width: 1300px;
   margin-left: auto;

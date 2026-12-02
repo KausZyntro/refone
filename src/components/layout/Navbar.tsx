@@ -3,7 +3,7 @@ import React, { useEffect, useState, useCallback } from 'react'
 import dynamic from 'next/dynamic';
 import "@/styles/Navbar.css";
 
-import { FiSearch, FiMenu, FiX } from "react-icons/fi";
+import { FiSearch, FiMenu, FiX, FiChevronDown } from "react-icons/fi";
 import Image from 'next/image';
 import MobileMenu from './MobileMenu';
 import LocationPicker from './LocationPicker';
@@ -32,8 +32,34 @@ import { FaCheckCircle, FaHistory, FaShieldAlt } from "react-icons/fa";
 const SEARCH_HISTORY_KEY = 'recent_searches';
 const MAX_HISTORY = 5;
 
+const navMenuGroups = [
+  {
+    label: "About Us",
+    items: [
+      { label: "Our Story", href: "/our-story" },
+      { label: "Careers", href: "/careers" },
+    ],
+  },
+  {
+    label: "Help & Support",
+    items: [
+      { label: "FAQ", href: "/faq" },
+      { label: "Replacement Policy", href: "/return-policy" },
+    ],
+  },
+  {
+    label: "More Info",
+    items: [
+      { label: "Privacy Policy", href: "/privacy-policy" },
+      { label: "Warranty Info", href: "/warranty-info" },
+      { label: "Terms & Conditions", href: "/terms-conditions" },
+    ],
+  },
+];
+
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuGroup, setMenuGroup] = useState<string | null>(null);
   const [locationOpen, setLocationOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   // const [authOpen, setAuthOpen] = useState(false);
@@ -66,6 +92,7 @@ const Navbar = () => {
   // Close the header menu after navigating to a new page.
   useEffect(() => {
     setMenuOpen(false);
+    setMenuGroup(null);
   }, [pathname]);
 
   // Name can be empty for accounts created with a phone number only, so fall
@@ -376,6 +403,9 @@ const handleCitySelect = (selectedCity: string) => {
       if (!(event.target as HTMLElement).closest('.account-nav-item')) {
         setProfileOpen(false);
       }
+      if (!(event.target as HTMLElement).closest('.nav-menu')) {
+        setMenuGroup(null);
+      }
     };
     document.addEventListener('click', handleClickOutside);
     return () => document.removeEventListener('click', handleClickOutside);
@@ -541,7 +571,56 @@ const handleCitySelect = (selectedCity: string) => {
           </div>
         </div>
 
-
+        <nav className="nav-menu" aria-label="Site sections">
+          <div className="nav-menu-wrapper">
+            <Link href="/" className="nav-menu-trigger nav-menu-home">
+              Home
+            </Link>
+            {navMenuGroups.map((group) => (
+              <div
+                key={group.label}
+                className={`nav-menu-group ${menuGroup === group.label ? "open" : ""}`}
+                onMouseEnter={() => setMenuGroup(group.label)}
+                onMouseLeave={() => setMenuGroup(null)}
+              >
+                <button
+                  type="button"
+                  className="nav-menu-trigger"
+                  aria-haspopup="true"
+                  aria-expanded={menuGroup === group.label}
+                  onClick={() => setMenuGroup(group.label)}
+                >
+                  {group.label}
+                  <FiChevronDown size={14} className="nav-menu-caret" />
+                </button>
+                <div className="nav-menu-dropdown">
+                  {group.items.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="nav-menu-link"
+                      onClick={() => setMenuGroup(null)}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ))}
+            <Link
+              href="/warranty-check"
+              className="nav-menu-trigger nav-menu-home"
+            >
+              Warranty Check
+            </Link>
+            <Link href="/blog" className="nav-menu-trigger nav-menu-home">
+              Blog
+            </Link>
+            <Link href="/contact-us" className="nav-menu-trigger nav-menu-home">
+              Contact Us
+            </Link>
+          </div>
+        </nav>
       </div>
 
       <MobileMenu

@@ -14,6 +14,13 @@ import {
   FaPhoneAlt,
   FaUser,
   FaBoxOpen,
+  FaBookOpen,
+  FaBriefcase,
+  FaQrcode,
+  FaUndoAlt,
+  FaLock,
+  FaShieldAlt,
+  FaFileContract,
 } from "react-icons/fa";
 
 export type MobileMenuProps = {
@@ -34,8 +41,15 @@ const navLinks = [
   { label: "Sell / Buyback", href: "/buyback-request", icon: FaRupeeSign },
   { label: "Blog", href: "/blog", icon: FaBlog },
   { label: "About Us", href: "/about-us", icon: FaInfoCircle },
+  { label: "Our Story", href: "/our-story", icon: FaBookOpen },
+  { label: "Careers", href: "/careers", icon: FaBriefcase },
   { label: "FAQ", href: "/faq", icon: FaQuestionCircle },
+  { label: "Replacement Policy", href: "/return-policy", icon: FaUndoAlt },
   { label: "Contact Us", href: "/contact-us", icon: FaPhoneAlt },
+  { label: "Privacy Policy", href: "/privacy-policy", icon: FaLock },
+  { label: "Warranty Info", href: "/warranty-info", icon: FaShieldAlt },
+  { label: "Warranty Check", href: "/warranty-check", icon: FaQrcode },
+  { label: "Terms & Conditions", href: "/terms-conditions", icon: FaFileContract },
 ];
 
 const MobileMenu = ({
