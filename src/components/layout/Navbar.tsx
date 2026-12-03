@@ -613,6 +613,12 @@ const handleCitySelect = (selectedCity: string) => {
             >
               Warranty Check
             </Link>
+            <Link
+              href="/store-locator"
+              className="nav-menu-trigger nav-menu-home"
+            >
+              Store Locator
+            </Link>
             <Link href="/blog" className="nav-menu-trigger nav-menu-home">
               Blog
             </Link>

@@ -1,0 +1,395 @@
+import {
+  FaCheckCircle,
+  FaShieldAlt,
+  FaMoneyCheckAlt,
+  FaChevronRight,
+} from "react-icons/fa";
+import styles from "./StoreLocator.module.css";
+
+const store = {
+  address:
+    "Ground Floor, Gagananchal Apartment, Dr Abani Dutta Rd, Babudanga, Pilkhana, Salkia, Howrah, West Bengal 711106",
+  phone: "+91 90444 47828",
+  phoneHref: "tel:+919044447828",
+  whatsapp:
+    "https://wa.me/919044447828?text=Hi%20Refone%2C%20I%20want%20to%20check%20stock%20at%20your%20Howrah%20store.",
+  hours: "Everyday: 10:00 AM – 10:00 PM",
+  nearby:
+    "Salkia, Pilkhana, Babudanga, Howrah AC Market, Dobson Road, GT Road, Howrah Maidan",
+};
+
+const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(
+  store.address
+)}&z=16&output=embed`;
+
+const directionsHref = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+  store.address
+)}`;
+
+const badges = [
+  "12-Month Warranty*",
+  "IMEI & Battery Verified",
+  "EMI Available",
+];
+
+const passes = [
+  "IMEI & Activation Lock Check",
+  "Battery Health 85%+ Verified",
+  "Face ID & Camera Testing",
+  "Display & True Tone Check",
+  "Original Parts Verification",
+  "GST Invoice, Every Time",
+];
+
+const storyParagraphs = [
+  "If you are searching for a refurbished iPhone store in Howrah, Refone offers certified, warranty-backed devices that are thoroughly tested before sale. Unlike unverified sellers or grey-market stalls, every iPhone at Refone goes through a full inspection — IMEI verification, battery health testing, display and True Tone checks, Face ID and camera calibration, and a physical hardware check — before it's ever offered for sale.",
+  "This means you get an iPhone that performs like new, at a fraction of the price of buying brand new, without taking a chance on an unverified seller.",
+  "Customers from Salkia, Pilkhana, Babudanga, Howrah AC Market, Dobson Road, GT Road, and Howrah Maidan visit our store for reliable, certified refurbished iPhones at honest prices. Conveniently located in Salkia, you can walk in, test the device yourself, and buy on the spot.",
+];
+
+const highlights = [
+  {
+    icon: FaCheckCircle,
+    title: "Certified Inspection",
+    description:
+      "Every device is tested before it's ever listed — not graded on a guess.",
+    points: [
+      "Battery health 85%+ verified",
+      "Face ID & Touch ID tested",
+      "Camera & display calibration check",
+      "Network, WiFi & Bluetooth verified",
+      "Water-damage & parts inspection",
+    ],
+  },
+  {
+    icon: FaShieldAlt,
+    title: "Written Warranty",
+    description:
+      "Proper documentation and warranty coverage, not a verbal promise.",
+    points: [
+      "Up to 12 months coverage*",
+      "Manufacturing defects covered",
+      "Simple, in-store claim process",
+      "GST invoice provided on every sale",
+    ],
+  },
+  {
+    icon: FaMoneyCheckAlt,
+    title: "Flexible Payments",
+    description: "Multiple ways to pay, built around your budget.",
+    points: [
+      "EMI options available",
+      "UPI & card payments accepted",
+      "Exchange your old phone",
+      "Pay-at-store option",
+    ],
+  },
+];
+
+const models = [
+  "iPhone 11",
+  "iPhone 12",
+  "iPhone 13",
+  "iPhone 14",
+  "iPhone 15",
+  "iPhone 16",
+  "iPhone 17",
+];
+
+const comparison = [
+  ["Warranty Coverage", "Up to 12 Months*", "Usually None"],
+  ["Pre-Sale Testing", "Full Multi-Point Inspection", "Rarely Disclosed"],
+  ["Battery Health", "85%+ Verified & Disclosed", "Usually Unknown"],
+  ["GST Invoice", "Provided Every Time", "Often Cash-Only"],
+  ["IMEI & Activation Lock Check", "Verified Before Sale", "Not Guaranteed"],
+];
+
+const faqs = [
+  {
+    question: "Is it safe to buy a refurbished iPhone in Howrah?",
+    answer:
+      "Yes, when you buy from a seller that properly tests every device. At Refone, each iPhone goes through IMEI verification, battery health testing and a full hardware inspection before it is listed for sale.",
+  },
+  {
+    question: "Does Refone provide a warranty on refurbished iPhones?",
+    answer:
+      "Yes, every refurbished iPhone at Refone comes with up to 12 months warranty* covering manufacturing defects, along with a proper GST invoice.",
+  },
+  {
+    question: "Can I check the iPhone before buying at the Howrah store?",
+    answer:
+      "Absolutely. Visit our Salkia, Howrah store and test the device yourself — battery health, camera, Face ID, display and overall performance — before you decide to buy.",
+  },
+  {
+    question: "What is the difference between used and refurbished iPhones?",
+    answer:
+      "A used iPhone is typically sold as-is, with little to no testing. A certified refurbished iPhone, like the ones at Refone, is professionally tested, repaired where needed and graded before it is sold — with the condition disclosed upfront.",
+  },
+  {
+    question: "Do you offer EMI or payment options?",
+    answer:
+      "Yes. We offer EMI options, UPI and card payments, and a pay-at-store option for your convenience.",
+  },
+  {
+    question: "Where is the Refone store located in Howrah?",
+    answer:
+      "Our store is at Ground Floor, Gagananchal Apartment, Dr Abani Dutta Rd, Babudanga, Pilkhana, Salkia, Howrah, West Bengal 711106 — easily reachable from Howrah AC Market, Dobson Road and GT Road.",
+  },
+  {
+    question: "Can I exchange my old phone?",
+    answer:
+      "Yes, you can exchange your old smartphone for additional value while purchasing a refurbished iPhone from our Howrah store.",
+  },
+];
+
+export default function StoreLocatorPage() {
+  return (
+    <main className={styles.page}>
+      <section className={styles.hero}>
+        <div className={styles.heroCopy}>
+          <span className={styles.pill}>Refurbished iPhone Store in Howrah</span>
+          <h1>Buy Certified Refurbished iPhones in Howrah at Refone</h1>
+          <p className={styles.subtitle}>
+            IMEI-verified, battery-tested iPhones with a written 12-month
+            warranty* — now available for pickup at our Salkia, Howrah store. No
+            guesswork, no grey-market risk.
+          </p>
+
+          <ul className={styles.badgeRow}>
+            {badges.map((badge) => (
+              <li key={badge}>{badge}</li>
+            ))}
+          </ul>
+
+          <div className={styles.addressCard}>
+            <span className={styles.infoLabel}>Store Address</span>
+            <p>{store.address}</p>
+            <p className={styles.callLine}>
+              Call Now:{" "}
+              <a href={store.phoneHref} className={styles.callLink}>
+                {store.phone}
+              </a>
+            </p>
+          </div>
+
+          <div className={styles.ctaRow}>
+            <a
+              href={directionsHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.primaryBtn}
+            >
+              Get Directions
+            </a>
+            <a
+              href={store.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.secondaryBtn}
+            >
+              WhatsApp Chat
+            </a>
+          </div>
+        </div>
+
+        <aside className={styles.passesCard}>
+          <span className={styles.passesTitle}>Every iPhone Passes</span>
+          <ul>
+            {passes.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </aside>
+      </section>
+
+      <section className={styles.story}>
+        <h2>Buy Refurbished iPhones in Salkia, Howrah from a Trusted Store</h2>
+        {storyParagraphs.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </section>
+
+      <section>
+        <div className={styles.sectionHead}>
+          <span className={styles.eyebrow}>Why Refone Is Different</span>
+          <h2>Why Choose Refone for a Refurbished iPhone in Howrah?</h2>
+        </div>
+
+        <div className={styles.highlightGrid}>
+          {highlights.map(({ icon: Icon, title, description, points }) => (
+            <div key={title} className={styles.highlightCard}>
+              <div className={styles.highlightIcon}>
+                <Icon size={18} />
+              </div>
+              <h3>{title}</h3>
+              <p className={styles.highlightText}>{description}</p>
+              <ul className={styles.pointList}>
+                {points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <div className={styles.sectionHead}>
+          <span className={styles.eyebrow}>Available In-Store</span>
+          <h2>Refurbished iPhone Models Available in Our Howrah Store</h2>
+          <p className={styles.sectionText}>
+            Certified, tested, and ready for pickup — call or WhatsApp to
+            confirm current stock for your preferred model.
+          </p>
+        </div>
+
+        <div className={styles.modelGrid}>
+          {models.map((model) => (
+            <div key={model} className={styles.modelCard}>
+              {model}
+            </div>
+          ))}
+          <div className={`${styles.modelCard} ${styles.modelCardAccent}`}>
+            Budget Picks Under ₹20,000
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div className={styles.sectionHead}>
+          <h2>Our Howrah Store</h2>
+          <p className={styles.sectionText}>
+            Conveniently located in Salkia, serving customers across Howrah
+          </p>
+        </div>
+
+        <div className={styles.storeGrid}>
+          <div className={styles.storeCard}>
+            <div className={styles.infoBlock}>
+              <span className={styles.infoLabel}>Address</span>
+              <p>{store.address}</p>
+            </div>
+            <div className={styles.infoBlock}>
+              <span className={styles.infoLabel}>Working Hours</span>
+              <p>{store.hours}</p>
+            </div>
+            <div className={styles.infoBlock}>
+              <span className={styles.infoLabel}>Nearby Areas</span>
+              <p>{store.nearby}</p>
+            </div>
+            <div className={styles.infoBlock}>
+              <span className={styles.infoLabel}>Contact</span>
+              <p>
+                <a href={store.phoneHref} className={styles.callLink}>
+                  {store.phone}
+                </a>
+              </p>
+            </div>
+
+            <a
+              href={directionsHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.primaryBtn}
+            >
+              Open in Google Maps
+            </a>
+          </div>
+
+          <div className={styles.mapCard}>
+            <iframe
+              src={mapSrc}
+              title="Refone store location on Google Maps"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div className={styles.sectionHead}>
+          <span className={styles.eyebrow}>Refone vs Unverified Sellers</span>
+          <h2>See Why Smart Buyers Choose Certified Refurbished</h2>
+        </div>
+
+        <div className={styles.tableWrap}>
+          <table className={styles.compareTable}>
+            <thead>
+              <tr>
+                <th scope="col">Factor</th>
+                <th scope="col">Refone</th>
+                <th scope="col">Unverified Local Seller</th>
+              </tr>
+            </thead>
+            <tbody>
+              {comparison.map(([factor, refone, other]) => (
+                <tr key={factor}>
+                  <th scope="row">{factor}</th>
+                  <td>{refone}</td>
+                  <td>{other}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className={styles.notice}>
+          <p>
+            Every iPhone we sell passes the same certified inspection process —
+            IMEI verified, battery tested, hardware checked — so you know exactly
+            what you&apos;re buying, before you buy it. That&apos;s the standard
+            we hold ourselves to for every customer in Howrah.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div className={styles.sectionHead}>
+          <span className={styles.eyebrow}>Frequently Asked Questions</span>
+          <h2>Refurbished iPhones in Howrah — Your Questions Answered</h2>
+        </div>
+
+        <div className={styles.faqList}>
+          {faqs.map((faq) => (
+            <details key={faq.question} className={styles.faqItem}>
+              <summary className={styles.faqQuestion}>
+                <span>{faq.question}</span>
+                <FaChevronRight size={13} className={styles.faqIcon} />
+              </summary>
+              <p className={styles.faqAnswer}>{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section className={styles.closing}>
+        <h2>Ready to Buy a Refurbished iPhone You Don&apos;t Have to Second-Guess?</h2>
+        <p>
+          Visit our Salkia, Howrah store today, or reach out on WhatsApp to
+          check current stock and pricing.
+        </p>
+        <div className={styles.ctaRow}>
+          <a
+            href={directionsHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.primaryBtn}
+          >
+            Get Directions
+          </a>
+          <a
+            href={store.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.secondaryBtn}
+          >
+            WhatsApp Chat
+          </a>
+        </div>
+
+      </section>
+    </main>
+  );
+}
