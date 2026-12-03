@@ -237,19 +237,28 @@ export const fetchProductBySlugServer = async (slug: string) => {
         return Array.isArray(data) ? data : [];
     };
 
+    // SEO links use /products/refurbished-iphone-15 while product names slugify
+    // to `iphone-15`, so the leading `refurbished-` prefix is ignored on both
+    // sides of the comparison.
+    const normalizeSlug = (value: string) =>
+        slugify(value).replace(/^(certified-)?refurbished-/, "");
+
     const productSlug = (product: any) =>
-        slugify(product?.seo_meta?.slug || product?.name || "");
+        normalizeSlug(product?.seo_meta?.slug || product?.name || "");
 
     const findMatch = (products: any[]) => {
-        const target = slugify(slug);
+        const target = normalizeSlug(slug);
         return products.find(
             (product) =>
-                productSlug(product) === target || slugify(product?.name ?? "") === target,
+                productSlug(product) === target ||
+                normalizeSlug(product?.name ?? "") === target,
         );
     };
 
     try {
-        const searchTerm = slug.replace(/-/g, " ");
+        const searchTerm = slug
+            .replace(/^(certified-)?refurbished-/, "")
+            .replace(/-/g, " ");
         const matched = findMatch(await fetchProducts(`?search=${encodeURIComponent(searchTerm)}`));
         if (matched) return matched;
 

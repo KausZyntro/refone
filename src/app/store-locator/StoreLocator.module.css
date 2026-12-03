@@ -3,7 +3,7 @@
    (same 165px / 120px offset convention as the warranty-check page). */
 .page {
   --green: #0e6d57;
-  --green-dark: #0b3a30;
+  --green-dark: #006aaf;
   --ink: #0f2f27;
   --muted: #5c6f66;
   --line: #e4e1d6;
@@ -217,27 +217,72 @@
 
 /* ---------- Story ---------- */
 .story {
-  max-width: 840px;
+  max-width: 1120px;
   margin-left: auto;
   margin-right: auto;
-  text-align: center;
+  text-align: left;
 }
 
 .story h2 {
-  max-width: 620px;
-  margin: 0 auto 22px;
+  margin: 0 0 clamp(22px, 3vw, 34px);
   font-size: clamp(1.65rem, 3.2vw, 2.35rem);
   line-height: 1.2;
   font-weight: 800;
   letter-spacing: -0.01em;
 }
 
+.storyGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(20px, 3.5vw, 48px);
+  /* Both columns start on the same top edge and share the row height. */
+  align-items: stretch;
+}
+
+.storyCopy {
+  min-width: 0;
+}
+
 .story p {
   margin-bottom: 16px;
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.8;
   text-align: left;
   color: var(--muted);
+}
+
+/* Photo on the left, story copy on the right. */
+.storyPhoto {
+  order: -1;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: 0 18px 40px -28px rgba(15, 47, 39, 0.55);
+}
+
+.storyPhoto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.storyPhoto:hover img {
+  transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .storyPhoto img {
+    transition: none;
+  }
+
+  .storyPhoto:hover img {
+    transform: none;
+  }
 }
 
 /* ---------- Section headings ---------- */
@@ -606,6 +651,14 @@
   .highlightGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .storyGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .storyPhoto img {
+    height: auto;
+  }
 }
 
 @media (max-width: 700px) {
@@ -628,9 +681,6 @@
     width: 100%;
   }
 
-  .story p {
-    font-size: 13.5px;
-  }
 }
 
 @media (max-width: 400px) {

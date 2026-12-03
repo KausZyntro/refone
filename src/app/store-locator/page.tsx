@@ -1,9 +1,13 @@
+import type { ReactNode } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import {
   FaCheckCircle,
   FaShieldAlt,
   FaMoneyCheckAlt,
   FaChevronRight,
 } from "react-icons/fa";
+import { slugify } from "@/utils/slug";
 import styles from "./StoreLocator.module.css";
 
 const store = {
@@ -29,24 +33,46 @@ const directionsHref = `https://www.google.com/maps/dir/?api=1&destination=${enc
 
 const  directionswebsiteHref = "https://share.google/tnmeSNZa8CY9Mmxdj"
 const badges = [
+  "52+ Quality Checks",
   "12-Month Warranty*",
-  "IMEI & Battery Verified",
-  "EMI Available",
+  "7 Days Replacement",
+  "EMI Available (coming soon)",
 ];
 
 const passes = [
   "IMEI & Activation Lock Check",
-  "Battery Health 85%+ Verified",
+  "Battery Health 90%+ Verified",
   "Face ID & Camera Testing",
   "Display & True Tone Check",
   "Original Parts Verification",
   "GST Invoice, Every Time",
 ];
 
-const storyParagraphs = [
-  "If you are searching for a refurbished iPhone store in Howrah, Refone offers certified, warranty-backed devices that are thoroughly tested before sale. Unlike unverified sellers or grey-market stalls, every iPhone at Refone goes through a full inspection — IMEI verification, battery health testing, display and True Tone checks, Face ID and camera calibration, and a physical hardware check — before it's ever offered for sale.",
+const storyParagraphs: ReactNode[] = [
+  (
+    <>
+      If you are searching for a <strong>refurbished iPhone store in Howrah</strong>,
+      Refone offers certified, warranty-backed devices that are thoroughly tested
+      before sale. Unlike unverified sellers or grey-market stalls, every iPhone
+      at Refone goes through a full inspection — IMEI verification, battery
+      health testing, display and True Tone checks, Face ID and camera
+      calibration, and a physical hardware check — before it&apos;s ever offered
+      for sale.
+    </>
+  ),
   "This means you get an iPhone that performs like new, at a fraction of the price of buying brand new, without taking a chance on an unverified seller.",
-  "Customers from Salkia, Pilkhana, Babudanga, Howrah AC Market, Dobson Road, GT Road, and Howrah Maidan visit our store for reliable, certified refurbished iPhones at honest prices. Conveniently located in Salkia, you can walk in, test the device yourself, and buy on the spot.",
+  (
+    <>
+      Customers from{" "}
+      <strong>
+        Salkia, Pilkhana, Babudanga, Howrah AC Market, Dobson Road, GT Road,
+        and Howrah Maidan
+      </strong>{" "}
+      visit our store for reliable, certified refurbished iPhones at honest
+      prices. Conveniently located in Salkia, you can walk in, test the device
+      yourself, and buy on the spot.
+    </>
+  ),
 ];
 
 const highlights = [
@@ -56,7 +82,7 @@ const highlights = [
     description:
       "Every device is tested before it's ever listed — not graded on a guess.",
     points: [
-      "Battery health 85%+ verified",
+      "Battery health 90%+ verified",
       "Face ID & Touch ID tested",
       "Camera & display calibration check",
       "Network, WiFi & Bluetooth verified",
@@ -80,7 +106,7 @@ const highlights = [
     title: "Flexible Payments",
     description: "Multiple ways to pay, built around your budget.",
     points: [
-      "EMI options available",
+      "EMI options available (coming soon)",
       "UPI & card payments accepted",
       "Exchange your old phone",
       "Pay-at-store option",
@@ -88,14 +114,18 @@ const highlights = [
   },
 ];
 
+// Model cards use the SEO product URL shape, e.g. /products/refurbished-iphone-15.
+// `fetchProductBySlugServer` strips the `refurbished-` prefix when matching.
+const modelHref = (model: string) => `/products/refurbished-${slugify(model)}`;
+
 const models = [
-  "iPhone 11",
-  "iPhone 12",
-  "iPhone 13",
   "iPhone 14",
+  "iPhone 14 Pro",
   "iPhone 15",
-  "iPhone 16",
-  "iPhone 17",
+  "iPhone 15 Pro",
+  "iPhone 13",
+  "iPhone 12",
+  "iPhone 13 Pro",
 ];
 
 const comparison = [
@@ -206,9 +236,24 @@ export default function StoreLocatorPage() {
 
       <section className={styles.story}>
         <h2>Buy Refurbished iPhones in Salkia, Howrah from a Trusted Store</h2>
-        {storyParagraphs.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
+
+        <div className={styles.storyGrid}>
+          <div className={styles.storyCopy}>
+            {storyParagraphs.map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
+          </div>
+
+          <figure className={styles.storyPhoto}>
+            <Image
+              src="/images/store/refone-howrah-store.webp"
+              alt="Inside the Refone refurbished iPhone store in Salkia, Howrah"
+              width={1400}
+              height={1050}
+              sizes="(max-width: 950px) 100vw, 45vw"
+            />
+          </figure>
+        </div>
       </section>
 
       <section>
@@ -247,9 +292,13 @@ export default function StoreLocatorPage() {
 
         <div className={styles.modelGrid}>
           {models.map((model) => (
-            <div key={model} className={styles.modelCard}>
+            <Link
+              key={model}
+              href={modelHref(model)}
+              className={styles.modelCard}
+            >
               {model}
-            </div>
+            </Link>
           ))}
           <div className={`${styles.modelCard} ${styles.modelCardAccent}`}>
             Budget Picks Under ₹20,000
