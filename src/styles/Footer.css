@@ -107,6 +107,41 @@
   box-shadow: 0 5px 15px rgba(0, 106, 175, 0.2);
 }
 
+.gf-rating-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-top: 18px;
+  width: auto;
+  height: auto;
+  padding: 4px 8px;
+  border-radius: 0;
+  background: #fff;
+  text-decoration: none;
+}
+
+.social-icons .gf-rating-box:hover {
+  background: #fff;
+  box-shadow: none;
+  transform: none;
+}
+
+.gf-rating-box img {
+  display: block;
+  width: 50px;
+  height: auto;
+}
+
+.gf-rating-content {
+  display: contents;
+}
+
+.gf-stars {
+  display: flex;
+  gap: 2px;
+}
+
 /* =========================
    FOOTER LINKS
 ========================= */

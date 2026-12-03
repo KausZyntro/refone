@@ -102,6 +102,36 @@ const Footer = () => {
                 <FaYoutube />
               </a>
             </div>
+
+            <a
+              href="https://www.trustpilot.com/review/refone.co.in"
+              className="gf-rating-box"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Trustpilot Reviews"
+            >
+              <img
+                src="//grest.in/cdn/shop/files/images_1_100x.png?v=1783519711"
+                alt="Trustpilot"
+                loading="lazy"
+              />
+              <div className="gf-rating-content">
+                <span className="gf-rating-value"></span>
+                <span className="gf-stars" aria-hidden="true">
+                  {Array.from({ length: 5 }, (_, index) => (
+                    <svg
+                      key={index}
+                      viewBox="0 0 24 24"
+                      fill="#5f9ff9ff"
+                      width="13"
+                      height="13"
+                    >
+                      <path d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 19.897 4.665 24 6 15.595 0 9.748l8.332-1.73z" />
+                    </svg>
+                  ))}
+                </span>
+              </div>
+            </a>
           </div>
         </div>
 
