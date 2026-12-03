@@ -9,10 +9,10 @@ import styles from "./StoreLocator.module.css";
 const store = {
   address:
     "Ground Floor, Gagananchal Apartment, Dr Abani Dutta Rd, Babudanga, Pilkhana, Salkia, Howrah, West Bengal 711106",
-  phone: "+91 90444 47828",
-  phoneHref: "tel:+919044447828",
+  phone: "+91 7044410051",
+  phoneHref: "tel:+917044410051",
   whatsapp:
-    "https://wa.me/919044447828?text=Hi%20Refone%2C%20I%20want%20to%20check%20stock%20at%20your%20Howrah%20store.",
+    "https://wa.me/917044410051?text=Hi%20Refone%2C%20I%20want%20to%20check%20stock%20at%20your%20Howrah%20store.",
   hours: "Everyday: 10:00 AM – 10:00 PM",
   nearby:
     "Salkia, Pilkhana, Babudanga, Howrah AC Market, Dobson Road, GT Road, Howrah Maidan",
@@ -26,6 +26,8 @@ const directionsHref = `https://www.google.com/maps/dir/?api=1&destination=${enc
   store.address
 )}`;
 
+
+const  directionswebsiteHref = "https://share.google/tnmeSNZa8CY9Mmxdj"
 const badges = [
   "12-Month Warranty*",
   "IMEI & Battery Verified",
@@ -174,12 +176,12 @@ export default function StoreLocatorPage() {
 
           <div className={styles.ctaRow}>
             <a
-              href={directionsHref}
+              href={directionswebsiteHref}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.primaryBtn}
             >
-              Get Directions
+              Visit Store
             </a>
             <a
               href={store.whatsapp}

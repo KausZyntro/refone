@@ -8,11 +8,12 @@ import { ToastContainer } from "react-toastify";
 // import "react-toastify/dist/ReactToastify.css";
 
 import { Suspense } from "react";
-import { Outfit, Playball } from "next/font/google";
+import { Spline_Sans, Playball } from "next/font/google";
 
-const outfit = Outfit({
+const splineSans = Spline_Sans({
   subsets: ["latin"],
   display: "swap",
+  variable: "--font-spline-sans",
 });
 
 // Self-hosted (no blocking Google Fonts @import). preload is disabled because
@@ -47,8 +48,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={playball.variable}>
-      <body className={outfit.className}>
+    <html
+      lang="en"
+      className={`${playball.variable} ${splineSans.variable}`}
+    >
+      <body>
         <ReduxProvider>
           <PreventLeadingSpaces />
           <Suspense fallback={null}>

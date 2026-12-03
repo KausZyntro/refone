@@ -13,6 +13,7 @@ body {
 }
 
 body {
+  font-family: var(--font-spline-sans), 'Spline Sans', sans-serif !important;
   color: var(--text-primary);
   background: var(--foreground);
   -webkit-font-smoothing: antialiased;
