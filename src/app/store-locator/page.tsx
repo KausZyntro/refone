@@ -1,6 +1,8 @@
-import type { ReactNode } from "react";
+import { cache, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import BlogCard from "@/components/blog/BlogCard";
+import type { BlogPost } from "@/types/blog";
 import {
   FaCheckCircle,
   FaShieldAlt,
@@ -32,6 +34,45 @@ const directionsHref = `https://www.google.com/maps/dir/?api=1&destination=${enc
 
 
 const  directionswebsiteHref = "https://share.google/tnmeSNZa8CY9Mmxdj"
+const relatedGuideSlugs = [
+  "best-refurbished-iphone-in-howrah",
+  "check-refurbished-iphone-before-buying-howrah",
+  "exchange-old-iphone-in-howrah-refone",
+];
+
+const BLOG_BASE_URL =
+  process.env.NEXT_BLOG_BASE_URL ||
+  "https://refones.com/blogs/wp-json/wp/v2/posts";
+
+const getRelatedGuides = cache(async (): Promise<BlogPost[]> => {
+  const separator = BLOG_BASE_URL.includes("?") ? "&" : "?";
+
+  const results = await Promise.all(
+    relatedGuideSlugs.map(async (slug) => {
+      try {
+        const response = await fetch(
+          `${BLOG_BASE_URL}${separator}slug=${slug}&_embed`,
+          {
+            next: { revalidate: 300 },
+            signal: AbortSignal.timeout(8000),
+          }
+        );
+
+        if (!response.ok) return null;
+
+        const data = await response.json();
+        const post = Array.isArray(data) ? data[0] : data?.data?.[0] || data;
+        return (post as BlogPost) || null;
+      } catch (error) {
+        console.error(`Error fetching related guide ${slug}:`, error);
+        return null;
+      }
+    })
+  );
+
+  return results.filter((post): post is BlogPost => Boolean(post));
+});
+
 const badges = [
   "52+ Quality Checks",
   "12-Month Warranty*",
@@ -174,7 +215,9 @@ const faqs = [
   },
 ];
 
-export default function StoreLocatorPage() {
+export default async function StoreLocatorPage() {
+  const relatedGuides = await getRelatedGuides();
+
   return (
     <main className={styles.page}>
       <section className={styles.hero}>
@@ -439,8 +482,22 @@ export default function StoreLocatorPage() {
             WhatsApp Chat
           </a>
         </div>
-
       </section>
+
+      {relatedGuides.length > 0 && (
+        <section>
+          <div className={styles.sectionHead}>
+            <span className={styles.eyebrow}>From the Blog</span>
+            <h2>Refurbished iPhone Guides for Howrah</h2>
+          </div>
+
+          <div className={styles.blogGrid}>
+            {relatedGuides.map((blog) => (
+              <BlogCard key={blog.id} blog={blog} />
+            ))}
+          </div>
+        </section>
+      )}
     </main>
   );
 }

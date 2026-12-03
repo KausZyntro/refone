@@ -688,3 +688,25 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* ---------- Related guides (matches /blog cards) ---------- */
+.blogGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+@media (max-width: 992px) {
+  .blogGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .blogGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
