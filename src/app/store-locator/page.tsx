@@ -148,7 +148,7 @@ const highlights = [
     title: "Flexible Payments",
     description: "Multiple ways to pay, built around your budget.",
     points: [
-      "EMI options available (coming soon)",
+      "EMI options available",
       "UPI & card payments accepted",
       "Exchange your old phone",
       "Pay-at-store option",
