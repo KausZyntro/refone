@@ -8,6 +8,7 @@ import {
   FaShieldAlt,
   FaMoneyCheckAlt,
   FaChevronRight,
+  FaStar,
 } from "react-icons/fa";
 import { slugify } from "@/utils/slug";
 import styles from "./StoreLocator.module.css";
@@ -77,7 +78,7 @@ const badges = [
   "52+ Quality Checks",
   "12-Month Warranty*",
   "7 Days Replacement",
-  "EMI Available (coming soon)",
+  "EMI Available",
 ];
 
 const passes = [
@@ -171,11 +172,34 @@ const models = [
 
 const comparison = [
   ["Warranty Coverage", "Up to 12 Months*", "Usually None"],
-  ["Pre-Sale Testing", "Full Multi-Point Inspection", "Rarely Disclosed"],
-  ["Battery Health", "85%+ Verified & Disclosed", "Usually Unknown"],
+  ["Pre-Sale Testing", "52+ Quality Checks", "Rarely Disclosed"],
+  ["Battery Health", "90%+ Verified & Disclosed", "Usually Unknown"],
   ["GST Invoice", "Provided Every Time", "Often Cash-Only"],
   ["IMEI & Activation Lock Check", "Verified Before Sale", "Not Guaranteed"],
 ];
+
+const reviews = [
+  {
+    name: "Shruti Singh Rai",
+    text: "I purchased a refurbished I phone from Refone and the condition was excellent. Totally worth the price.",
+    time: "7 months ago",
+    avatar: "/images/useIcon.png",
+  },
+  {
+    name: "Uttam Kumar",
+    text: "i experience good quality phones from this website and Im fully satisfied with their services.",
+    time: "2 months ago",
+    avatar: "/images/useIcon.png",
+  },
+  {
+    name: "Sonali Vishwakarma",
+    text: "I bought a refurbished phone from Refone and the quality is outstanding. It looks and works like a brand-new device. Great pricing and reliable service—definitely recommend!",
+    time: "3 months ago",
+    avatar: "/images/useIcon.png",
+  },
+];
+
+const fiveStars = Array.from({ length: 5 }, (_, index) => index);
 
 const faqs = [
   {
@@ -215,11 +239,32 @@ const faqs = [
   },
 ];
 
+const emiMarqueeText = "BAJAJ FINSERV EMI AVAILABLE HERE ON STORE";
+const emiMarqueeItems = Array.from({ length: 6 }, (_, index) => index);
+
 export default async function StoreLocatorPage() {
   const relatedGuides = await getRelatedGuides();
 
   return (
     <main className={styles.page}>
+      <div className={styles.marquee} role="marquee" aria-label={emiMarqueeText}>
+        <div className={styles.marqueeTrack}>
+          {[0, 1].map((group) => (
+            <div
+              key={group}
+              className={styles.marqueeGroup}
+              aria-hidden={group === 1}
+            >
+              {emiMarqueeItems.map((index) => (
+                <span key={index} className={styles.marqueeItem}>
+                  {emiMarqueeText}
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
       <section className={styles.hero}>
         <div className={styles.heroCopy}>
           <span className={styles.pill}>Refurbished iPhone Store in Howrah</span>
@@ -498,6 +543,49 @@ export default async function StoreLocatorPage() {
           </div>
         </section>
       )}
+
+      <section>
+        <div className={styles.sectionHead}>
+          <span className={styles.eyebrow}>Customer Reviews</span>
+          <h2>What Our Customers Say About Refone</h2>
+          <p className={styles.sectionText}>
+            Real feedback from customers who visited our,Howrah store.
+          </p>
+        </div>
+
+        <div className={styles.reviewGrid}>
+          {reviews.map((review) => (
+            <article key={review.name} className={styles.reviewCard}>
+              <Image
+                src={review.avatar}
+                alt={review.name}
+                width={88}
+                height={88}
+                className={styles.reviewAvatar}
+              />
+              <div
+                className={styles.reviewStars}
+                role="img"
+                aria-label="Rated 5 out of 5 stars"
+              >
+                {fiveStars.map((star) => (
+                  <FaStar key={star} aria-hidden="true" />
+                ))}
+              </div>
+              <p className={styles.reviewText}>{review.text}</p>
+              <span className={styles.reviewDivider} aria-hidden="true" />
+              <p className={styles.reviewName}>
+                <span>{review.name}</span>
+                <FaCheckCircle
+                  className={styles.reviewVerified}
+                  aria-label="Verified customer"
+                />
+              </p>
+              <p className={styles.reviewTime}>{review.time}</p>
+            </article>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }

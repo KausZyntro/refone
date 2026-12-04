@@ -6,8 +6,6 @@ import { FiChevronRight, FiMapPin, FiX } from "react-icons/fi";
 import {
   FaHome,
   FaMobileAlt,
-  FaExchangeAlt,
-  FaRupeeSign,
   FaBlog,
   FaInfoCircle,
   FaQuestionCircle,
@@ -38,8 +36,6 @@ export type MobileMenuProps = {
 const navLinks = [
   { label: "Home", href: "/", icon: FaHome },
   { label: "All Phones", href: "/allProduct", icon: FaMobileAlt },
-  { label: "Exchange Phone", href: "/exchange-phone", icon: FaExchangeAlt },
-  { label: "Sell / Buyback", href: "/buyback-request", icon: FaRupeeSign },
   { label: "Store Locator", href: "/store-locator", icon: FaMapMarkerAlt },
   { label: "Blog", href: "/blog", icon: FaBlog },
   { label: "About Us", href: "/about-us", icon: FaInfoCircle },
