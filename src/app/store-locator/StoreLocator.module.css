@@ -61,6 +61,13 @@
   white-space: nowrap;
 }
 
+.marqueeLogo {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  object-fit: contain;
+}
+
 .marqueeItem::after {
   content: "";
   width: 6px;
@@ -70,6 +77,28 @@
 }
 
 /* ---------- Customer reviews ---------- */
+.leaveReviewButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 18px;
+  padding: 11px 18px;
+  border-radius: 8px;
+  background: var(--green);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.leaveReviewButton:hover {
+  background: var(--green-dark);
+  transform: translateY(-1px);
+}
+
 .reviewGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

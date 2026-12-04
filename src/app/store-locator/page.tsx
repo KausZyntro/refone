@@ -257,6 +257,13 @@ export default async function StoreLocatorPage() {
             >
               {emiMarqueeItems.map((index) => (
                 <span key={index} className={styles.marqueeItem}>
+                  <Image
+                    src="/images/store/bajaj-finserv.png"
+                    alt="Bajaj Finserv"
+                    width={3000}
+                    height={3000}
+                    className={styles.marqueeLogo}
+                  />
                   {emiMarqueeText}
                 </span>
               ))}
@@ -551,6 +558,14 @@ export default async function StoreLocatorPage() {
           <p className={styles.sectionText}>
             Real feedback from customers who visited our,Howrah store.
           </p>
+          <a
+            href="https://www.google.com/search?q=refone&rlz=1C1ONGR_enIN1132IN1132&oq=refone&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIGCAEQRRg8MgYIAhBFGDwyBggDEEUYPDIGCAQQRRg8MgYIBRBFGDwyBggGEEUYPDIGCAcQRRg80gEIMjcxMGowajeoAgCwAgA&sourceid=chrome&ie=UTF-8#lrd=0x398e2dedd8a7392f:0xf7e3b08e3397e35a,3,,,,"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.leaveReviewButton}
+          >
+            Leave a review
+          </a>
         </div>
 
         <div className={styles.reviewGrid}>
