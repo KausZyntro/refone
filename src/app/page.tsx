@@ -90,7 +90,11 @@ export default function Home() {
       <Testimonials />
       <FAQSection />
       <AppLink />
-      <HomePageSeoData />
+      {/* Resolves the price-table links from the live product list, so it is
+          streamed in after the page shell like the articles below. */}
+      <Suspense fallback={null}>
+        <HomePageSeoData />
+      </Suspense>
       {/* <ExchangePopup /> */}
     </main>
   );

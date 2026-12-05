@@ -1,6 +1,8 @@
 import Link from "next/link";
 import styles from "./HomePageSeoData.module.css";
 import { faqs } from "@/data/faqs";
+import { fetchProductBySlugServer } from "@/services/api";
+import { slugify } from "@/utils/slug";
 
 const siteBaseUrl = (
   process.env.NEXT_PUBLIC_BASE_URL || "https://refone.co.in"
@@ -11,6 +13,34 @@ const underThirtyThousandUrl = `${siteBaseUrl}/blog/best-refurbished-iphone-unde
 
 const howrahStoreUrl =
   "https://www.google.com/search?sca_esv=912f7c93a37788d4&hl=en-GB&authuser=0&sxsrf=AKL5yDiR7tKr1eXj4dj6VqiNcx4BCyJPug:1795677434897&kgmid=/g/11zz69j7z6&q=Refone&shem=dlvs1,epsd1,esd2e,ltae,rimspwouoe,sdpie&shndl=30&source=sh/x/loc/uni/m1/1&kgs=740020a700a1e27e&utm_source=dlvs1,epsd1,esd2e,ltae,rimspwouoe,sdpie,sh/x/loc/uni/m1/1";
+
+// Rows of the "Refurbished iPhone Price in India" table. The links are resolved
+// against the live product list below, so a renamed product or an edited
+// `seo_meta.slug` still points at the real /products/[slug] page instead of a
+// hard-coded URL.
+const priceTableModels = [
+  {
+    model: "iPhone 13",
+    slug: "refurbished-iphone-13",
+    bestFor: "Best value pick, smooth A15 Bionic performance",
+  },
+  {
+    model: "iPhone 14",
+    slug: "refurbished-iphone-14",
+    bestFor:
+      "Everyday all-rounder with Action Mode and front autofocus camera",
+  },
+  {
+    model: "iPhone 15",
+    slug: "refurbished-iphone-15",
+    bestFor: "Dynamic Island, USB-C and a high-resolution camera",
+  },
+  {
+    model: "iPhone 15 Pro",
+    slug: "refurbished-iphone-15-pro",
+    bestFor: "Power users and creators",
+  },
+];
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -121,7 +151,23 @@ const businessSchema = {
   ],
 };
 
-export default function HomePageSeoData() {
+export default async function HomePageSeoData() {
+  const priceRows = await Promise.all(
+    priceTableModels.map(async ({ model, slug, bestFor }) => {
+      const product = await fetchProductBySlugServer(slug);
+      const liveSlug = product
+        ? slugify(product.seo_meta?.slug || product.name || "")
+        : "";
+
+      return {
+        model,
+        bestFor,
+        // Fall back to the static path when the API is unreachable.
+        href: liveSlug ? `/products/${liveSlug}` : `/products/${slug}`,
+      };
+    }),
+  );
+
   return (
     <>
       <script
@@ -268,57 +314,17 @@ export default function HomePageSeoData() {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <th scope="row">iPhone 13</th>
-                    <td>Best value pick, smooth A15 Bionic performance</td>
-                    <td>
-                      <Link
-                        href="/products/refurbished-iphone-13"
-                        className={styles.link}
-                      >
-                        Check Price
-                      </Link>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">iPhone 14</th>
-                    <td>
-                      Everyday all-rounder with Action Mode and front autofocus
-                      camera
-                    </td>
-                    <td>
-                      <Link
-                        href="/products/refurbished-iphone-14"
-                        className={styles.link}
-                      >
-                        Check Price
-                      </Link>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">iPhone 15</th>
-                    <td>Dynamic Island, USB-C and a high-resolution camera</td>
-                    <td>
-                      <Link
-                        href="/products/refurbished-iphone-15"
-                        className={styles.link}
-                      >
-                        Check Price
-                      </Link>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">iPhone 15 Pro</th>
-                    <td>Power users and creators</td>
-                    <td>
-                      <Link
-                        href="/products/refurbished-iphone-15-pro"
-                        className={styles.link}
-                      >
-                        Check Price
-                      </Link>
-                    </td>
-                  </tr>
+                  {priceRows.map((row) => (
+                    <tr key={row.model}>
+                      <th scope="row">{row.model}</th>
+                      <td>{row.bestFor}</td>
+                      <td>
+                        <Link href={row.href} className={styles.link}>
+                          Check Price
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
