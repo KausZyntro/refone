@@ -395,9 +395,12 @@ export default async function StoreLocatorPage() {
               {model}
             </Link>
           ))}
-          <div className={`${styles.modelCard} ${styles.modelCardAccent}`}>
-            Budget Picks Under ₹20,000
-          </div>
+          <Link
+            href="/blog/best-iphone-under-50000-india"
+            className={`${styles.modelCard} ${styles.modelCardAccent}`}
+          >
+            Budget Picks Under ₹50,000
+          </Link>
         </div>
       </section>
 
