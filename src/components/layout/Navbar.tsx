@@ -614,7 +614,7 @@ const handleCitySelect = (selectedCity: string) => {
               Warranty Check
             </Link>
             <Link
-              href="/store-locator"
+              href="/refurbished-iphone-store-howrah"
               className="nav-menu-trigger nav-menu-home"
             >
               Store Locator

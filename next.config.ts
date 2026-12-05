@@ -64,6 +64,15 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      {
+        source: "/store-locator",
+        destination: "/refurbished-iphone-store-howrah",
+        permanent: true,
+      },
+    ];
+  },
    async rewrites() {
     return [
       {
