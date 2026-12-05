@@ -258,7 +258,7 @@ export default async function StoreLocatorPage() {
               {emiMarqueeItems.map((index) => (
                 <span key={index} className={styles.marqueeItem}>
                   <Image
-                    src="/images/store/bajaj-finserv-logo.jpg"
+                    src="/images/store/bajaj-finserv.png"
                     alt="Bajaj Finserv"
                     width={3000}
                     height={3000}
