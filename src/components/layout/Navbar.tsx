@@ -3,11 +3,9 @@ import React, { useEffect, useState, useCallback } from 'react'
 import dynamic from 'next/dynamic';
 import "@/styles/Navbar.css";
 
-import { FiSearch, FiMenu, FiX, FiChevronDown } from "react-icons/fi";
+import { FiSearch, FiMenu, FiX, FiChevronDown, FiMapPin } from "react-icons/fi";
 import Image from 'next/image';
 import MobileMenu from './MobileMenu';
-import LocationPicker from './LocationPicker';
-import { getCityName, reverseGeocode } from '@/lib/geoapify';
 
 // Auth dialogs are only needed after a click. Loading them on demand keeps the
 // Lottie player, animation JSON and Firebase out of the initial page bundle.
@@ -60,7 +58,6 @@ const navMenuGroups = [
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuGroup, setMenuGroup] = useState<string | null>(null);
-  const [locationOpen, setLocationOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   // const [authOpen, setAuthOpen] = useState(false);
   const [otpOpen, setOtpOpen] = useState(false);
@@ -236,20 +233,47 @@ const handleClickForHelpCenter = () => {
 // }, []);
 
 
-const getLocation = async () => {
+// Use the browser (Chrome) location only. Convert the coordinates to a city
+// name with OpenStreetMap Nominatim, which needs no API key.
+const fetchCityName = async (lat: number, lon: number): Promise<string> => {
+  const response = await fetch(
+    `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=10`,
+    { headers: { Accept: "application/json" } }
+  );
+  if (!response.ok) return "";
+  const data = await response.json();
+  const address = data?.address || {};
+  return (
+    address.city ||
+    address.town ||
+    address.village ||
+    address.municipality ||
+    address.state_district ||
+    address.county ||
+    address.district ||
+    address.state ||
+    ""
+  );
+};
+
+const getLocation = async (isRetry = false) => {
   if (!navigator.geolocation) {
     setCity("Not Supported");
     return;
   }
 
   if ("permissions" in navigator) {
-    const permission = await navigator.permissions.query({
-      name: "geolocation" as PermissionName,
-    });
+    try {
+      const permission = await navigator.permissions.query({
+        name: "geolocation" as PermissionName,
+      });
 
-    if (permission.state === "denied") {
-      setCity("Enable Location in Settings");
-      return;
+      if (permission.state === "denied") {
+        setCity("Location Off");
+        return;
+      }
+    } catch {
+      // Permissions API not available; continue with getCurrentPosition.
     }
   }
 
@@ -259,43 +283,47 @@ const getLocation = async () => {
     async (position) => {
       const { latitude, longitude } = position.coords;
 
+      let cityName = "Current Location";
       try {
-        const feature = await reverseGeocode(latitude, longitude);
-
-        const cityName = feature
-          ? getCityName(feature.properties) || "Unknown Location"
-          : "Unknown Location";
-
-        setCity(cityName);
-
-        // ✅ save in localStorage
-        localStorage.setItem("user_city", cityName);
-        localStorage.setItem("user_city_ts", Date.now().toString());
-
+        cityName = (await fetchCityName(latitude, longitude)) || "Current Location";
       } catch (err) {
-        console.error(err);
-        setCity("Location Error");
+        console.warn("Reverse geocoding failed:", err);
       }
+
+      setCity(cityName);
+
+      // ✅ save in localStorage
+      localStorage.setItem("user_city", cityName);
+      localStorage.setItem("user_city_ts", Date.now().toString());
     },
     (error) => {
-      console.error("Geolocation error:", error.message);
+      if (error.code === error.TIMEOUT) {
+        // This often happens while the browser permission prompt is still open.
+        // Retry once with a longer timeout and a cached fix; do not log an error.
+        if (!isRetry) {
+          void getLocation(true);
+          return;
+        }
+        setCity("Set Location");
+        return;
+      }
 
-  switch (error.code) {
-    case error.PERMISSION_DENIED:
-      setCity("Permission Denied");
-      break;
-    case error.POSITION_UNAVAILABLE:
-      setCity("Location Unavailable");
-      break;
-    case error.TIMEOUT:
-      setCity("Request Timeout");
-      break;
-    default:
-      setCity("Select Location");
-  }
-      // setCity("Select Location");
+      console.warn("Geolocation error:", error.message);
+
+      switch (error.code) {
+        case error.PERMISSION_DENIED:
+          setCity("Location Off");
+          break;
+        case error.POSITION_UNAVAILABLE:
+          setCity("Location Unavailable");
+          break;
+        default:
+          setCity("Set Location");
+      }
     },
-    { timeout: 10000 }
+    isRetry
+      ? { timeout: 30000, maximumAge: 300000 }
+      : { timeout: 15000, maximumAge: 300000 }
   );
 };
 useEffect(() => {
@@ -303,17 +331,40 @@ useEffect(() => {
 
   if (savedCity) {
     setCity(savedCity);
-  } else {
-    setCity("Select Location");
+    return;
   }
+
+  setCity("Set Location");
+
+  // First visit: ask the browser for location permission (native Allow/Block prompt).
+  if (!("geolocation" in navigator)) return;
+
+  let cancelled = false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const triggerPrompt = () => {
+    timer = setTimeout(() => {
+      if (!cancelled) void getLocation();
+    }, 800);
+  };
+
+  if ("permissions" in navigator) {
+    navigator.permissions
+      .query({ name: "geolocation" as PermissionName })
+      .then((permission) => {
+        // Only ask when the browser will show the permission prompt.
+        if (permission.state === "prompt") triggerPrompt();
+      })
+      .catch(triggerPrompt);
+  } else {
+    triggerPrompt();
+  }
+
+  return () => {
+    cancelled = true;
+    if (timer) clearTimeout(timer);
+  };
 }, []);
 
-const handleCitySelect = (selectedCity: string) => {
-  setCity(selectedCity);
-  localStorage.setItem("user_city", selectedCity);
-  localStorage.setItem("user_city_ts", Date.now().toString());
-  setLocationOpen(false);
-};
   const performSearch = useCallback(
     debounce(async (query: string) => {
       const trimmedQuery = query.trim().toLowerCase();
@@ -349,7 +400,7 @@ const handleCitySelect = (selectedCity: string) => {
 
       setIsSearching(true);
       try {
-        const response = await productAPI.getProducts(`search=${query}&limit=5`, {
+        const response = await productAPI.getProducts(`search=${encodeURIComponent(query)}&limit=5`, {
           signal: abortControllerRef.current.signal
         });
 
@@ -515,6 +566,18 @@ const handleCitySelect = (selectedCity: string) => {
             </div>
 
             <div className="nav-actions">
+              <div
+                className="nav-action-item nav-location-item"
+                onClick={() => void getLocation()}
+                role="button"
+                aria-label="Use my current location"
+              >
+                <FiMapPin size={20} />
+                <div className="nav-action-info">
+                  <span className="label">Location</span>
+                  <span className="sub-label">{mounted ? city : "Set Location"}</span>
+                </div>
+              </div>
               {mounted && token ? (
                 <div className="nav-action-item account-nav-item" onClick={() => setProfileOpen(!profileOpen)}>
                   <FaUser size={20} />
@@ -645,15 +708,10 @@ const handleCitySelect = (selectedCity: string) => {
         }}
         onSelectLocation={() => {
           setMenuOpen(false);
-          setLocationOpen(true);
+          void getLocation();
         }}
       />
 
-      <LocationPicker
-        isOpen={locationOpen}
-        onClose={() => setLocationOpen(false)}
-        onSelect={handleCitySelect}
-      />
       {isLoginModalOpen && (
       <AuthModal
         isOpen

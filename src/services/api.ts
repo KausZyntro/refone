@@ -186,8 +186,26 @@ export const productAPI = {
         return response.data;
     },
     getProducts: async (params: string = "", config: any = {}) => {
-        const response = await api.get(`product-list${params ? `?${params}` : ""}`, config);
-        return response.data;
+        const url = `product-list${params ? `?${params}` : ""}`;
+        try {
+            const response = await api.get(url, config);
+            return response.data;
+        } catch (error: any) {
+            const status = error?.response?.status;
+            const isServerError = status >= 500;
+            const isNetworkError = !error?.response;
+            const isCanceled = config?.signal?.aborted;
+
+            // The product API sometimes returns a short-lived 500.
+            // Retry once before giving up.
+            if (!isCanceled && (isServerError || isNetworkError)) {
+                await new Promise((resolve) => setTimeout(resolve, 600));
+                const response = await api.get(url, config);
+                return response.data;
+            }
+
+            throw error;
+        }
     },
     getRelatedProducts: async (search: string) => {
     const response = await api.get(

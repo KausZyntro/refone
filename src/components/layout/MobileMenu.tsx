@@ -167,7 +167,7 @@ const MobileMenu = ({
             onClick={onSelectLocation}
           >
             <FiMapPin size={16} />
-            <span>{city || "Select Location"}</span>
+            <span>{city || "Set Location"}</span>
             <FiChevronRight size={16} className="mobile-drawer-location-arrow" />
           </button>
         </nav>

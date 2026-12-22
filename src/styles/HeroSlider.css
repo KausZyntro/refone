@@ -125,6 +125,18 @@
   display: block;
   border-radius: 15px;
 }
+.christmas-banner-slide {
+  display: block;
+  width: 100%;
+}
+.christmas-banner-slide img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1600 / 566;
+  object-fit: cover;
+  display: block;
+  border-radius: 15px;
+}
 .deals-banner-slide img {
   width: 100%;
   height: auto;

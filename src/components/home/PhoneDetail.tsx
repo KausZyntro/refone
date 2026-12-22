@@ -51,7 +51,7 @@ const PhoneDetail = () => {
           }),
         );
       } catch (error) {
-        console.error("Error fetching category products:", error);
+        console.warn("Error fetching category products:", error);
         if (isActive) setCategories([]);
       } finally {
         if (isActive) setIsLoading(false);
