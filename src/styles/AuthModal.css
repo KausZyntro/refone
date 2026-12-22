@@ -304,7 +304,7 @@
 }/* Reference login panel */
 .auth-backdrop{padding:0;background:rgba(0,0,0,.48)}
 .auth-modal{width:min(100%,760px);height:min(550px,100vh);max-width:760px;border-radius:0;box-shadow:none}
-.auth-left{flex:0 0 36.7%;padding:16px 15px;background:#111;color:#fff;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between}
+.auth-left{flex:0 0 36.7%;padding:16px 15px;background:#006aaf;color:#fff;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between}
 .auth-left h2{font-size:27px;line-height:1.2;font-weight:700;margin:0}
 .auth-art{align-self:center;width:100%;height:42%;position:relative;border-bottom:1px solid #18252a}
 .auth-art span:first-child{position:absolute;left:22%;bottom:18%;font-size:100px;transform:rotate(-28deg)}
