@@ -170,7 +170,7 @@ const faqSchema = faqData || null;
         {/* <div className={styles.breadcrumb}>
           <Link href="/">Home</Link>
           <span>›</span>
-          <Link href="/blog">Blog</Link>
+          <Link href="/blog">Blogs</Link>
           <span>›</span>
           {title}
         </div> */}

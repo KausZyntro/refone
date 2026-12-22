@@ -655,6 +655,15 @@ useEffect(() => {
             <Link href="/" className="nav-menu-trigger nav-menu-home">
               Home
             </Link>
+            <Link href="/refurbished-iphone-store-howrah" className="nav-menu-trigger nav-menu-home">
+              Store Locator
+            </Link>
+            <Link href="/blog" className="nav-menu-trigger nav-menu-home">
+              Blogs
+            </Link>
+            <Link href="/contact-us" className="nav-menu-trigger nav-menu-home">
+              Contact Us
+            </Link>
             {navMenuGroups.map((group) => (
               <div
                 key={group.label}
@@ -691,18 +700,6 @@ useEffect(() => {
               className="nav-menu-trigger nav-menu-home"
             >
               Warranty Check
-            </Link>
-            <Link
-              href="/refurbished-iphone-store-howrah"
-              className="nav-menu-trigger nav-menu-home"
-            >
-              Store Locator
-            </Link>
-            <Link href="/blog" className="nav-menu-trigger nav-menu-home">
-              Blog
-            </Link>
-            <Link href="/contact-us" className="nav-menu-trigger nav-menu-home">
-              Contact Us
             </Link>
           </div>
         </nav>
