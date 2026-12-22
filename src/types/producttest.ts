@@ -16,6 +16,12 @@ export interface ProductTest {
     id: number;
     name: string;
   };
+  description?: string;
+  seo_meta?: {
+    meta_title?: string;
+    meta_description?: string;
+    slug?: string;
+  };
   variants: VariantTest[];
 }
 

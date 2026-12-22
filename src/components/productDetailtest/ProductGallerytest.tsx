@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import styles from "./ProductGallerytest.module.css";
 import { ProductTest, VariantTest } from "@/types/producttest";
-import { FiHeart, FiChevronLeft, FiChevronRight, FiCheckCircle } from "react-icons/fi";
+import { FiHeart, FiChevronLeft, FiChevronRight, FiCheckCircle, FiX } from "react-icons/fi";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination, Navigation, Thumbs, FreeMode } from "swiper/modules";
+import { Pagination, Navigation, Thumbs, FreeMode, Mousewheel } from "swiper/modules";
 
 // Import Swiper styles
 import "swiper/css";
@@ -26,8 +26,41 @@ interface ProductGalleryTestProps {
 
 const ProductGallerytest: React.FC<ProductGalleryTestProps> = ({ product, selectedVariant }) => {
     const [thumbsSwiper, setThumbsSwiper] = useState<any>(null);
+    const [activeIndex, setActiveIndex] = useState(0);
+    const [galleryOpen, setGalleryOpen] = useState(false);
+    const [galleryIndex, setGalleryIndex] = useState(0);
 
     const images = selectedVariant?.images ?? [];
+
+    // Keep the active index valid when the variant (and its images) changes.
+    useEffect(() => {
+        setActiveIndex(0);
+    }, [selectedVariant?.id]);
+
+    const openGallery = (index: number) => {
+        if (images.length === 0) return;
+        setGalleryIndex(Math.min(Math.max(index, 0), images.length - 1));
+        setGalleryOpen(true);
+    };
+
+    useEffect(() => {
+        if (!galleryOpen) return;
+
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === "Escape") setGalleryOpen(false);
+            if (e.key === "ArrowRight") setGalleryIndex((i) => Math.min(i + 1, images.length - 1));
+            if (e.key === "ArrowLeft") setGalleryIndex((i) => Math.max(i - 1, 0));
+        };
+
+        document.addEventListener("keydown", onKeyDown);
+        const prevOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+
+        return () => {
+            document.removeEventListener("keydown", onKeyDown);
+            document.body.style.overflow = prevOverflow;
+        };
+    }, [galleryOpen, images.length]);
 
 
 
@@ -50,11 +83,17 @@ const ProductGallerytest: React.FC<ProductGalleryTestProps> = ({ product, select
                         thumbs={{ swiper: thumbsSwiper && !thumbsSwiper.destroyed ? thumbsSwiper : null }}
                         className={styles.mainSwiper}
                         spaceBetween={10}
+                        onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
                     >
                         {images.length > 0 ? (
                             images.map((img, i) => (
                                 <SwiperSlide key={img.id} className={styles.slide}>
-                                    <div className={styles.imageWrap}>
+                                    <div
+                                        className={styles.imageWrap}
+                                        onClick={() => openGallery(i)}
+                                        role="button"
+                                        aria-label="Open product gallery"
+                                    >
                                         <Image
                                             src={img.image_url || "/placeholder.png"}
                                             alt={`${product?.name || "Product"} view ${i + 1}`}
@@ -98,12 +137,17 @@ const ProductGallerytest: React.FC<ProductGalleryTestProps> = ({ product, select
                         slidesPerView={5}
                         freeMode={true}
                         watchSlidesProgress={true}
-                        modules={[FreeMode, Navigation, Thumbs]}
+                        mousewheel={{
+                            forceToAxis: true,
+                            releaseOnEdges: true,
+                            sensitivity: 1,
+                        }}
+                        modules={[FreeMode, Navigation, Thumbs, Mousewheel]}
                         className={styles.thumbSwiper}
                         direction="vertical"
                         breakpoints={{
-                            0: { direction: 'horizontal', slidesPerView: 4 },
-                            769: { direction: 'vertical', slidesPerView: 5 }
+                            0: { direction: 'horizontal', slidesPerView: 4, mousewheel: { enabled: false } },
+                            769: { direction: 'vertical', slidesPerView: 5, mousewheel: { forceToAxis: true, releaseOnEdges: true, sensitivity: 1 } }
                         }}
                     >
                         {images.map((img) => (
@@ -123,6 +167,66 @@ const ProductGallerytest: React.FC<ProductGalleryTestProps> = ({ product, select
                     </Swiper>
                 </div>
             </div>
+
+            {/* Full-screen product gallery popup */}
+            {galleryOpen && images.length > 0 && (
+                <div
+                    className={styles.lightboxOverlay}
+                    onClick={() => setGalleryOpen(false)}
+                >
+                    <div
+                        className={styles.lightbox}
+                        onClick={(e) => e.stopPropagation()}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Product Gallery"
+                    >
+                        <button
+                            type="button"
+                            className={styles.lightboxClose}
+                            onClick={() => setGalleryOpen(false)}
+                            aria-label="Close gallery"
+                        >
+                            <FiX size={24} />
+                        </button>
+
+                        <div className={styles.lightboxMain}>
+                            <Image
+                                src={images[galleryIndex]?.image_url || "/placeholder.png"}
+                                alt={`${product?.name || "Product"} view ${galleryIndex + 1}`}
+                                width={800}
+                                height={800}
+                                sizes="(max-width: 768px) 92vw, 60vw"
+                                className={styles.lightboxImg}
+                            />
+                        </div>
+
+                        <div className={styles.lightboxSide}>
+                            <h3 className={styles.lightboxTitle}>Product Gallery</h3>
+                            <div className={styles.lightboxGrid}>
+                                {images.map((img, idx) => (
+                                    <button
+                                        type="button"
+                                        key={img.id}
+                                        className={`${styles.lightboxThumb} ${idx === galleryIndex ? styles.lightboxThumbActive : ""}`}
+                                        onClick={() => setGalleryIndex(idx)}
+                                        aria-label={`Show image ${idx + 1}`}
+                                    >
+                                        <Image
+                                            src={img.image_url || "/placeholder.png"}
+                                            alt={`${product?.name || "Product"} thumbnail ${idx + 1}`}
+                                            width={160}
+                                            height={160}
+                                            sizes="120px"
+                                            className={styles.lightboxThumbImg}
+                                        />
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
 
             {/* Trust strip (Visible only on Desktop in this component) */}
             {/* <div className={styles.trustStrip}>

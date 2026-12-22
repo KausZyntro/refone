@@ -256,6 +256,14 @@ const ProductInfotest: React.FC<ProductInfoTestProps> = ({ product, selectedVari
                 {product?.brand?.name} {product?.name}
             </h1>
 
+            {product?.description && (
+                <p className={styles.description}>{product.description}</p>
+            )}
+
+            {product?.seo_meta?.meta_title && (
+                <p className={styles.metaTitle}>{product.seo_meta.meta_title}</p>
+            )}
+
             {/* ── Rating ── */}
             <div className={styles.ratingRow}>
                 <RatingStarstest rating={4.6} reviewCount={12458} />

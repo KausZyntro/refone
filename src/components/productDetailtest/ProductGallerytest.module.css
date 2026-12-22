@@ -53,6 +53,7 @@
     align-items: center;
     justify-content: center;
     padding: 20px;
+    cursor: pointer;
 }
 
 .mainImg {
@@ -160,6 +161,144 @@
     transition: all 0.3s;
 }
 
+/* ── Full-screen gallery popup ── */
+.lightboxOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.lightbox {
+    position: relative;
+    display: flex;
+    width: min(1120px, 94vw);
+    height: min(680px, 88vh);
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.lightboxClose {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border: none;
+    border-radius: 50%;
+    color: #111;
+    cursor: pointer;
+}
+
+.lightboxClose:hover {
+    background: #f2f2f2;
+}
+
+.lightboxMain {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    background: #fff;
+}
+
+.lightboxImg {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.lightboxSide {
+    width: 360px;
+    flex-shrink: 0;
+    border-left: 1px solid #eee;
+    padding: 24px 20px;
+    overflow-y: auto;
+}
+
+.lightboxTitle {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111;
+    margin: 0 0 16px 0;
+}
+
+.lightboxGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.lightboxThumb {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color 0.2s;
+}
+
+.lightboxThumb:hover {
+    border-color: #999;
+}
+
+.lightboxThumbActive {
+    border: 2px solid #111;
+}
+
+.lightboxThumbImg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+@media (max-width: 768px) {
+    .lightbox {
+        flex-direction: column;
+        width: 94vw;
+        height: 90vh;
+    }
+
+    .lightboxMain {
+        flex: 1;
+        min-height: 0;
+        padding: 20px;
+    }
+
+    .lightboxSide {
+        width: 100%;
+        max-height: 45%;
+        border-left: none;
+        border-top: 1px solid #eee;
+        padding: 16px;
+    }
+
+    .lightboxTitle {
+        font-size: 17px;
+        margin-bottom: 12px;
+    }
+}
+
 :global(.swiper-slide-thumb-active) .thumbWrap {
     border-color: #006ab0 !important;
     background: #f0f7ff !important;
@@ -181,12 +320,15 @@
     align-items: center;
     justify-content: center;
     background: #fff;
+    cursor: pointer !important;
 }
 
 .thumbImg {
     width: 100%;
     height: 100%;
     object-fit: contain;
+    cursor: pointer;
+    pointer-events: none;
 }
 
 /* ── Trust strip ── */
