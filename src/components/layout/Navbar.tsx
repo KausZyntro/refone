@@ -95,11 +95,8 @@ const Navbar = () => {
 
         toast.success("Logged in successfully with Google!");
 
-        const userObj = res?.user || res?.data?.user || res;
-        const isNewUser = res?.is_new_user || res?.data?.is_new_user || !userObj?.name || userObj?.name.trim() === '' || !userObj?.email || userObj?.email.trim() === '';
-        if (isNewUser) {
-          router.push('/my-account');
-        }
+        router.replace("/my-account");
+        dispatch(clearRedirectPath());
       })
       .catch((err: any) => {
         if (err) toast.error(typeof err === 'string' ? err : 'Google Login failed');

@@ -2,7 +2,6 @@
 import Image from "next/image";
 import React, { useState, useEffect } from "react";
 import "@/styles/AuthModal.css";
-import LazyLottie from "@/components/common/LazyLottie";
 import { useDispatch, useSelector } from "react-redux";
 import {
   loginUser,
@@ -19,8 +18,7 @@ import { useRouter } from "next/navigation";
 
 const AuthModal = ({ isOpen, onClose, openOtp, openForgotPassword }: { isOpen: boolean; onClose: () => void; openOtp: (userId: number) => void; openForgotPassword?: () => void; }) => {
   const [isLogin, setIsLogin] = useState(true);
-  const [loginMethod, setLoginMethod] = useState<"email" | "mobile">("mobile");
-  const dispatch = useDispatch<AppDispatch>();
+    const dispatch = useDispatch<AppDispatch>();
   const router = useRouter();
   const { isLoading, error, token, registerSuccess, redirectPath } = useSelector((state: RootState) => state.auth);
 
@@ -70,7 +68,7 @@ const AuthModal = ({ isOpen, onClose, openOtp, openForgotPassword }: { isOpen: b
     setMobile("");
     setOtp("");
     setOtpSent(false);
-  }, [isLogin, loginMethod, dispatch]);
+  }, [isLogin, dispatch]);
 
   if (!isOpen) return null;
 
@@ -128,22 +126,8 @@ const AuthModal = ({ isOpen, onClose, openOtp, openForgotPassword }: { isOpen: b
       .then((res: any) => {
         toast.success("Login Successful!");
 
-        const userObj = res?.user || res?.data?.user || res;
-        const isNewUser =
-          res?.is_new_user ||
-          res?.data?.is_new_user ||
-          !userObj?.name ||
-          userObj?.name.trim() === "" ||
-          !userObj?.email ||
-          userObj?.email.trim() === "";
-
-        if (isNewUser) {
-          router.push("/my-account");
-        } else if (redirectPath) {
-          router.push(redirectPath);
-          dispatch(clearRedirectPath());
-        }
-
+        router.replace("/my-account");
+        dispatch(clearRedirectPath());
         onClose();
       })
       .catch((err: any) => {
@@ -161,15 +145,8 @@ const AuthModal = ({ isOpen, onClose, openOtp, openForgotPassword }: { isOpen: b
 
         toast.success("Logged in successfully with Google!");
         
-        const userObj = res?.user || res?.data?.user || res;
-        const isNewUser = res?.is_new_user || res?.data?.is_new_user || !userObj?.name || userObj?.name.trim() === '' || !userObj?.email || userObj?.email.trim() === '';
-        if (isNewUser) {
-          router.push('/my-account');
-        } else if (redirectPath) {
-          router.push(redirectPath);
-          dispatch(clearRedirectPath());
-        }
-        
+        router.replace("/my-account");
+        dispatch(clearRedirectPath());
         onClose();
       })
       .catch((err: any) => {
@@ -177,48 +154,26 @@ const AuthModal = ({ isOpen, onClose, openOtp, openForgotPassword }: { isOpen: b
       });
   };
 
-  const isMobileLogin = isLogin && loginMethod === "mobile";
+  const isMobileLogin = true;
+  const [agreed, setAgreed] = useState(true);
 
   return (
     <div className="auth-backdrop">
       <div className="auth-modal">
         {/* LEFT SIDE (Lottie Space) */}
         <div className="auth-left">
-          <LazyLottie src="/lottie/shopping-cart.json" className="auth-lottie" />
+          <h2>Login/Signup</h2><div className="auth-art"><Image src="/images/store/loginimage.png" alt="Login and account security" fill priority sizes="(max-width: 620px) 0px, 260px" /></div>
         </div>
 
         {/* RIGHT SIDE */}
         <div className="auth-right">
-          <button className="auth-close" onClick={onClose} disabled={isLoading}>×</button>
+          <button className="auth-close" onClick={onClose} disabled={isLoading}>&times;</button>
 
           <h2 className="auth-title">
-            {isLogin ? "Welcome Back" : "Create Account"}
+            Enter your phone number
           </h2>
 
-          {isLogin && (
-            <div className="auth-tabs" role="tablist" aria-label="Login method">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={loginMethod === "mobile"}
-                className={`auth-tab ${loginMethod === "mobile" ? "active" : ""}`}
-                onClick={() => !isLoading && setLoginMethod("mobile")}
-                disabled={isLoading}
-              >
-                Mobile OTP
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={loginMethod === "email"}
-                className={`auth-tab ${loginMethod === "email" ? "active" : ""}`}
-                onClick={() => !isLoading && setLoginMethod("email")}
-                disabled={isLoading}
-              >
-                Email
-              </button>
-            </div>
-          )}
+          
 
           {error && <p style={{ color: "red", fontSize: "14px", marginBottom: "10px" }}>{error}</p>}
 
@@ -234,10 +189,10 @@ const AuthModal = ({ isOpen, onClose, openOtp, openForgotPassword }: { isOpen: b
                 }
               }}
             >
-              <input
+              <div className="auth-phone-field"><span>+91</span><input
                 type="tel"
                 inputMode="numeric"
-                placeholder="Enter 10-digit mobile number"
+                placeholder="Enter your Mobile"
                 className="auth-input"
                 value={mobile}
                 onChange={(e) => {
@@ -253,7 +208,7 @@ const AuthModal = ({ isOpen, onClose, openOtp, openForgotPassword }: { isOpen: b
                 maxLength={10}
                 disabled={otpSent || isLoading}
                 required
-              />
+              /></div>
 
               {otpSent && (
                 <>
@@ -275,7 +230,8 @@ const AuthModal = ({ isOpen, onClose, openOtp, openForgotPassword }: { isOpen: b
                 </>
               )}
 
-              <button type="submit" className="auth-btn" disabled={isLoading}>
+              <label className="auth-consent"><input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} /> <span>I agree to the <a href="/terms-conditions" target="_blank">Terms and Conditions</a> &amp; <a href="/privacy-policy" target="_blank">Privacy Policy</a></span></label>
+              <button type="submit" className="auth-btn" disabled={isLoading || !agreed}>
                 {isLoading
                   ? "Processing..."
                   : otpSent
@@ -374,13 +330,14 @@ const AuthModal = ({ isOpen, onClose, openOtp, openForgotPassword }: { isOpen: b
                 />
               )}
 
-              <button type="submit" className="auth-btn" disabled={isLoading}>
+              <label className="auth-consent"><input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} /> <span>I agree to the <a href="/terms-conditions" target="_blank">Terms and Conditions</a> &amp; <a href="/privacy-policy" target="_blank">Privacy Policy</a></span></label>
+              <button type="submit" className="auth-btn" disabled={isLoading || !agreed}>
                 {isLoading ? "Processing..." : isLogin ? "Login" : "Register"}
               </button>
             </form>
           )}
 
-          {isLogin && !isMobileLogin && (
+          {isLogin && (
             <>
               <div className="auth-divider">or</div>
               <button
@@ -411,3 +368,6 @@ const AuthModal = ({ isOpen, onClose, openOtp, openForgotPassword }: { isOpen: b
 
 
 export default AuthModal;
+
+
+
