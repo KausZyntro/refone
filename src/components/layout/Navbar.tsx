@@ -15,7 +15,7 @@ const ForgotPasswordModal = dynamic(() => import('./ForgotPasswordModal'), { ssr
 const VerifyOTPResetPasswordModal = dynamic(() => import('./VerifyOTPResetPasswordModal'), { ssr: false });
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch } from '@/redux/store';
-import { logout, verifyOtpUser, openLoginModal, closeLoginModal, clearRedirectPath } from '@/redux/features/authSlice';
+import { logout, verifyOtpUser, openLoginModal, closeLoginModal, clearRedirectPath, completeGoogleLogin } from '@/redux/features/authSlice';
 import { fetchCartSummary } from '@/redux/features/cartSlice';
 import { RootState } from "@/redux/store";
 import { FaUser } from 'react-icons/fa6';
@@ -68,7 +68,6 @@ const Navbar = () => {
 
   const { user, token, isLoginModalOpen, redirectPath } = useSelector((state: RootState) => state.auth);
   const { totalQuantity } = useSelector((state: RootState) => state.cart);
-  // console.log(user?.name);
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -85,6 +84,27 @@ const Navbar = () => {
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  // Finish Google login after the redirect back from Google. This runs only
+  // when the popup was blocked and the redirect fallback was used.
+  useEffect(() => {
+    dispatch(completeGoogleLogin())
+      .unwrap()
+      .then((res: any) => {
+        if (!res) return; // No Google redirect pending.
+
+        toast.success("Logged in successfully with Google!");
+
+        const userObj = res?.user || res?.data?.user || res;
+        const isNewUser = res?.is_new_user || res?.data?.is_new_user || !userObj?.name || userObj?.name.trim() === '' || !userObj?.email || userObj?.email.trim() === '';
+        if (isNewUser) {
+          router.push('/my-account');
+        }
+      })
+      .catch((err: any) => {
+        if (err) toast.error(typeof err === 'string' ? err : 'Google Login failed');
+      });
+  }, [dispatch, router]);
 
   // Close the header menu after navigating to a new page.
   useEffect(() => {
@@ -417,7 +437,6 @@ useEffect(() => {
         }
       } catch (error: any) {
         if (error.name === 'AbortError' || error.name === 'CanceledError') {
-          console.log("Search aborted");
         } else {
           console.error("Search error:", error);
         }
@@ -461,7 +480,7 @@ useEffect(() => {
     document.addEventListener('click', handleClickOutside);
     return () => document.removeEventListener('click', handleClickOutside);
   }, []);
-  // console.log(token)
+
   const handleLogout = () => {
     router.replace("/");
     dispatch(logout());
@@ -770,7 +789,6 @@ useEffect(() => {
                 const isNewUser = res?.is_new_user || res?.data?.is_new_user || !userObj?.name || userObj?.name.trim() === '' || !userObj?.email || userObj?.email.trim() === '';
 
                 if (isNewUser) {
-                  toast.info("Please fill your profile details.");
                   router.push('/my-account');
                 } else if (redirectPath) {
                   router.push(redirectPath);

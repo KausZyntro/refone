@@ -123,7 +123,6 @@ const ProductInfo: React.FC<ProductInfoProps> = ({ product }) => {
   //     setQuantity(1);
   //     setAddedToCart(true);
   //   }catch (err) {
-  //   console.log(err);
   // }
   // };
   const handleAddToCart = async () => {

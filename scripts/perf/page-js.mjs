@@ -36,10 +36,5 @@ for (const ref of refs) {
 }
 
 rows.sort((a, b) => b.gzip - a.gzip);
-console.log(`url: ${url}`);
-console.log(`html: ${(html.length / 1024).toFixed(1)} KB`);
-console.log(`script/preload refs: ${refs.size} (${rows.length} chunks found)`);
-console.log(`initial JS raw: ${(raw / 1024).toFixed(1)} KB`);
-console.log(`initial JS gzip: ${(gzip / 1024).toFixed(1)} KB`);
-console.log("largest chunks (gzip):");
+
 rows.slice(0, 10).forEach((r) => console.log(`  ${(r.gzip / 1024).toFixed(1)} KB  ${r.file}`));

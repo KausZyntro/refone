@@ -8,7 +8,6 @@ export const fetchDashboardCampaigns = createAsyncThunk(
       // productAPI.getDashboardCampaigns() already returns response.data (axios body)
       // So `response` here IS the API body: { data: [...campaigns] }
       const response = await productAPI.getDashboardCampaigns();
-      console.log("API response body:", response);
       return response; // fulfilled handler extracts .data from this
     } catch (error: any) {
       return rejectWithValue(
@@ -62,10 +61,8 @@ const campaignSlice = createSlice({
       state.isLoading = false;
       // const campaigns = action.payload?.data || [];
       const campaigns = action.payload?.data || [];
-      console.log(campaigns);
       state.campaigns = campaigns;
       state.products = formatProducts(campaigns);
-      // console.log("Formatted Products 👉", formatProducts(campaigns));
     });
     builder.addCase(fetchDashboardCampaigns.rejected, (state, action) => {
       state.isLoading = false;

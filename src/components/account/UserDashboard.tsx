@@ -222,8 +222,8 @@ const UserDashboard = () => {
             }));
 
             if (updateProfileThunk.fulfilled.match(resultAction)) {
-                toast.success("Profile updated successfully!");
                 setProfile(resultAction.payload);
+                toast.success("Profile updated successfully");
             } else {
                 toast.error(resultAction.payload as string || "Failed to update profile");
             }

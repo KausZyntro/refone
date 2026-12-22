@@ -31,11 +31,7 @@ for (const file of files) {
   if (buf.length > 20000) rows.push({ file, raw: buf.length, gzip: gz });
 }
 
-console.log(`route: ${key}`);
-console.log(`chunks: ${files.length}`);
-console.log(`raw total: ${(raw / 1024).toFixed(1)} KB`);
-console.log(`gzip total: ${(gzip / 1024).toFixed(1)} KB`);
-console.log("largest chunks (gzip):");
+
 rows
   .sort((a, b) => b.gzip - a.gzip)
   .slice(0, 8)

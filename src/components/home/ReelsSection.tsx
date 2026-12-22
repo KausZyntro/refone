@@ -12,11 +12,7 @@ import ReelsSlider from "./ReelsSlider";
 
 export default async function ReelsSection() {
   const reels = await STATIC_REELS
-  console.log(reels)
-
   if (!reels || reels.length === 0) return null;
-
-
   const reelData = reels.map((item) => (item))
 
   return <ReelsSlider reels={reelData} />;

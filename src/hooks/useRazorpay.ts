@@ -64,9 +64,6 @@ export const useRazorpay = ({ amount, items, addressId }: UseRazorpayProps) => {
                 color: "#006aaf", // Refone branding color
             },
             handler: async (response: RazorpayResponse) => {
-
-    //             console.log("✅ PAYMENT SUCCESS");
-    // console.log(response)
                 paymentCompleted = true;
                 try {
                     // 1. Create Payment Status in Backend
@@ -81,7 +78,7 @@ export const useRazorpay = ({ amount, items, addressId }: UseRazorpayProps) => {
                     ).unwrap();
 
                     const pymt_id = pmtRes.id;
-                    console.log(pymt_id)
+                    
 
                     // 2. Place Order(s) in Backend
                     // Loop through all items in the cart to place individual orders if the backend requires it.
@@ -114,9 +111,6 @@ export const useRazorpay = ({ amount, items, addressId }: UseRazorpayProps) => {
             },
             modal: {
                  ondismiss: async () => {
-
-        //             console.log("⚠️ PAYMENT POPUP CLOSED");
-        // console.log("paymentCompleted =", paymentCompleted);
                      if (paymentCompleted) {
                         return;
                     }
@@ -128,9 +122,6 @@ export const useRazorpay = ({ amount, items, addressId }: UseRazorpayProps) => {
                     amount,
                 })
                 ).unwrap();
-
-                // console.log("Pending status saved", res);
-
                     toast.info("Payment cancelled.");
                 },
             },

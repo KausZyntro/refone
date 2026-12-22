@@ -24,7 +24,6 @@ const AddressCard: React.FC<AddressCardProps> = ({ address, onEdit, onDelete }) 
     //             return <MdLocationOn size={20} />;
     //     }
     // };
-    console.log(address.name)
     return (
         <div className="address-card">
             {/* <div className="card-header">

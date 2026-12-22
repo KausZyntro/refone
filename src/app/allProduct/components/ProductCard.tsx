@@ -95,7 +95,7 @@ const productHref = `/products/${slug}${availableVariant?.id ? `?variant=${avail
                                 const stock = availableVariant?.inventory?.available_stock ?? 0;
                                 const isOutOfStock = stock <= 0;
                         
-                        // console.log(firstVariant)
+                      
                         return (
                             <>
                                 <div className={styles.priceRow}>

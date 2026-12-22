@@ -183,8 +183,6 @@ async function main() {
     bytesByType,
     ...metrics,
   };
-  console.log(JSON.stringify(out, null, 2));
-
   await send("Target.closeTarget", { targetId });
   ws.close();
 }

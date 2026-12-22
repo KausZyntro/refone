@@ -39,8 +39,7 @@ const AddressSelector: React.FC = () => {
     //     }
     // }, [addresses, selectedAddressId, dispatch]);
 
-    // console.log("selectedAddressId", selectedAddressId);
-
+    
     const handleSelectAddress = (id: number) => {
         dispatch(setSelectedAddress(id));
     };

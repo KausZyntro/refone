@@ -52,11 +52,7 @@ export const removeFromCart = createAsyncThunk(
     "cart/removeItem",
     async (cart_id: number, { rejectWithValue }) => {
         try {
-            // const response = await cartAPI.removeItem(cart_id);
-            // // console.log(cart_id);
-            // return response as { status: string; code: string; message: string; data: { cart_id: number } };
             await cartAPI.removeItem(cart_id);
-
             return { cart_id }
         } catch (error: any) {
             return rejectWithValue(
@@ -375,8 +371,6 @@ const cartSlice = createSlice({
                 state.lastFetchedAt = 0;
 
                 const cartId = payload.cart_id;
-                console.log(cartId)
-
                 const index = state.items.findIndex(i => i.id === cartId);
                 if (index !== -1) {
                     const item = state.items[index];
@@ -436,6 +430,21 @@ const cartSlice = createSlice({
 
                 // Rollback or Re-fetch? For now, we logic to revert could be complex.
                 // It's better to re-fetch cart summary on error to ensure sync.
+            })
+            // Clear the logged-in user's cart when they log out so the badge
+            // count does not stay on screen.
+            .addCase("auth/logout", (state) => {
+                state.items = [];
+                state.pricing = null;
+                state.totalQuantity = 0;
+                state.isLoading = false;
+                state.error = null;
+                state.successMessage = null;
+                state.lastFetchedAt = 0;
+                state.summaryUserId = null;
+                if (typeof window !== "undefined") {
+                    localStorage.removeItem(GUEST_CART_KEY);
+                }
             });
     },
 });

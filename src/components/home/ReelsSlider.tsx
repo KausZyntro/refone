@@ -138,8 +138,6 @@ const ReelCard: React.FC<ReelCardProps> = ({ reel }) => {
   }, []);
 
   const viewCount = reel.play_count ?? reel.like_count ?? 0;
-  // console.log("ye rha video",reel.media_url)
-
   return (
     <div className="reel-card" onClick={handlePlayPause}>
       {/* Video */}

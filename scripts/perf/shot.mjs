@@ -55,7 +55,6 @@ async function main() {
     );
     const file = `scripts/perf/out/${prefix}-${vp.name}.png`;
     await fs.writeFile(file, Buffer.from(data, "base64"));
-    console.log("saved", file);
   }
   await send("Target.closeTarget", { targetId });
   ws.close();

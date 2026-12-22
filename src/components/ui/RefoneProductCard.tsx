@@ -14,7 +14,6 @@ const RefoneProductCard = ({ product }: { product: any }) => {
   const inboundStock = product.inbound_stock ?? 0;
   const isActive = product.is_active === 1;
   const isOutOfStock = stock <= 0 && inboundStock <= 0 && !isActive;
-  // console.log(isOutOfStock)
   const slug = product.name
   .toLowerCase()
   .replace(/\s+/g, "-")

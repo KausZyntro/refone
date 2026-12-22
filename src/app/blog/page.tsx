@@ -31,17 +31,16 @@ import type { BlogPost } from '@/types/blog';
 //   try {
 //     // Append _embed to get featured images and authors from WP
 //     const url = baseUrl.includes('?') ? `${baseUrl}&_embed` : `${baseUrl}?_embed`;
-//     console.log("Fetching blogs from:", url);
+
 
 //     const response = await fetch(url, {
 //       next: { revalidate: 60 },
 //     });
 
-//     // console.log("Response status:", response.status);
-//     // console.log("Response ok:", response.ok);
+
 
 //     const rawData = await response.json();
-//     // console.log("API Response:", rawData);
+
 
 //     if (!response.ok) return [];
 

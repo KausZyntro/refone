@@ -87,6 +87,25 @@ export const googleLoginUser = createAsyncThunk(
 
       return rejectWithValue(
         error.response?.data?.message ||
+        error?.message ||
+        "Google login failed"
+      );
+    }
+  }
+);
+
+// Finishes Google login after the redirect back from Google.
+// Returns null when the page load is not a Google redirect.
+export const completeGoogleLogin = createAsyncThunk(
+  "auth/completeGoogleLogin",
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await authAPI.googleLoginComplete();
+      return response;
+    } catch (error: any) {
+      return rejectWithValue(
+        error.response?.data?.message ||
+        error?.message ||
         "Google login failed"
       );
     }
@@ -119,7 +138,6 @@ export const verifyOtpUser = createAsyncThunk(
   ) => {
     try {
       const response = await authAPI.verifyOTP(user_id, otp, "web");
-      // console.log(response?.data?.user);
       const token = response?.data?.token;
       const maxTime = response?.data?.refreshTime || "24";
       const hour = parseInt(maxTime);
@@ -128,6 +146,47 @@ export const verifyOtpUser = createAsyncThunk(
       return {
         ...(response.data || response),
         maxTimeInSeconds
+      };
+    } catch (error: any) {
+      return rejectWithValue(
+        error.response?.data?.message || "OTP Verification failed"
+      );
+    }
+  }
+);
+
+/* ---------------- MOBILE OTP ---------------- */
+
+export const sendMobileOtp = createAsyncThunk(
+  "auth/send-mobile-otp",
+  async (mobile: string, { rejectWithValue }) => {
+    try {
+      const response = await authAPI.sendMobileOtp(mobile);
+      return response?.data || response;
+    } catch (error: any) {
+      return rejectWithValue(
+        error.response?.data?.message || "Failed to send OTP"
+      );
+    }
+  }
+);
+
+export const verifyMobileOtpUser = createAsyncThunk(
+  "auth/verify-mobile-otp",
+  async (
+    { mobile, otp, device_name = "web" }: { mobile: string; otp: string; device_name?: string },
+    { rejectWithValue }
+  ) => {
+    try {
+      const response = await authAPI.verifyMobileOtp(mobile, otp, device_name);
+      const data = response?.data || response || {};
+      const refreshTime = data?.refreshTime || "24";
+      const hour = parseInt(refreshTime);
+      const maxTimeInSeconds = (isNaN(hour) ? 24 : hour) * 60 * 60;
+
+      return {
+        ...response,
+        maxTimeInSeconds,
       };
     } catch (error: any) {
       return rejectWithValue(
@@ -190,6 +249,42 @@ const initialState: AuthState = {
 
 /* ---------------- SLICE ---------------- */
 
+// Saves the user and token from a Google login response.
+// Does nothing when the payload is empty (for example, before the redirect).
+const applyGoogleLoginResult = (state: AuthState, payload: any) => {
+  state.isLoading = false;
+  if (!payload) return;
+
+  // Robust extraction of user and token
+  const rawUser = normalizeUser(payload);
+  const token = payload?.token || payload?.data?.token;
+
+  const refreshTime = payload?.refreshTime || payload?.data?.refreshTime || "24";
+  const hour = parseInt(refreshTime);
+  const maxTimeInSeconds = hour * 60 * 60;
+
+  if (token && rawUser) {
+    const user = rawUser;
+
+    if (typeof window !== "undefined") {
+      document.cookie = `token=${token}; path=/; max-age=${maxTimeInSeconds}; SameSite=Lax; Secure`;
+      const expiry = Date.now() + maxTimeInSeconds * 1000;
+
+      localStorage.setItem(
+        "auth",
+        JSON.stringify({
+          token,
+          user,
+          expiry,
+        })
+      );
+    }
+    state.user = user;
+    state.token = token;
+    state.isAuthenticated = true;
+  }
+};
+
 const authSlice = createSlice({
   name: "auth",
   initialState,
@@ -197,6 +292,8 @@ const authSlice = createSlice({
     logout: (state) => {
       state.user = null;
       state.token = null;
+      state.isAuthenticated = false;
+      state.error = null;
 
       if (typeof window !== "undefined") {
         localStorage.removeItem("auth");
@@ -255,38 +352,19 @@ const authSlice = createSlice({
     });
 
     builder.addCase(googleLoginUser.fulfilled, (state, { payload }) => {
-      state.isLoading = false;
-      // Robust extraction of user and token
-      const rawUser = normalizeUser(payload);
-      const token = payload?.token || payload?.data?.token;
-      
-      const refreshTime = payload?.refreshTime || payload?.data?.refreshTime || "24";
-      const hour = parseInt(refreshTime);
-      const maxTimeInSeconds = hour * 60 * 60;
-
-      if (token && rawUser) {
-        const user = rawUser;
-
-        if (typeof window !== "undefined") {
-          document.cookie = `token=${token}; path=/; max-age=${maxTimeInSeconds}; SameSite=Lax; Secure`;
-          const expiry = Date.now() + maxTimeInSeconds * 1000;
-
-          localStorage.setItem(
-            "auth",
-            JSON.stringify({
-              token,
-              user,
-              expiry,
-            })
-          );
-        }
-        state.user = user;
-        state.token = token;
-        state.isAuthenticated = true;
-      }
+      applyGoogleLoginResult(state, payload);
     });
 
     builder.addCase(googleLoginUser.rejected, (state, { payload }) => {
+      state.isLoading = false;
+      state.error = payload as string;
+    });
+
+    builder.addCase(completeGoogleLogin.fulfilled, (state, { payload }) => {
+      applyGoogleLoginResult(state, payload);
+    });
+
+    builder.addCase(completeGoogleLogin.rejected, (state, { payload }) => {
       state.isLoading = false;
       state.error = payload as string;
     });
@@ -347,6 +425,58 @@ const authSlice = createSlice({
     builder.addCase(verifyOtpUser.rejected, (state, { payload }) => {
       state.isLoading = false;
       state.error = payload as string;
+    });
+
+    /* MOBILE OTP */
+
+    builder.addCase(sendMobileOtp.pending, (state) => {
+      state.isLoading = true;
+      state.error = null;
+    });
+
+    builder.addCase(sendMobileOtp.fulfilled, (state) => {
+      state.isLoading = false;
+    });
+
+    builder.addCase(sendMobileOtp.rejected, (state) => {
+      state.isLoading = false;
+    });
+
+    builder.addCase(verifyMobileOtpUser.pending, (state) => {
+      state.isLoading = true;
+      state.error = null;
+    });
+
+    builder.addCase(verifyMobileOtpUser.fulfilled, (state, { payload }) => {
+      state.isLoading = false;
+      const rawUser = normalizeUser(payload);
+      const token = payload?.token || payload?.data?.token;
+      const maxTimeInSeconds = payload?.maxTimeInSeconds || 24 * 60 * 60;
+
+      if (token && rawUser) {
+        const user = rawUser;
+
+        if (typeof window !== "undefined") {
+          document.cookie = `token=${token}; path=/; max-age=${maxTimeInSeconds}; SameSite=Lax; Secure`;
+          const expiry = Date.now() + maxTimeInSeconds * 1000;
+
+          localStorage.setItem(
+            "auth",
+            JSON.stringify({
+              token,
+              user,
+              expiry,
+            })
+          );
+        }
+        state.user = user;
+        state.token = token;
+        state.isAuthenticated = true;
+      }
+    });
+
+    builder.addCase(verifyMobileOtpUser.rejected, (state) => {
+      state.isLoading = false;
     });
 
     /* UPDATE PROFILE */

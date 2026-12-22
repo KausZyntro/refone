@@ -37,7 +37,6 @@ const getBlogBySlug = cache(async (slug: string): Promise<BlogPost | null> => {
 // export async function generateMetadata({ params }: Props): Promise<Metadata> {
 //   const { slug } = await params;
 //   const blog = await getBlogBySlug(slug);
-//   console.log(blog);
 //   if (!blog) {
 //     return { title: 'Blog Not Found | Refone' };
 //   }
@@ -51,11 +50,7 @@ const getBlogBySlug = cache(async (slug: string): Promise<BlogPost | null> => {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const {slug} = await params; 
-  // console.log('Slug:', slug);
-
   const blog = await getBlogBySlug(slug);
-  //  console.log('Blog Data:', blog);
-
    const cleanDescription =
   (blog?.excerpt?.rendered || '')
     .replace(/<[^>]*>/g, '')

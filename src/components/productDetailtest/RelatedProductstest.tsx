@@ -90,9 +90,6 @@ const RelatedProductstest: React.FC<RelatedProductsTestProps> = ({ products, sel
                     const isActive = variant?.inventory?.is_active === 1;
                     const isInStock = stock > 0 || inboundStock > 0 || isActive;
 
-                    // console.log(variant)
-                    console.log(variant?.pricing?.selling_price
-)
                     return (
                         <div 
                             key={product.id} 

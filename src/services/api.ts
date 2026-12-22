@@ -67,7 +67,7 @@ api.interceptors.request.use((config) => {
             config.headers.Authorization = `Bearer ${token}`;
             // config.headers.Authorization = token;
         }
-        // console.log("REQUEST HEADERS:", config.headers);
+        
 
     }
     return config;
@@ -86,18 +86,23 @@ export const authAPI = {
         }
         if (password) payload.password = password;
         const response = await api.post("login", payload);
-        // console.log("FULL RESPONSE:", response);
         return response.data;
     },
     register: async (data: { name: string; email: string; password: string; phone: string; role_id?: number }) => {
         const payload = { ...data, role_id: data.role_id || 3 };
         const response = await api.post("register", payload);
-        // console.log("FULL RESPONSE:", response);
         return response.data;
     },
     verifyOTP: async (user_id: number, otp: string, device_name: string = "web") => {
         const response = await api.post("verify-otp", { user_id, otp, device_name });
-        // console.log("OTP VERIFY FULL RESPONSE:", response);
+        return response.data;
+    },
+    sendMobileOtp: async (mobile: string) => {
+        const response = await api.post("mobile/send-otp", { mobile });
+        return response.data;
+    },
+    verifyMobileOtp: async (mobile: string, otp: string, device_name: string = "web") => {
+        const response = await api.post("mobile/verify-otp", { mobile, otp, device_name });
         return response.data;
     },
     forgotPassword: async (email: string) => {
@@ -118,22 +123,55 @@ export const authAPI = {
         return response.data;
     },
     googleLogin: async () => {
-    try {
-
-        // Firebase is loaded only when the user explicitly starts Google sign-in.
-        // This keeps the SDK out of the bundle of every page that uses the API.
-        const [{ signInWithPopup }, { auth, googleProvider }] = await Promise.all([
+        const [{ signInWithPopup, signInWithRedirect }, { auth, googleProvider }] = await Promise.all([
             import("firebase/auth"),
             import("./firebase"),
         ]);
 
-        // Open Google popup
-        const result = await signInWithPopup(
-            auth,
-            googleProvider
-        );
+        let result;
+        try {
+            result = await signInWithPopup(auth, googleProvider);
+        } catch (error: any) {
+            // The browser blocked the popup. Fall back to the redirect flow;
+            // the login then finishes in googleLoginComplete() after Google
+            // sends the user back.
+            if (error?.code === "auth/popup-blocked") {
+                await signInWithRedirect(auth, googleProvider);
+                return null;
+            }
+            throw error;
+        }
 
         const user = result.user;
+
+        const formData = new FormData();
+        formData.append("email", user.email || "");
+
+        const response = await api.post(
+            "google-login",
+            formData,
+            {
+                headers: {
+                    "Content-Type": "multipart/form-data",
+                    "Accept": "application/json",
+                },
+            }
+        );
+
+        return response.data;
+    },
+    googleLoginComplete: async () => {
+        // Finish Google sign-in after the redirect back from Google.
+        const [{ getRedirectResult }, { auth }] = await Promise.all([
+            import("firebase/auth"),
+            import("./firebase"),
+        ]);
+
+        const result = await getRedirectResult(auth);
+        const user = result?.user;
+        if (!user) {
+            return null;
+        }
 
         // Prepare form-data
         const formData = new FormData();
@@ -152,18 +190,13 @@ export const authAPI = {
         );
 
         return response.data;
-
-    } catch (error: any) {
-        throw error;
-    }
-},
+    },
 
 };
 
 export const userAPI = {
     getUserProfile: async () => {
         const response = await api.get("user-profile");
-        // console.log(response?.data);
         return response.data;
     },
     updateProfile: async (data: { name: string; email: string; phone: string }) => {
@@ -330,7 +363,7 @@ export const cartAPI = {
                 cart_id: cart_id
             }
         });
-        // console.log("REMOVE FROM CART RESPONSE:", response.data);
+        
         return response.data;
     },
     updateCartQuantity: async (cart_id: number, action: "increase" | "decrease") => {

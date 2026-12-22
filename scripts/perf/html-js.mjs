@@ -40,12 +40,6 @@ for (const ref of refs) {
   rows.push({ file: ref, raw: buf.length, gzip: gz });
 }
 
-console.log("route: /" + routeArg);
-console.log("html: " + (Buffer.byteLength(html) / 1024).toFixed(1) + " KB");
-console.log("script/preload refs: " + refs.size + " (" + rows.length + " chunks found)");
-console.log("initial JS raw: " + (raw / 1024).toFixed(1) + " KB");
-console.log("initial JS gzip: " + (gzip / 1024).toFixed(1) + " KB");
-console.log("largest chunks (gzip):");
 rows
   .sort((a, b) => b.gzip - a.gzip)
   .slice(0, 10)

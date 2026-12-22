@@ -207,10 +207,7 @@ export default function ExchangeForm() {
     setAnswers(prev => ({ ...prev, [questionId]: optionId }));
   };
 
-  console.log(priceBreakdownData?.deductions[0]?.type)
-
 const handleAssesment = () => {
-  console.log("clicked", isAuthenticated);
    if (!isAuthenticated) {
       dispatch(openLoginModal());
       return;
@@ -225,8 +222,6 @@ const handleAssesment = () => {
       dispatch(openLoginModal());
       return;
     }
-    console.log(assessmentId)
-
     // Basic validation: check if all questions in the current step are answered
     if (currentStep > 1 && currentStep < 7) {
       let allAnswered = true;
@@ -239,8 +234,6 @@ const handleAssesment = () => {
             // break;
           }
           if (answers[question.id]) {
-            console.log("question_id:", question.id);
-            console.log("option_id:", answers[question.id]);
             stepAnswers.push({
                question_id: question.id,
                option_id: answers[question.id]
@@ -252,15 +245,11 @@ const handleAssesment = () => {
       // if (!allAnswered) {
       //   toast.error('Please answer all questions before proceeding.');
       //   return;
-      console.log("Assessment ID currently is:", assessmentId);
-      console.log("Step answers prepared:", stepAnswers);
-      
       if (assessmentId) {
         const payload = {
             step: currentStep - 1,
             answers: stepAnswers
         };
-        console.log("Dispatching step submission with payload:", payload);
         dispatch(submitBuybackAssessmentStepRequest({ assessmentId, payload })).unwrap().then(() => {
             setCurrentStep(prev => prev + 1);
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -305,7 +294,6 @@ const handleAssesment = () => {
         };
         
         dispatch(submitDeviceBuybackRequest(payload)).unwrap().then((res) => {
-          // console.log("Device Buyback Response:", res);
           const assessmentFormData = new FormData();
           assessmentFormData.append('customer_id', String(user?.id || ''));
           assessmentFormData.append('device_id', String(res?.id || res?.data?.id || res?.device_id || '1')); // Defaulting to '1' if id not found just in case
@@ -313,18 +301,14 @@ const handleAssesment = () => {
           assessmentFormData.append('model_id', String(selectedModel));
 
           dispatch(submitBuybackAssessmentRequest(assessmentFormData)).unwrap().then((assessmentRes) => {
-            console.log("Assessment Response received:", assessmentRes);
             const extractedId = assessmentRes?.data?.id || assessmentRes?.id || assessmentRes?.assessment_id;
-            console.log("Extracted assessment ID:", extractedId);
             setAssessmentId(extractedId);
             setCurrentStep(prev => prev + 1);
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }).catch((err) => {
-            console.error("Buyback Assessment API Error:", err);
             toast.error(typeof err === 'string' ? err : err?.message || 'Failed to submit buyback assessment');
           });
         }).catch((err) => {
-          console.error("Device Buyback API Error:", err);
           toast.error(typeof err === 'string' ? err : err?.message || 'Failed to submit device details');
         });
         return;
@@ -615,11 +599,7 @@ const handleAssesment = () => {
 
 
   if (currentStep === 7) {
-    console.log("DEBUG: isLoadingPriceBreakdown =", isLoadingPriceBreakdown);
-    console.log("DEBUG: raw priceBreakdownData from Redux =", priceBreakdownData);
-    console.log("DEBUG: parsed finalDeductions =", finalDeductions);
-    console.log("DEBUG: parts =", finalDeductions.filter((d: any) => d.type === 'part'));
-    console.log("DEBUG: conditions =", finalDeductions.filter((d: any) => d.type === 'condition'));
+ 
   }
 
 

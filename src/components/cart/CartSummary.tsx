@@ -18,8 +18,6 @@ import SnapmintEMI from "../SnapmintLoader";
 //     const initialize = () => {
 //       const container = document.getElementById("cart-snapmint");
 
-//       console.log("Cart Snapmint container:", container);
-//       console.log("Snapmint loadOnPage:", window.loadOnPage);
 
 //       if (
 //         container &&

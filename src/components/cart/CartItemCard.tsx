@@ -42,8 +42,6 @@ const CartItemCard: React.FC<CartItemCardProps> = ({ item }) => {
             }
         }
     };
-    console.log(item.id);
-
     const handleRemove = () => {
         dispatch(removeItem({ id: item.id }));
         dispatch(removeFromCart(item.id));
@@ -53,8 +51,6 @@ const CartItemCard: React.FC<CartItemCardProps> = ({ item }) => {
     const itemTotal = item.item_total || (priceAmount * quantity);
 
     const imageUrl = variantInfo?.images?.[0]?.image_url || item.product?.image;
-    console.log(imageUrl)
-
     return (
         <div className="cart-item-card">
             <div className="cart-item-image-wrapper">
