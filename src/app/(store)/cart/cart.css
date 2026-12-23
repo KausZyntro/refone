@@ -24,8 +24,8 @@
     /* max-w-7xl; */
     max-width: 80rem;
     /* Fixed navbar is about 152px tall on desktop. */
-    margin: 180px auto 32px;
-    padding: 1.5rem 1rem 2rem;
+    margin: 139px auto 32px;
+    padding: 0 1rem 2rem;
     animation: fadeIn 0.4s ease-out forwards;
 }
 
@@ -44,6 +44,10 @@
 }
 
 /* Header */
+.cart-header {
+    padding-top: 40px;
+}
+
 .cart-header h1 {
     font-size: 1.5rem;
     line-height: 1.25;
@@ -617,13 +621,13 @@ input[type="number"].no-spinners {
 }
 @media (max-width: 990px) {
     .cart-container {
-        margin: 149px auto 32px;
+        margin: 136px auto 32px;
     }
 }
 
 @media (max-width: 639px) {
     .cart-container {
-        margin-top: 132px;
-        padding-top: 1rem;
+        margin-top: 120px;
+        padding-top: 0;
     }
 }

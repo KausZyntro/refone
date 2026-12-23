@@ -4,12 +4,14 @@ import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
 import { fetchAddresses, setSelectedAddress, addAddress, updateAddress, deleteAddress } from "@/redux/features/addressSlice";
+import { openLoginModal, setRedirectPath } from "@/redux/features/authSlice";
 import { FiPlus, FiCheckCircle, FiEdit2, FiTrash2 } from "react-icons/fi";
 import AddressModal from "../address/AddressModal";
 import "@/styles/AddressManagement.css";
 import { toast } from "react-toastify";
 
 const AddressSelector: React.FC = () => {
+    const PENDING_ADDRESS_KEY = "checkoutPendingAddress";
     const dispatch = useDispatch<AppDispatch>();
     const { addresses, selectedAddressId, isLoading } = useSelector((state: RootState) => state.address);
     const { user } = useSelector((state: RootState) => state.auth);
@@ -24,6 +26,35 @@ const AddressSelector: React.FC = () => {
             dispatch(fetchAddresses(user.id));
         }
     }, [dispatch, user?.id, addresses.length]);
+
+    useEffect(() => {
+        if (!user?.id) return;
+
+        const savedDraft = sessionStorage.getItem(PENDING_ADDRESS_KEY);
+        if (!savedDraft) return;
+
+        let addressDraft: any;
+        try {
+            addressDraft = JSON.parse(savedDraft);
+        } catch {
+            sessionStorage.removeItem(PENDING_ADDRESS_KEY);
+            return;
+        }
+
+        sessionStorage.removeItem(PENDING_ADDRESS_KEY);
+        dispatch(addAddress({ ...addressDraft, user_id: user.id }))
+            .unwrap()
+            .then((response: any) => {
+                const newAddress = response?.data || response;
+                if (newAddress?.id) dispatch(setSelectedAddress(newAddress.id));
+                setIsModalOpen(false);
+                toast.success("Address saved successfully");
+            })
+            .catch((error) => {
+                toast.error(typeof error === "string" ? error : "Failed to save address.");
+                setIsModalOpen(true);
+            });
+    }, [dispatch, user?.id]);
 
 
     // Automatically select the first address if none is selected and addresses exist
@@ -100,7 +131,13 @@ const cancelDelete = () => {
 };
 
     const handleSaveAddress = async (formData: any) => {
-        if (!user?.id) return;
+        if (!user?.id) {
+            sessionStorage.setItem(PENDING_ADDRESS_KEY, JSON.stringify(formData));
+            dispatch(setRedirectPath("/checkout"));
+            setIsModalOpen(false);
+            dispatch(openLoginModal());
+            return;
+        }
 
         const addressData = {
             ...formData,

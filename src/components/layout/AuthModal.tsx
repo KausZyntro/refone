@@ -126,7 +126,7 @@ const AuthModal = ({ isOpen, onClose, openOtp, openForgotPassword }: { isOpen: b
       .then((res: any) => {
         toast.success("Login Successful!");
 
-        router.replace("/my-account");
+        router.replace(redirectPath || "/my-account");
         dispatch(clearRedirectPath());
         onClose();
       })
@@ -145,7 +145,7 @@ const AuthModal = ({ isOpen, onClose, openOtp, openForgotPassword }: { isOpen: b
 
         toast.success("Logged in successfully with Google!");
         
-        router.replace("/my-account");
+        router.replace(redirectPath || "/my-account");
         dispatch(clearRedirectPath());
         onClose();
       })

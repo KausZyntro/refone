@@ -1,0 +1,406 @@
+.wrapper {
+    background: #fff;
+    border: 1px solid #e5e8ec;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(16, 24, 40, 0.06);
+    padding: 28px 30px;
+    margin: 24px 0 40px;
+}
+
+.headingRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.heading {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1b2430;
+}
+
+.writeReviewBtn {
+    border: none;
+    border-radius: 8px;
+    background: #1b2430;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 16px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.writeReviewBtn:hover {
+    background: #334155;
+}
+
+.topRow {
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+}
+
+.scoreBlock {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 130px;
+}
+
+.scoreBox {
+    width: 62px;
+    height: 54px;
+    border-radius: 10px;
+    background: #38a852;
+    color: #fff;
+    font-size: 26px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scoreStars {
+    display: flex;
+    gap: 4px;
+    margin-top: 10px;
+    font-size: 17px;
+}
+
+.scoreCount {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.barsBlock {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 4px;
+}
+
+.barRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.barStar {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    width: 26px;
+    font-size: 11px;
+    color: #9aa3af;
+    flex-shrink: 0;
+}
+
+.barStar svg {
+    font-size: 10px;
+}
+
+.barTrack {
+    flex: 1;
+    height: 4px;
+    border-radius: 4px;
+    background: #dfe3e8;
+    overflow: hidden;
+}
+
+.barFill {
+    height: 100%;
+    border-radius: 4px;
+    background: #1b2430;
+}
+
+.barCount {
+    width: 28px;
+    text-align: right;
+    font-size: 11px;
+    color: #6b7280;
+    flex-shrink: 0;
+}
+
+.usersSay {
+    background: #f8f9fb;
+    border: 1px solid #e7eaee;
+    border-radius: 12px;
+    padding: 18px 20px 20px;
+    margin-top: 22px;
+}
+
+.usersSayTitle {
+    margin: 0 0 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1b2430;
+}
+
+.usersSayGrid {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 28px;
+}
+
+.smallLabel {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #6b7280;
+    margin-bottom: 10px;
+}
+
+.sentimentRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.sentimentRow:last-child {
+    margin-bottom: 0;
+}
+
+.sentimentLabel {
+    width: 62px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #2b3440;
+    flex-shrink: 0;
+}
+
+.sentimentTrack {
+    flex: 1;
+    height: 5px;
+    border-radius: 4px;
+    background: #dfe3e8;
+    overflow: hidden;
+}
+
+.sentimentFill {
+    height: 100%;
+    border-radius: 4px;
+    background: #c3c9d1;
+}
+
+.sentimentFillPositive {
+    height: 100%;
+    border-radius: 4px;
+    background: #38a852;
+}
+
+.sentimentValue {
+    width: 38px;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 700;
+    color: #1b2430;
+    flex-shrink: 0;
+}
+
+.prosBlock {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.prosTag {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #e7f6ec;
+    color: #2f8f49;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.sortRow {
+    display: flex;
+    justify-content: flex-end;
+    margin: 18px 0 6px;
+}
+
+.sortBox {
+    position: relative;
+    display: inline-block;
+}
+
+.sortTrigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #cfd5dd;
+    border-radius: 10px;
+    padding: 9px 14px;
+    background: #fff;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+}
+
+.sortLabel {
+    font-size: 13px;
+    color: #5b6573;
+    font-weight: 400;
+}
+
+.sortValue {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1b2430;
+    min-width: 88px;
+    text-align: left;
+}
+
+.sortChevron {
+    font-size: 11px;
+    color: #6b7280;
+    transition: transform 0.15s;
+}
+
+.sortChevronOpen {
+    transform: rotate(180deg);
+}
+
+.sortMenu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 100%;
+    list-style: none;
+    margin: 0;
+    padding: 6px;
+    background: #fff;
+    border: 1px solid #d9dee5;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(16, 24, 40, 0.12);
+    z-index: 20;
+}
+
+.sortOption {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    border-radius: 6px;
+    padding: 9px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    color: #2b3440;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.sortOption:hover {
+    background: #f1f5f9;
+}
+
+.sortOptionActive {
+    background: #eaf4ff;
+    color: #0b63a8;
+    font-weight: 600;
+}
+
+.reviewList {
+    display: flex;
+    flex-direction: column;
+    margin-top: 8px;
+}
+
+.reviewItem {
+    padding: 16px 0;
+    border-bottom: 1px solid #eceff3;
+}
+
+.reviewItem:last-child {
+    border-bottom: none;
+}
+
+.reviewTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.reviewStars {
+    display: flex;
+    gap: 3px;
+    font-size: 14px;
+}
+
+.reviewDate {
+    font-size: 11px;
+    color: #7b8492;
+}
+
+.reviewTitle {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1b2430;
+}
+
+.reviewBody {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #5b6573;
+    line-height: 1.5;
+}
+
+.reviewAuthor {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.reviewName {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1b2430;
+}
+
+.verifiedIcon {
+    color: #2f8ff5;
+    font-size: 13px;
+}
+
+.emptyText {
+    margin: 8px 0;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+@media (max-width: 1024px) {
+    .wrapper {
+        padding: 20px 16px;
+        margin: 16px 0 32px;
+    }
+
+    .topRow {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .barsBlock {
+        width: 100%;
+    }
+
+    .usersSayGrid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .headingRow {
+        flex-wrap: wrap;
+    }
+}

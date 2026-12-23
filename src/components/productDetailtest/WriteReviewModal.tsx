@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import styles from "./WriteReviewModal.module.css";
 import { FaStar } from "react-icons/fa";
-import { useSelector } from "react-redux";
-import { RootState } from "@/redux/store";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "@/redux/store";
+import { openLoginModal } from "@/redux/features/authSlice";
 import { feedbackAPI } from "@/services/api";
 import { toast } from "react-toastify";
 
@@ -14,6 +15,7 @@ interface WriteReviewModalProps {
 }
 
 export default function WriteReviewModal({ isOpen, onClose, productId, onReviewSubmitted }: WriteReviewModalProps) {
+    const dispatch = useDispatch<AppDispatch>();
     const { user } = useSelector((state: RootState) => state.auth);
     const [rating, setRating] = useState(0);
     const [hoverRating, setHoverRating] = useState(0);
@@ -26,7 +28,8 @@ export default function WriteReviewModal({ isOpen, onClose, productId, onReviewS
         e.preventDefault();
         
         if (!user) {
-            toast.error("Please login to write a review.");
+            onClose();
+            dispatch(openLoginModal());
             return;
         }
 
