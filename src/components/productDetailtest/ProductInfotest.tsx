@@ -295,35 +295,22 @@ const ProductInfotest: React.FC<ProductInfoTestProps> = ({ product, selectedVari
             <div className={styless.trustStrip}>
     <div className={styless.trustItem}>
         <span className={styless.trustIcon}><LuRefreshCcw /></span>
-        <div>
-            <span className={styless.trustTitle}>7 Days Replacement</span>
-            <span className={styless.trustDesc}>Not satisfied? Replace it easily</span>
-        </div>
+        <span className={styless.trustTitle}>7 Days<br />Replacement</span>
     </div>
 
     <div className={styless.trustItem}>
         <span className={styless.trustIcon}><FaTruckFast /></span>
-        <div>
-            <span className={styless.trustTitle}>Fast Delivery</span>
-            <span className={styless.trustDesc}>Fast & secure delivery</span>
-        </div>
+        <span className={styless.trustTitle}>Fast<br />Delivery</span>
     </div>
 
     <div className={styless.trustItem}>
         <span className={styless.trustIcon}><FaCreditCard /></span>
-        <div>
-            <span className={styless.trustTitle}>Pay on Delivery</span>
-            <span className={styless.trustDesc}>Coming soon</span>
-        </div>
+        <span className={styless.trustTitle}>Pay on<br />Delivery</span>
     </div>
 
-    {/* 4th Box */}
     <div className={styless.trustItem}>
         <span className={styless.trustIcon}><FaShieldAlt /></span>
-        <div>
-            <span className={styless.trustTitle}>Secure Payment</span>
-            <span className={styless.trustDesc}>100% secure checkout</span>
-        </div>
+        <span className={styless.trustTitle}>Secure<br />Payment</span>
     </div>
 </div>
 
