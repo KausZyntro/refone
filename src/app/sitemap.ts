@@ -9,7 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1,
     },
     {
-      url: "https://refone.co.in/blog",
+      url: "https://refone.co.in/blogs",
       lastModified: new Date(),
       changeFrequency: "daily",
       priority: 0.9,

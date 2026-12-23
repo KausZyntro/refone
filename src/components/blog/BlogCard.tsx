@@ -55,7 +55,7 @@ const BlogCard: FC<BlogCardProps> = ({ blog }) => {
   const excerpt = typeof rawExcerpt === 'string' ? rawExcerpt.replace(/<[^>]+>/g, '').trim() : '';
 
   return (
-    <Link href={slug ? `/blog/${slug}` : '#'} className={styles.card}>
+    <Link href={slug ? `/blogs/${slug}` : '#'} className={styles.card}>
       <div className={styles.imageContainer}>
         {/* We use unoptimized for placeholders. In production, remove unoptimized and use valid image domains */}
         <BlogCardImage src={coverImage} alt={title} className={styles.image} />

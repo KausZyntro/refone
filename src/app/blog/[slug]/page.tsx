@@ -68,7 +68,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // title: `${slug} | Refone`,
     title: `${blog?.title?.rendered || blog?.title} | Refone`,
     alternates: {
-      canonical: `https://refone.co.in/blog/${slug}`,
+      canonical: `https://refone.co.in/blogs/${slug}`,
     },
     robots: {
       index: true,
@@ -170,7 +170,7 @@ const faqSchema = faqData || null;
         {/* <div className={styles.breadcrumb}>
           <Link href="/">Home</Link>
           <span>›</span>
-          <Link href="/blog">Blogs</Link>
+          <Link href="/blogs">Blogs</Link>
           <span>›</span>
           {title}
         </div> */}

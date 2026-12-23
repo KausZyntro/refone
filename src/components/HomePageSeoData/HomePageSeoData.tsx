@@ -8,8 +8,8 @@ const siteBaseUrl = (
   process.env.NEXT_PUBLIC_BASE_URL || "https://refone.co.in"
 ).replace(/\/+$/, "");
 
-const underFiftyThousandUrl = `${siteBaseUrl}/blog/best-iphone-under-50000-india`;
-const underThirtyThousandUrl = `${siteBaseUrl}/blog/best-refurbished-iphone-under-30000-in-india`;
+const underFiftyThousandUrl = `${siteBaseUrl}/blogs/best-iphone-under-50000-india`;
+const underThirtyThousandUrl = `${siteBaseUrl}/blogs/best-refurbished-iphone-under-30000-in-india`;
 
 const howrahStoreUrl =
   "https://www.google.com/search?sca_esv=912f7c93a37788d4&hl=en-GB&authuser=0&sxsrf=AKL5yDiR7tKr1eXj4dj6VqiNcx4BCyJPug:1795677434897&kgmid=/g/11zz69j7z6&q=Refone&shem=dlvs1,epsd1,esd2e,ltae,rimspwouoe,sdpie&shndl=30&source=sh/x/loc/uni/m1/1&kgs=740020a700a1e27e&utm_source=dlvs1,epsd1,esd2e,ltae,rimspwouoe,sdpie,sh/x/loc/uni/m1/1";

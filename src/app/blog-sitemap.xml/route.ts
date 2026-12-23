@@ -39,7 +39,7 @@ ${allPosts
   .map(
     (post) => `
 <url>
-<loc>https://refone.co.in/blog/${post.slug}</loc>
+<loc>https://refone.co.in/blogs/${post.slug}</loc>
 <lastmod>${new Date(post.modified).toISOString()}</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.8</priority>

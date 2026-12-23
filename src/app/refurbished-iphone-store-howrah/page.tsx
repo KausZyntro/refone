@@ -396,7 +396,7 @@ export default async function StoreLocatorPage() {
             </Link>
           ))}
           <Link
-            href="/blog/best-iphone-under-50000-india"
+            href="/blogs/best-iphone-under-50000-india"
             className={`${styles.modelCard} ${styles.modelCardAccent}`}
           >
             Budget Picks Under ₹50,000

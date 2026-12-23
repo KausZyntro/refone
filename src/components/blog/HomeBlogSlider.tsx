@@ -38,7 +38,7 @@ export default function HomeBlogSlider({ blogs }: Props) {
         {/* Header */}
         <div className={styles.header}>
           <h2 className={styles.heading}>Recent Articles</h2>
-          <Link href="/blog" className={styles.viewAll}>
+          <Link href="/blogs" className={styles.viewAll}>
             View All Articles&nbsp;→
           </Link>
         </div>
@@ -86,7 +86,7 @@ export default function HomeBlogSlider({ blogs }: Props) {
             return (
               <Link
                 key={blog.id}
-                href={`/blog/${blog.slug}`}
+                href={`/blogs/${blog.slug}`}
                 className={styles.card}
               >
                 {/* Image */}

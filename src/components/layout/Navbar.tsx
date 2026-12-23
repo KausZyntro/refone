@@ -658,7 +658,7 @@ useEffect(() => {
             <Link href="/refurbished-iphone-store-howrah" className="nav-menu-trigger nav-menu-home">
               Store Locator
             </Link>
-            <Link href="/blog" className="nav-menu-trigger nav-menu-home">
+            <Link href="/blogs" className="nav-menu-trigger nav-menu-home">
               Blogs
             </Link>
             <Link href="/contact-us" className="nav-menu-trigger nav-menu-home">

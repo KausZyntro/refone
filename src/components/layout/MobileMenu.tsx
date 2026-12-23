@@ -37,7 +37,7 @@ const navLinks = [
   { label: "Home", href: "/", icon: FaHome },
   { label: "All Phones", href: "/allProduct", icon: FaMobileAlt },
   { label: "Store Locator", href: "/refurbished-iphone-store-howrah", icon: FaMapMarkerAlt },
-  { label: "Blog", href: "/blog", icon: FaBlog },
+  { label: "Blogs", href: "/blogs", icon: FaBlog },
   { label: "About Us", href: "/about-us", icon: FaInfoCircle },
   { label: "Our Story", href: "/our-story", icon: FaBookOpen },
   { label: "Careers", href: "/careers", icon: FaBriefcase },
