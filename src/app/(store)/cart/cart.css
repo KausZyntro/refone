@@ -23,9 +23,9 @@
 .cart-container {
     /* max-w-7xl; */
     max-width: 80rem;
-    /* margin: 0 auto; */
-    margin: 87px auto 32px;
-    padding: 2rem 1rem;
+    /* Fixed navbar is about 152px tall on desktop. */
+    margin: 180px auto 32px;
+    padding: 1.5rem 1rem 2rem;
     animation: fadeIn 0.4s ease-out forwards;
 }
 
@@ -46,6 +46,7 @@
 /* Header */
 .cart-header h1 {
     font-size: 1.5rem;
+    line-height: 1.25;
     font-weight: 700;
     color: var(--cart-text-dark);
 }
@@ -58,7 +59,8 @@
 
 .cart-header p {
     color: var(--cart-text-medium);
-    margin-top: 0.5rem;
+    margin-top: 0.375rem;
+    font-size: 0.9375rem;
 }
 
 /* Layout */
@@ -114,6 +116,7 @@
     .cart-item-card {
         flex-direction: row;
         align-items: center;
+        gap: 1.25rem;
         padding: 1.25rem;
     }
 }
@@ -288,9 +291,14 @@
     border-radius: 0.75rem;
     border: 1px solid var(--cart-border);
     box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-    position: sticky;
-    top: 6rem;
     overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+    .cart-summary {
+        position: sticky;
+        top: 176px;
+    }
 }
 
 .cart-summary-header {
@@ -608,7 +616,14 @@ input[type="number"].no-spinners {
     appearance: textfield;
 }
 @media (max-width: 990px) {
-    .cart-container{
+    .cart-container {
         margin: 149px auto 32px;
+    }
+}
+
+@media (max-width: 639px) {
+    .cart-container {
+        margin-top: 132px;
+        padding-top: 1rem;
     }
 }
