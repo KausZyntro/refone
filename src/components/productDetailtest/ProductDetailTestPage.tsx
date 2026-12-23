@@ -30,9 +30,11 @@ import {
     FiCamera,
     FiBattery,
     FiHardDrive,
-    FiCheck
+    FiCheck,
+    FiMaximize2,
+    FiCpu
 } from "react-icons/fi";
-import { FaShoppingCart } from "react-icons/fa";
+import { FaShoppingCart, FaFingerprint, FaSimCard } from "react-icons/fa";
 
 // Related products sit below the fold: their Swiper + ProductCard code and the
 // API call only load once the section approaches the viewport.
@@ -533,7 +535,7 @@ const ProductDetailTestPage: React.FC<ProductDetailTestPageProps> = ({ productId
         return (
             <div className={styles.faqSectionWrapper}>
                 <h2 className={styles.gradeTitle}>
-                    <span className={styles.gradeTitleIcon}>❔</span> Frequently Asked Questions
+                    Frequently Asked Questions
                 </h2>
                 <div className={styles.faqGrid}>
                     {faqs.map((faq, idx) => (
@@ -570,100 +572,57 @@ const ProductDetailTestPage: React.FC<ProductDetailTestPageProps> = ({ productId
     };
 
     const KeySpecifications = () => {
+        const specs: {
+            icon: React.ReactNode;
+            label: string;
+            value: string | number | null | undefined;
+            sub?: string;
+        }[] = [
+            { icon: <FiSmartphone />, label: "Model", value: product?.name },
+            { icon: <FiMaximize2 />, label: "Display", value: product?.screen_size, sub: "Display" },
+            { icon: <FiWifi />, label: "Network", value: product?.network_support, sub: "Network Support" },
+            { icon: <FiCamera />, label: "Rear Camera", value: product?.back_camera, sub: "Dual Camera" },
+            { icon: <FiCamera />, label: "Front Camera", value: product?.front_camera, sub: "TrueDepth Camera" },
+            { icon: <FiBattery />, label: "Battery", value: product?.battery_capacity, sub: "Battery" },
+            { icon: <FiCpu />, label: "Storage", value: selectedStorage, sub: "Storage" },
+            {
+                icon: <FaSimCard />,
+                label: "SIM Slots",
+                value: Number(product?.sim_slots) === 2 ? "Dual SIM" : product?.sim_slots ? "Single SIM" : null,
+                sub: product?.sim_slots ? `(${product.sim_slots} Slots)` : undefined,
+            },
+            {
+                icon: <FaFingerprint />,
+                label: "Fingerprint Scanner",
+                value: product?.fingerprint_scanner !== undefined ? (product.fingerprint_scanner ? "Yes" : "No") : null,
+            },
+            {
+                icon: <FiEye />,
+                label: "Face Unlock",
+                value: product?.face_unlock !== undefined ? (product.face_unlock ? "Yes" : "No") : null,
+            },
+        ];
+
         return (
             <div className={styles.keySpecsWrapper}>
                 <div className={styles.keySpecsHeader}>
+                    <span className={`${styles.keySpecsLine} ${styles.keySpecsLineLeft}`} />
                     <h2 className={styles.keySpecsTitle}>Key Specifications</h2>
-                    {/* <span className={styles.keySpecsViewAll}>View All</span> */}
+                    <span className={`${styles.keySpecsLine} ${styles.keySpecsLineRight}`} />
                 </div>
+                <p className={styles.keySpecsSubtitle}>
+                    {product?.name || "Product"} — Technical Specifications Overview
+                </p>
                 <div className={styles.keySpecsGrid}>
-                    <div className={styles.keySpecItem}>
-                        <div className={styles.keySpecIconWrap}><FiSmartphone /></div>
-                        <div className={styles.keySpecText}>
-                            <span className={styles.keySpecLabel}>Model</span>
-                            <span className={styles.keySpecValue}>{product?.name || "-"}</span>
-                        </div>
-                    </div>
-                    {product?.network_support && (
-                        <div className={styles.keySpecItem}>
-                            <div className={styles.keySpecIconWrap}><FiWifi /></div>
-                            <div className={styles.keySpecText}>
-                                <span className={styles.keySpecLabel}>Network</span>
-                                <span className={styles.keySpecValue}>{product.network_support} network support</span>
+                    {specs.map((spec, index) =>
+                        spec.value ? (
+                            <div key={index} className={styles.keySpecItem}>
+                                <div className={styles.keySpecIconWrap}>{spec.icon}</div>
+                                <span className={styles.keySpecLabel}>{spec.label}</span>
+                                <span className={styles.keySpecValue}>{spec.value}</span>
+                                {spec.sub && <span className={styles.keySpecSub}>{spec.sub}</span>}
                             </div>
-                        </div>
-                    )}
-                    {product?.screen_size && (
-                        <div className={styles.keySpecItem}>
-                            <div className={styles.keySpecIconWrap}><FiSmartphone /></div>
-                            <div className={styles.keySpecText}>
-                                <span className={styles.keySpecLabel}>Display</span>
-                                <span className={styles.keySpecValue}>{product.screen_size} display</span>
-                            </div>
-                        </div>
-                    )}
-                    {product?.back_camera && (
-                        <div className={styles.keySpecItem}>
-                            <div className={styles.keySpecIconWrap}><FiCamera /></div>
-                            <div className={styles.keySpecText}>
-                                <span className={styles.keySpecLabel}>Rear Camera</span>
-                                <span className={styles.keySpecValue}>{product.back_camera} rear camera</span>
-                            </div>
-                        </div>
-                    )}
-                    {product?.front_camera && (
-                        <div className={styles.keySpecItem}>
-                            <div className={styles.keySpecIconWrap}><FiCamera /></div>
-                            <div className={styles.keySpecText}>
-                                <span className={styles.keySpecLabel}>Front Camera</span>
-                                <span className={styles.keySpecValue}>{product.front_camera} front camera</span>
-                            </div>
-                        </div>
-                    )}
-                    {product?.battery_capacity && (
-                        <div className={styles.keySpecItem}>
-                            <div className={styles.keySpecIconWrap}><FiBattery /></div>
-                            <div className={styles.keySpecText}>
-                                <span className={styles.keySpecLabel}>Battery</span>
-                                <span className={styles.keySpecValue}>{product.battery_capacity} battery</span>
-                            </div>
-                        </div>
-                    )}
-                    {selectedStorage && (
-                        <div className={styles.keySpecItem}>
-                            <div className={styles.keySpecIconWrap}><FiHardDrive /></div>
-                            <div className={styles.keySpecText}>
-                                <span className={styles.keySpecLabel}>Storage</span>
-                                <span className={styles.keySpecValue}>{selectedStorage} storage</span>
-                            </div>
-                        </div>
-                    )}
-                    {product?.sim_slots && (
-                        <div className={styles.keySpecItem}>
-                            <div className={styles.keySpecIconWrap}><FiCreditCard /></div>
-                            <div className={styles.keySpecText}>
-                                <span className={styles.keySpecLabel}>SIM Slots</span>
-                                <span className={styles.keySpecValue}>{product.sim_slots}</span>
-                            </div>
-                        </div>
-                    )}
-                    {product?.fingerprint_scanner !== undefined && (
-                        <div className={styles.keySpecItem}>
-                            <div className={styles.keySpecIconWrap}><FiCheckCircle /></div>
-                            <div className={styles.keySpecText}>
-                                <span className={styles.keySpecLabel}>Fingerprint Scanner</span>
-                                <span className={styles.keySpecValue}>{product.fingerprint_scanner ? "Yes" : "No"}</span>
-                            </div>
-                        </div>
-                    )}
-                    {product?.face_unlock !== undefined && (
-                        <div className={styles.keySpecItem}>
-                            <div className={styles.keySpecIconWrap}><FiEye /></div>
-                            <div className={styles.keySpecText}>
-                                <span className={styles.keySpecLabel}>Face Unlock</span>
-                                <span className={styles.keySpecValue}>{product.face_unlock ? "Yes" : "No"}</span>
-                            </div>
-                        </div>
+                        ) : null
                     )}
                 </div>
             </div>
