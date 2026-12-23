@@ -22,15 +22,30 @@ import { FaCreditCard } from "react-icons/fa";
 interface ProductGalleryTestProps {
     product: ProductTest;
     selectedVariant: VariantTest | null;
+    // Fair and Good condition cards are marked "Out of Stock" on the page, so
+    // the gallery must show the same state when one of them is selected.
+    conditionOutOfStock?: boolean;
 }
 
-const ProductGallerytest: React.FC<ProductGalleryTestProps> = ({ product, selectedVariant }) => {
+const ProductGallerytest: React.FC<ProductGalleryTestProps> = ({ product, selectedVariant, conditionOutOfStock = false }) => {
     const [thumbsSwiper, setThumbsSwiper] = useState<any>(null);
     const [activeIndex, setActiveIndex] = useState(0);
     const [galleryOpen, setGalleryOpen] = useState(false);
     const [galleryIndex, setGalleryIndex] = useState(0);
 
     const images = selectedVariant?.images ?? [];
+
+    // Must match the stock check in ProductDetailTestPage so the banner agrees
+    // with the price block and the sidebar stock badge.
+    const isVariantInStock = (v: VariantTest | null | undefined) => {
+        if (!v) return false;
+        const stock = v?.inventory?.total_stock ?? 0;
+        const inboundStock = v?.inventory?.inbound_stock ?? 0;
+        const isActive = v?.inventory?.is_active === 1;
+        return stock > 0 || inboundStock > 0 || isActive;
+    };
+
+    const isOutOfStock = conditionOutOfStock || !isVariantInStock(selectedVariant);
 
     // Keep the active index valid when the variant (and its images) changes.
     useEffect(() => {
@@ -166,6 +181,12 @@ const ProductGallerytest: React.FC<ProductGalleryTestProps> = ({ product, select
                         ))}
                     </Swiper>
                 </div>
+
+                {isOutOfStock && (
+                    <div className={styles.outOfStockBanner} role="status">
+                        Out of Stock
+                    </div>
+                )}
             </div>
 
             {/* Full-screen product gallery popup */}

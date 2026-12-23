@@ -10,6 +10,7 @@
     flex-direction: row-reverse; /* Thumbs on left, main on right */
     gap: 16px;
     align-items: flex-start;
+    position: relative;
 }
 
 @media (max-width: 768px) {
@@ -61,6 +62,25 @@
     height: 100%;
     max-width: 100%;
     object-fit: contain;
+}
+
+/* Out of Stock banner: red strip across the whole gallery, like the reference */
+.outOfStockBanner {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    z-index: 20;
+    padding: 14px 0;
+    background: rgba(255, 77, 77, 0.62);
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    letter-spacing: 0.2px;
+    pointer-events: none;
 }
 
 /* Wishlist */

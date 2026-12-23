@@ -187,6 +187,26 @@
     font-size: 15px;
 }
 
+.notifyBtn {
+    width: 100%;
+    padding: 14px;
+    background: #00568c;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.notifyBtn:hover:not(:disabled) { background: #00466f; }
+.notifyBtn:disabled { opacity: 0.65; cursor: not-allowed; }
+
 .deliveryTitle { font-size: 13px; font-weight: 700; margin-bottom: 10px; }
 .pincodeRow { display: flex; border: 1px solid #ddd; border-radius: 6px; overflow: hidden; margin-bottom: 10px; }
 .pincodeInput { flex: 1; border: none; padding: 10px; font-size: 13px; outline: none; }

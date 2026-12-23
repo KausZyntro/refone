@@ -77,6 +77,12 @@ const ProductDetailTestPage: React.FC<ProductDetailTestPageProps> = ({ productId
     const [addedToCart, setAddedToCart] = useState(false);
     const [isCartLoading, setIsCartLoading] = useState(false);
     const [selectedCondition, setSelectedCondition] = useState<"Fair" | "Good" | "Superb">("Superb");
+    const [notified, setNotified] = useState(false);
+
+    // Asking for a restock alert again after the user changes the selection.
+    useEffect(() => {
+        setNotified(false);
+    }, [selectedCondition, selectedVariantId]);
 
     /* ── redux ── */
     const { product: reduxProduct, isLoading: reduxLoading, error } = useSelector((state: RootState) => state.product);
@@ -290,9 +296,34 @@ const ProductDetailTestPage: React.FC<ProductDetailTestPageProps> = ({ productId
         </div>
     );
 
+    const handleNotifyMe = () => {
+        if (notified) return;
+        if (!user?.id) {
+            dispatch(setRedirectPath(`${window.location.pathname}${window.location.search}`));
+            dispatch(openLoginModal());
+            return;
+        }
+        setNotified(true);
+        toast.success("We will notify you when this item is back in stock.");
+    };
+
     const ActionButtons = () => {
-        if (selectedCondition === "Fair" || selectedCondition === "Good") {
-            return null;
+        // Fair and Good are always shown as out of stock on this page.
+        const conditionOutOfStock = selectedCondition === "Fair" || selectedCondition === "Good";
+
+        if (conditionOutOfStock || isOutOfStock) {
+            return (
+                <div className={styles.actionButtons}>
+                    <button
+                        type="button"
+                        className={styles.notifyBtn}
+                        onClick={handleNotifyMe}
+                        disabled={isLoading || notified}
+                    >
+                        {notified ? "You will be notified" : "Notify Me"}
+                    </button>
+                </div>
+            );
         }
 
         return (
@@ -300,7 +331,7 @@ const ProductDetailTestPage: React.FC<ProductDetailTestPageProps> = ({ productId
                 <button
                     className={styles.sidebarBuyNowBtn}
                     onClick={() => isInStock && handleBuyNow()}
-                    disabled={isLoading || isCartLoading || isOutOfStock}
+                    disabled={isLoading || isCartLoading}
                 >
                     {isLoading ? "..." : "Buy Now"}
                 </button>
@@ -308,10 +339,10 @@ const ProductDetailTestPage: React.FC<ProductDetailTestPageProps> = ({ productId
                 <button
                     className={styles.sidebarCartBtn}
                     onClick={() => isInStock && (addedToCart ? router.push("/cart") : handleAddToCart())}
-                    disabled={isLoading || isCartLoading || isOutOfStock}
+                    disabled={isLoading || isCartLoading}
                 >
                     <FaShoppingCart />
-                    {isLoading ? "Loading..." : isOutOfStock ? "Out of Stock" : isCartLoading ? "Adding…" : addedToCart ? "Go to Cart" : "Add to Cart"}
+                    {isLoading ? "Loading..." : isCartLoading ? "Adding…" : addedToCart ? "Go to Cart" : "Add to Cart"}
                 </button>
             </div>
         );
@@ -664,7 +695,11 @@ const ProductDetailTestPage: React.FC<ProductDetailTestPageProps> = ({ productId
                 {/* TOP SECTION: Gallery | Info | Sidebar */}
                 <div className={styles.topSection}>
                     <div className={styles.galleryColumn}>
-                        <ProductGallerytest product={product} selectedVariant={selectedVariant} />
+                        <ProductGallerytest
+                            product={product}
+                            selectedVariant={selectedVariant}
+                            conditionOutOfStock={selectedCondition !== "Superb"}
+                        />
                     </div>
 
                     <div className={styles.infoColumn}>

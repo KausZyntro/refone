@@ -94,13 +94,14 @@ const ProductInfotest: React.FC<ProductInfoTestProps> = ({ product, selectedVari
 
     const deliveryBlock = (
         <div className={styles.deliveryBlock}>
-            <p className={styles.deliveryTitle}>Check Estimated Delivery Date</p>
+            <p className={styles.deliveryTitle}>Check Delivery</p>
             <div className={styles.pincodeRow}>
+                <FaTruckFast className={styles.pincodeIcon} aria-hidden="true" />
                 <input
                     className={styles.pincodeInput}
                     type="text"
                     inputMode="numeric"
-                    placeholder="Enter Pincode"
+                    placeholder="Postal code e.g. 414001"
                     maxLength={6}
                     value={pincode}
                     onChange={(e) => setPincode(e.target.value.replace(/\D/g, "").slice(0, 6))}
