@@ -534,20 +534,16 @@ const ProductDetailTestPage: React.FC<ProductDetailTestPageProps> = ({ productId
 
         return (
             <div className={styles.faqSectionWrapper}>
-                <h2 className={styles.gradeTitle}>
-                    Frequently Asked Questions
-                </h2>
-                <div className={styles.faqGrid}>
+                <h2 className={styles.faqHeading}>Frequently Asked Questions</h2>
+                <div className={styles.faqList}>
                     {faqs.map((faq, idx) => (
-                        <div key={idx} className={styles.faqItem} onClick={() => setOpenFaq(openFaq === idx ? null : idx)} style={{ cursor: "pointer", flexDirection: "column", alignItems: "flex-start" }}>
-                            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%" }}>
+                        <div key={idx} className={styles.faqItem} onClick={() => setOpenFaq(openFaq === idx ? null : idx)}>
+                            <div className={styles.faqQuestionRow}>
                                 <span className={styles.faqQuestionText}>{faq.q}</span>
                                 {openFaq === idx ? <FiChevronUp className={styles.faqChevron} /> : <FiChevronDown className={styles.faqChevron} />}
                             </div>
                             {openFaq === idx && (
-                                <div style={{ marginTop: "12px", fontSize: "14px", color: "#666", lineHeight: "1.5" }}>
-                                    {faq.a}
-                                </div>
+                                <div className={styles.faqAnswer}>{faq.a}</div>
                             )}
                         </div>
                     ))}
