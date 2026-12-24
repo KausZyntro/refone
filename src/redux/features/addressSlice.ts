@@ -82,6 +82,17 @@ const addressSlice = createSlice({
       if (typeof window !== "undefined" && action.payload !== null) {
         localStorage.setItem("selectedAddressId", action.payload.toString());
       }
+    },
+    // Replace an address by id, or add it when it is not in the list yet
+    upsertAddress: (state, action) => {
+      const addr = action.payload;
+      if (!addr || addr.id == null) return;
+      const index = state.addresses.findIndex((item) => item.id === addr.id);
+      if (index !== -1) {
+        state.addresses[index] = addr;
+      } else {
+        state.addresses.push(addr);
+      }
     }
   },
   extraReducers: (builder) => {
@@ -121,5 +132,5 @@ const addressSlice = createSlice({
   },
 });
 
-export const { setSelectedAddress } = addressSlice.actions;
+export const { setSelectedAddress, upsertAddress } = addressSlice.actions;
 export default addressSlice.reducer;

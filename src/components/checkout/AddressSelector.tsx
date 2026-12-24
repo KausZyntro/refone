@@ -3,7 +3,7 @@
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
-import { fetchAddresses, setSelectedAddress, addAddress, updateAddress, deleteAddress } from "@/redux/features/addressSlice";
+import { fetchAddresses, setSelectedAddress, addAddress, updateAddress, deleteAddress, upsertAddress } from "@/redux/features/addressSlice";
 import { openLoginModal, setRedirectPath } from "@/redux/features/authSlice";
 import { FiPlus, FiEdit2, FiTrash2, FiMapPin, FiX } from "react-icons/fi";
 import AddressModal from "../address/AddressModal";
@@ -60,7 +60,15 @@ const AddressSelector: React.FC = () => {
             .unwrap()
             .then((response: any) => {
                 const newAddress = response?.data || response;
-                if (newAddress?.id) dispatch(setSelectedAddress(newAddress.id));
+                if (newAddress?.id) {
+                    dispatch(upsertAddress({
+                        ...addressDraft,
+                        ...newAddress,
+                        id: newAddress.id,
+                        email: newAddress?.email || addressDraft.email,
+                    }));
+                    dispatch(setSelectedAddress(newAddress.id));
+                }
                 setIsFormOpen(false);
                 setIsDrawerOpen(false);
                 toast.success("Address saved successfully");
@@ -166,6 +174,16 @@ const AddressSelector: React.FC = () => {
             if (editingAddress) {
                 const result = await dispatch(updateAddress({ id: editingAddress.id, data: addressData }));
                 if (updateAddress.fulfilled.match(result)) {
+                    const updated = result.payload?.data || result.payload;
+                    // Keep the values that were just saved when the server
+                    // response does not send them back (for example email).
+                    dispatch(upsertAddress({
+                        ...editingAddress,
+                        ...addressData,
+                        ...(updated || {}),
+                        id: editingAddress.id,
+                        email: updated?.email || addressData.email,
+                    }));
                     toast.success("Address updated successfully");
                     closeForm();
                 } else {
@@ -178,6 +196,14 @@ const AddressSelector: React.FC = () => {
                     // Auto select newly added address
                     const newAddr = result.payload?.data || result.payload;
                     if (newAddr?.id) {
+                        // Keep saved values when the server response does not
+                        // send them back (for example email).
+                        dispatch(upsertAddress({
+                            ...addressData,
+                            ...newAddr,
+                            id: newAddr.id,
+                            email: newAddr?.email || addressData.email,
+                        }));
                         dispatch(setSelectedAddress(newAddr.id));
                     }
                     toast.success("Address saved successfully");
