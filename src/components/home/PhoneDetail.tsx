@@ -117,7 +117,9 @@ const PhoneDetail = () => {
             Certified refurbished phones. Every device is tested, graded and comes with a 12-month warranty.
           </p>
         </div>
-        <a href="/allProduct" className="view-all-link">View All</a>
+        <a href="/allProduct" className="view-all-link">
+          View All&nbsp;›
+        </a>
       </div>
 
       <div className="category-slider-container">

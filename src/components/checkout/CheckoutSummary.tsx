@@ -114,11 +114,15 @@ const CheckoutSummary: React.FC = () => {
             <hr className="summary-divider" />
 
             <div className="summary-grand-total">
-                <div className="total-label-box">
-                    <span>Order Total:</span>
-                </div>
+                <span>Order Total:</span>
                 <span className="grand-total-val">{formatPrice(finalGrandTotal)}</span>
             </div>
+            {paymentMethod === "cod" && (
+                <div className="cod-payment-breakdown" aria-label="Cash on delivery payment breakdown">
+                    <div><span>Due Online Now (Token)</span><strong>{formatPrice(Math.min(300, finalGrandTotal))}</strong></div>
+                    <div><span>Pay on Delivery</span><strong>{formatPrice(Math.max(0, finalGrandTotal - 300))}</strong></div>
+                </div>
+            )}
 
             <div className="checkout-payment-options" role="radiogroup" aria-label="Payment method">
                 <label className={`checkout-payment-option${paymentMethod === "online" ? " selected" : ""}`}>

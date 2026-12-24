@@ -34,9 +34,12 @@
 }
 
 .category-header .view-all-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: #0e8fa8;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
   transition: color 0.2s;
@@ -350,7 +353,16 @@
     margin: 30px auto;
   }
   .category-header {
-    margin-bottom: 20px;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .category-header-text {
+    min-width: 0;
+  }
+  .category-description {
+    max-width: 58ch;
+    font-size: 13px;
   }
   .category-item {
     padding: 10px;
@@ -370,38 +382,71 @@
     display: none !important; /* Hide arrows on small screens */
   }
 
-  /* Override Swiper to be a Grid on Mobile */
+  /* Show product cards in a two-column grid on mobile. */
   .category-swiper .swiper-wrapper {
     display: grid !important;
-    grid-template-columns: repeat(3, 1fr);
-    row-gap: 24px;
-    column-gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 16px;
+    column-gap: 10px;
     transform: none !important;
     width: 100% !important;
   }
   .category-swiper .swiper-slide {
     width: 100% !important;
     margin-right: 0 !important;
+    min-width: 0;
+  }
+  .category-item {
+    min-width: 0;
+    height: 100%;
+  }
+  .category-icon-wrapper {
+    height: clamp(110px, 32vw, 160px);
+  }
+  .category-tag-row {
+    flex-wrap: wrap;
+  }
+  .category-sale-tag,
+  .category-rating {
+    max-width: 100%;
+  }
+  .category-price-row {
+    gap: 4px;
+  }
+  .category-price {
+    font-size: 15px;
+  }
+  .category-seo-title {
+    overflow-wrap: anywhere;
   }
 }
 
 @media (max-width: 480px) {
   .category-section {
     margin: 24px auto;
-    padding: 0 12px;
+    padding: 0 16px;
   }
-  .category-header h2 {
-    font-size: 18px;
+  .category-header {
+    gap: 8px;
+  }
+  .category-header-text {
+    flex: 1;
+  }
+  .category-description {
+    font-size: 12px;
   }
   .category-header .view-all-link {
     font-size: 12px;
-    padding: 6px 12px;
+  }
+  .category-header h2 {
+    font-size: 17px;
+    line-height: 1.25;
   }
   .category-item {
     padding: 8px;
   }
   .category-icon-wrapper {
-    height: 110px;
+    height: clamp(100px, 30vw, 130px);
     padding: 6px;
   }
   .category-name {
@@ -429,6 +474,9 @@
   .category-tag-row {
     gap: 4px;
     margin-bottom: 6px;
+  }
+  .category-item {
+    padding: 8px;
   }
 }
 

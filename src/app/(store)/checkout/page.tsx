@@ -92,7 +92,10 @@ export default function CheckoutPage() {
             <div className="checkout-container">
 
                 <div className="checkout-header-main">
-                    <h1>Checkout</h1>
+                    <div className="checkout-heading-copy">
+                        <h1>Checkout</h1>
+                        <p>Complete your order in just a few simple steps.</p>
+                    </div>
                     <div className="secure-badge">
                         <FiLock /> Secure
                     </div>
