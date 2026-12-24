@@ -164,6 +164,7 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    cursor: pointer;
     padding: 0.5rem 1rem;
     border: 1px solid var(--checkout-primary);
     color: var(--checkout-primary);
@@ -315,6 +316,7 @@
 }
 
 .btn-add-address-primary {
+    cursor: pointer;
     background-color: var(--checkout-primary);
     color: white;
     padding: 0.75rem 1.5rem;
@@ -798,6 +800,10 @@
 .checkout-payment-option.selected {
     border-color: var(--checkout-primary, #006aaf);
     background: #f5faff;
+}
+
+.cod-payment-option {
+    display: none;
 }
 
 .checkout-payment-option input {

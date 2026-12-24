@@ -216,37 +216,40 @@ const ProductDetailTestPage: React.FC<ProductDetailTestPageProps> = ({ productId
         finally { setIsCartLoading(false); }
     };
 
-    const handleBuyNow = async () => {
+    const handleBuyNow = () => {
         if (!product || !selectedVariant) { toast.error("Please select a variant first."); return; }
 
+        const buyNowItem = {
+            id: -Number(selectedVariant.id),
+            product_id: Number(product.id),
+            variant_id: Number(selectedVariant.id),
+            quantity: 1,
+            item_total: sellingPrice,
+            product: {
+                name: product.name,
+                image: selectedVariant.images?.[0]?.image_url || "",
+            },
+            variant: [{
+                storage: selectedVariant.storage,
+                color: selectedVariant.color,
+                images: (selectedVariant.images || []).map((image) => ({
+                    id: image.id,
+                    variant_id: image.variant_id,
+                    image_url: image.image_url,
+                })),
+            }],
+            price: { selling_price: String(sellingPrice) },
+        };
+
+        sessionStorage.setItem("buyNowCheckoutItem", JSON.stringify(buyNowItem));
+
         if (!user?.id) {
-            dispatch(setRedirectPath("/checkout"));
+            dispatch(setRedirectPath("/checkout?buyNow=1"));
             dispatch(openLoginModal());
-            if (!addedToCart) {
-                dispatch(addLocalItem({
-                    id: Date.now(), product_id: product.id, variant_id: selectedVariant.id,
-                    quantity: 1, item_total: parsePrice(selectedVariant.pricing.selling_price),
-                    product: { name: product.name, image: selectedVariant.images[0]?.image_url || "" },
-                    variant: [{
-                        storage: selectedVariant.storage, color: selectedVariant.color,
-                        images: selectedVariant.images.map(img => ({ id: img.id, variant_id: img.variant_id, image_url: img.image_url }))
-                    }],
-                    price: { selling_price: selectedVariant.pricing.selling_price }
-                }));
-                setAddedToCart(true);
-            }
             return;
         }
 
-        try {
-            setIsCartLoading(true);
-            if (!addedToCart) {
-                await dispatch(addToCart({ user_id: Number(user.id), product_id: product.id, variant_id: selectedVariant.id, quantity: 1 })).unwrap();
-                setAddedToCart(true);
-            }
-            router.push("/checkout");
-        } catch (err: any) { toast.error(err || "Failed to proceed to checkout"); }
-        finally { setIsCartLoading(false); }
+        router.push("/checkout?buyNow=1");
     };
 
     const toggleAccordion = (key: TabKey) => {

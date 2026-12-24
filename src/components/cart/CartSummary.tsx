@@ -116,6 +116,12 @@ const CartSummary: React.FC<CartSummaryProps> = ({ selectedPaymentMode = null })
         //     toast.info("Please login to proceed to checkout");
         //     return;
         // }
+        if (!token) {
+            dispatch(setRedirectPath("/checkout"));
+            dispatch(openLoginModal());
+            return;
+        }
+
         router.push("/checkout");
     };
     // const handleTrafficPage = () => {

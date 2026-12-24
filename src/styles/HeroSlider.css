@@ -153,7 +153,8 @@
 /* Art direction: only the matching hero source is displayed. */
 .discount-banner-slide img.hero-img-mobile,
 .deals-banner-slide img.hero-img-mobile,
-.sell-banner-slide img.hero-img-mobile {
+.sell-banner-slide img.hero-img-mobile,
+.christmas-banner-slide img.hero-img-mobile {
   display: none;
 }
 .why-buy-card {
@@ -596,13 +597,19 @@
   }
   .discount-banner-slide img.hero-img-desktop,
   .deals-banner-slide img.hero-img-desktop,
-  .sell-banner-slide img.hero-img-desktop {
+  .sell-banner-slide img.hero-img-desktop,
+  .christmas-banner-slide img.hero-img-desktop {
     display: none;
   }
   .discount-banner-slide img.hero-img-mobile,
   .deals-banner-slide img.hero-img-mobile,
-  .sell-banner-slide img.hero-img-mobile {
+  .sell-banner-slide img.hero-img-mobile,
+  .christmas-banner-slide img.hero-img-mobile {
     display: block;
+  }
+  .christmas-banner-slide img.hero-img-mobile {
+    aspect-ratio: auto;
+    object-fit: contain;
   }
 }
 

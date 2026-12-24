@@ -76,6 +76,12 @@ const AddressSelector: React.FC = () => {
     };
 
     const handleAddClick = () => {
+        if (!user?.id) {
+            dispatch(setRedirectPath("/checkout"));
+            dispatch(openLoginModal());
+            return;
+        }
+
         setEditingAddress(null);
         setIsModalOpen(true);
     };

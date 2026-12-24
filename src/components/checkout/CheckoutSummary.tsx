@@ -9,7 +9,7 @@ import { FiLock, FiRefreshCw, FiShield } from "react-icons/fi";
 
 import RazorpayButton from "./RazorpayButton";
 
-const CheckoutSummary: React.FC = () => {
+const CheckoutSummary: React.FC<{ buyNowItem?: any | null }> = ({ buyNowItem = null }) => {
     const [paymentMethod, setPaymentMethod] = useState<"online" | "cod">("online");
     const dispatch = useDispatch<AppDispatch>();
     const router = useRouter();
@@ -30,7 +30,9 @@ const CheckoutSummary: React.FC = () => {
         grand_total: 0,
     };
 
-    const finalGrandTotal = Math.max(0, Number(p.grand_total || 0));
+    const checkoutItems = buyNowItem ? [buyNowItem] : items;
+    const checkoutSubtotal = buyNowItem ? Number(buyNowItem.item_total || 0) : Number(p.subtotal || 0);
+    const finalGrandTotal = Math.max(0, buyNowItem ? checkoutSubtotal : Number(p.grand_total || 0));
 
     const formatPrice = (amount: number) => {
         return `₹ ${amount.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -42,10 +44,10 @@ const CheckoutSummary: React.FC = () => {
 
             {/* Micro items display */}
             <div className="checkout-items-preview">
-                {items.length === 0 ? (
+                {checkoutItems.length === 0 ? (
                     <p className="text-sm text-gray-500">Your cart is empty.</p>
                 ) : (
-                    items.map((item) => {
+                    checkoutItems.map((item) => {
                         // Robust price and variant extraction
                         const unitPrice = item.price?.selling_price 
                             ? (typeof item.price.selling_price === 'string' 
@@ -89,12 +91,12 @@ const CheckoutSummary: React.FC = () => {
             {/* Pricing Details */}
             <div className="summary-breakdown">
                 <div className="summary-row">
-                    <span>Items ({totalQuantity}):</span>
-                    <span>{formatPrice(p.subtotal)}</span>
+                    <span>Items ({buyNowItem ? 1 : totalQuantity}):</span>
+                    <span>{formatPrice(checkoutSubtotal)}</span>
                 </div>
                 <div className="summary-row">
                     <span>Delivery:</span>
-                    {p.delivery_charge === 0 ? (
+                    {buyNowItem || p.delivery_charge === 0 ? (
                         <span className="text-success">Free</span>
                     ) : (
                         <span>{formatPrice(p.delivery_charge)}</span>
@@ -102,9 +104,9 @@ const CheckoutSummary: React.FC = () => {
                 </div>
                 <div className="summary-row">
                     <span>Tax:</span>
-                    <span>{formatPrice(p.tax)}</span>
+                    <span>{formatPrice(buyNowItem ? 0 : p.tax)}</span>
                 </div>
-                {p.discount > 0 && (
+                {!buyNowItem && p.discount > 0 && (
                     <div className="summary-row text-success">
                         <span>Base Discount:</span>
                         <span>-{formatPrice(p.discount)}</span>
@@ -136,7 +138,7 @@ const CheckoutSummary: React.FC = () => {
                     />
                     <span><strong>Pay online</strong><small>Pay the full order amount using Razorpay</small></span>
                 </label>
-                <label className={`checkout-payment-option${paymentMethod === "cod" ? " selected" : ""}`}>
+                <label className={`checkout-payment-option cod-payment-option${paymentMethod === "cod" ? " selected" : ""}`}>
                     <input
                         type="radio"
                         name="checkout-payment-method"
@@ -153,10 +155,15 @@ const CheckoutSummary: React.FC = () => {
                 label={paymentMethod === "cod" ? "Pay ₹300 & Place COD Order" : "Pay Online"}
                 amount={paymentMethod === "cod" ? 300 : finalGrandTotal}
                 paymentMethod={paymentMethod}
+                checkoutItems={checkoutItems}
+                preserveCart={!!buyNowItem}
             />
 
             <div className="checkout-trust-strip">
-                <p className="checkout-secure-payment"><FiShield aria-hidden="true" /> <span>100% Secure Payments powered by <strong>Razorpay</strong></span></p>
+                <p className="checkout-secure-payment">
+                    <FiShield aria-hidden="true" />
+                    <span>100% Secure Payments powered by <strong>Razorpay</strong></span>
+                </p>
                 <div className="checkout-trust-benefits">
                     <div><FiLock aria-hidden="true" /><span>256-bit SSL<br />Encrypted</span></div>
                     <div><FiRefreshCw aria-hidden="true" /><span>7-Day Easy<br />Replacement</span></div>
@@ -164,7 +171,7 @@ const CheckoutSummary: React.FC = () => {
                 </div>
             </div>
 
-            {!selectedAddressId && totalQuantity > 0 && (
+            {!selectedAddressId && checkoutItems.length > 0 && (
                 <p className="checkout-warning">Please select a delivery address to proceed.</p>
             )}
         </div>

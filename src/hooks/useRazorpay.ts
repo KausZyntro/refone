@@ -15,9 +15,10 @@ interface UseRazorpayProps {
     items: any[];
     addressId: number | null;
     paymentMethod?: "online" | "cod";
+    preserveCart?: boolean;
 }
 
-export const useRazorpay = ({ amount, items, addressId, paymentMethod = "online" }: UseRazorpayProps) => {
+export const useRazorpay = ({ amount, items, addressId, paymentMethod = "online", preserveCart = false }: UseRazorpayProps) => {
     const dispatch = useDispatch<AppDispatch>();
     const router = useRouter();
     const { user } = useSelector((state: RootState) => state.auth);
@@ -104,7 +105,11 @@ export const useRazorpay = ({ amount, items, addressId, paymentMethod = "online"
                     toast.success("Order(s) placed successfully!");
                     
                     // Clear cart and redirect
-                    dispatch(clearCart());
+                    if (preserveCart) {
+                        sessionStorage.removeItem("buyNowCheckoutItem");
+                    } else {
+                        dispatch(clearCart());
+                    }
                     router.push("/order-success");
                 } catch (error: any) {
                     console.error("Order process failed:", error);
@@ -152,7 +157,7 @@ export const useRazorpay = ({ amount, items, addressId, paymentMethod = "online"
     }
   }
 );
-    }, [user, addressId, amount, items, paymentMethod, dispatch, router]);
+    }, [user, addressId, amount, items, paymentMethod, preserveCart, dispatch, router]);
 
     return { initiatePayment };
 };

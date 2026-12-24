@@ -13,11 +13,20 @@ import Link from "next/link";
 export default function CheckoutPage() {
     const dispatch = useDispatch<AppDispatch>();
     const [mounted, setMounted] = useState(false);
+    const [buyNowItem, setBuyNowItem] = useState<any>(null);
     const { user } = useSelector((state: RootState) => state.auth);
     const { items, isLoading, error } = useSelector((state: RootState) => state.cart);
 
     useEffect(() => {
         setMounted(true);
+        if (new URLSearchParams(window.location.search).get("buyNow") === "1") {
+            try {
+                const savedBuyNowItem = sessionStorage.getItem("buyNowCheckoutItem");
+                if (savedBuyNowItem) setBuyNowItem(JSON.parse(savedBuyNowItem));
+            } catch {
+                sessionStorage.removeItem("buyNowCheckoutItem");
+            }
+        }
         if (user?.id) {
             dispatch(fetchCartSummary(user.id));
         } else if (!user) {
@@ -62,7 +71,7 @@ export default function CheckoutPage() {
         );
     }
 
-    if (!isLoading && items.length === 0) {
+    if (!isLoading && items.length === 0 && !buyNowItem) {
         return (
             <main className="checkout-empty-state">
                 <h1>{error ? "Could not load your cart" : "Your cart is empty"}</h1>
@@ -109,7 +118,7 @@ export default function CheckoutPage() {
 
                     {/* Right Panel: Order Summary & Place Order */}
                     <div className="checkout-right">
-                        <CheckoutSummary />
+                        <CheckoutSummary buyNowItem={buyNowItem} />
                     </div>
                 </div>
             </div>

@@ -63,7 +63,7 @@ const HeroSlider = () => {
         <SwiperSlide>
           <Link href="/allProduct" className="christmas-banner-slide">
             <Image
-              src="/banner/marry_crismistmas_2.png"
+              src="/banner/marryCrismistmas.png"
               alt="Christmas offers at Refone"
               width={1600}
               height={566}
@@ -71,6 +71,16 @@ const HeroSlider = () => {
               quality={70}
               priority
               className="hero-img-desktop"
+            />
+            <Image
+              src="/banner/marryCrismistmas-mobile.png"
+              alt="Christmas offers at Refone"
+              width={800}
+              height={649}
+              sizes={HERO_MOBILE_SIZES}
+              quality={70}
+              loading="eager"
+              className="hero-img-mobile"
             />
           </Link>
         </SwiperSlide>
