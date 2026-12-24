@@ -198,6 +198,10 @@ const AddressSelector: React.FC = () => {
 
     return (
         <div className="address-section">
+            <div className="addr-select-heading">
+                <h2 className="checkout-heading">Select Delivery Address</h2>
+            </div>
+
             {/* Delivery summary */}
             {selectedAddress ? (
                 <div className="addr-summary">

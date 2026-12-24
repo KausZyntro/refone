@@ -994,6 +994,63 @@
     }
 }
 
+@media (max-width: 640px) {
+    .checkout-header-main {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .checkout-heading-copy {
+        min-width: 0;
+    }
+
+    .checkout-heading-copy h1 {
+        font-size: 1.5rem;
+    }
+
+    .summary-grand-total {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .checkout-item-micro-price {
+        white-space: normal;
+    }
+
+    .checkout-summary-card .coupon-input-group {
+        flex-wrap: wrap;
+    }
+
+    .checkout-summary-card .coupon-apply-btn {
+        flex: 1 1 100%;
+        min-height: 44px;
+    }
+
+    .btn-place-order {
+        min-height: 48px;
+        padding: 0.9rem;
+    }
+
+    .checkout-trust-benefits {
+        gap: 0.25rem;
+    }
+
+    .checkout-trust-benefits span {
+        font-size: 0.65rem;
+    }
+
+    .checkout-page-wrapper .modal-content {
+        width: 100%;
+        max-width: calc(100vw - 24px);
+        max-height: calc(100dvh - 24px);
+    }
+
+    .checkout-page-wrapper .modal-body {
+        max-height: calc(100dvh - 140px);
+        overflow-y: auto;
+    }
+}
+
 @media (max-width: 580px) {
     .address-header {
         flex-direction: column;
