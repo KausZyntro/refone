@@ -8,7 +8,26 @@ export const fetchCartSummary = createAsyncThunk(
     "cart/fetchCartSummary",
     async (userId: number | string, { rejectWithValue }) => {
         try {
+            // A guest cart lives only in localStorage. Transfer its lines to
+            // the account before reading the server cart, otherwise the fresh
+            // (often empty) server response would replace the guest items.
+            if (typeof window !== "undefined") {
+                const guestCart = getSavedCart();
+                for (const item of guestCart.items as CartItem[]) {
+                    if (!item.product_id || !item.variant_id) continue;
+                    await cartAPI.addToCart({
+                        user_id: Number(userId),
+                        product_id: Number(item.product_id),
+                        variant_id: Number(item.variant_id),
+                        quantity: Number(item.quantity) || 1,
+                    });
+                }
+            }
+
             const response = await cartAPI.fetchCartSummary(userId);
+            if (typeof window !== "undefined") {
+                localStorage.removeItem(GUEST_CART_KEY);
+            }
             return response as { status: string; code: string; message: string; data: { cart_items: CartItem[], pricing: import("@/types/cart").CartPricing } };
         } catch (error: any) {
             return rejectWithValue(
@@ -24,8 +43,11 @@ export const fetchCartSummary = createAsyncThunk(
             const { cart } = getState() as { cart: CartState };
             const sameUser = cart.summaryUserId === Number(userId);
 
-            if (!sameUser) return true;
+            // Check this before sameUser: while the first request is pending,
+            // summaryUserId has not been set yet, so another caller would
+            // otherwise start a second guest-cart migration and double qty.
             if (cart.isLoading) return false;
+            if (!sameUser) return true;
             if (cart.lastFetchedAt && Date.now() - cart.lastFetchedAt < 30_000) return false;
 
             return true;
@@ -283,10 +305,6 @@ const cartSlice = createSlice({
                     (total, item) => total + Number(item.quantity),
                     0
                 );
-                // After fetching authenticated cart, we can clear guest cart
-                if (typeof window !== "undefined") {
-                    localStorage.removeItem(GUEST_CART_KEY);
-                }
             })
             .addCase(fetchCartSummary.rejected, (state, { payload }) => {
                 state.isLoading = false;
