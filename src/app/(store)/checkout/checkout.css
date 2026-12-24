@@ -214,6 +214,13 @@
 
 .address-content {
     padding-right: 2rem;
+    min-width: 0;
+}
+
+.address-name,
+.address-line,
+.address-phone {
+    overflow-wrap: anywhere;
 }
 
 .address-name {
@@ -369,6 +376,12 @@
 
 .checkout-item-micro-details {
     flex: 1;
+    min-width: 0;
+}
+
+.checkout-item-micro-price {
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 .micro-title {
@@ -708,4 +721,225 @@
 .checkout-payment-option small {
     color: #64748b;
     line-height: 1.4;
+}
+
+.checkout-payment-option input {
+    flex-shrink: 0;
+}
+
+/* =========================================================
+   Responsive & Mobile-Friendly Checkout
+   ========================================================= */
+
+/* Touch devices have no hover: keep address actions visible */
+@media (hover: none) {
+    .address-actions-mini {
+        opacity: 1;
+    }
+
+    .address-content {
+        padding-bottom: 2.5rem;
+    }
+}
+
+@media (max-width: 1024px) {
+    .checkout-container {
+        margin-top: 120px;
+    }
+}
+
+@media (max-width: 990px) {
+    .checkout-container {
+        margin: 126px auto 24px;
+        padding: 0 0.875rem;
+    }
+
+    .checkout-header-main {
+        margin-bottom: 1.25rem;
+    }
+
+    .checkout-layout {
+        gap: 1.25rem;
+    }
+
+    .checkout-left {
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .checkout-page-wrapper {
+        padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .checkout-header-main h1 {
+        font-size: 1.5rem;
+    }
+
+    .secure-badge {
+        flex-shrink: 0;
+        padding: 0.4rem 0.75rem;
+        font-size: 0.8125rem;
+    }
+
+    .address-section,
+    .checkout-summary-card {
+        padding: 1rem;
+        border-radius: 0.625rem;
+    }
+
+    .checkout-heading {
+        font-size: 1.125rem;
+    }
+
+    /* Address actions are always visible on small screens */
+    .address-actions-mini {
+        opacity: 1;
+        bottom: 0.625rem;
+        right: 0.625rem;
+    }
+
+    .address-card {
+        padding: 0.875rem;
+    }
+
+    .address-content {
+        padding-right: 1.75rem;
+        padding-bottom: 2.5rem;
+    }
+
+    .address-actions-mini .btn-action {
+        width: 36px;
+        height: 36px;
+    }
+
+    .address-empty {
+        padding: 2rem 1rem;
+    }
+
+    /* Bigger touch targets */
+    .btn-add-address-outline,
+    .btn-add-address-primary,
+    .btn-place-order,
+    .coupon-apply-btn {
+        min-height: 44px;
+    }
+
+    .btn-add-address-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .checkout-items-preview {
+        max-height: 40vh;
+        padding-right: 0.25rem;
+    }
+
+    .checkout-item-micro {
+        gap: 0.75rem;
+    }
+
+    .checkout-payment-option {
+        padding: 0.875rem;
+        gap: 0.75rem;
+    }
+
+    .checkout-payment-option span {
+        min-width: 0;
+    }
+
+    .summary-grand-total {
+        margin-bottom: 1.25rem;
+    }
+
+    .checkout-summary-title {
+        margin-bottom: 1rem;
+    }
+
+    /* Avoid iOS zoom on focus */
+    .coupon-input,
+    .checkout-page-wrapper .form-input-addr,
+    .checkout-page-wrapper .map-search-input {
+        font-size: 16px;
+    }
+
+    /* Delete confirmation modal */
+    .checkout-page-wrapper .modal-box {
+        padding: 24px 20px;
+        width: 100%;
+        max-width: 340px;
+    }
+
+    .checkout-page-wrapper .modal-actions {
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .checkout-page-wrapper .btn-cancel,
+    .checkout-page-wrapper .btn-delete {
+        flex: 1;
+        min-height: 44px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .checkout-empty-state {
+        margin: 24px 16px;
+        padding: 24px 16px;
+    }
+
+    .checkout-empty-state h1 {
+        font-size: 1.25rem;
+    }
+}
+
+@media (max-width: 580px) {
+    .address-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+    }
+
+    .address-header .btn-add-address-outline {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .coupon-input-group {
+        flex-wrap: wrap;
+    }
+
+    .coupon-apply-btn {
+        flex-shrink: 0;
+        padding: 0 0.875rem;
+    }
+
+    .checkout-item-micro-img {
+        width: 2.75rem;
+        height: 2.75rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .checkout-container {
+        padding: 0 0.625rem;
+    }
+
+    .address-section,
+    .checkout-summary-card {
+        padding: 0.75rem;
+    }
+
+    .checkout-payment-option {
+        padding: 0.75rem;
+    }
+
+    .btn-place-order {
+        padding: 0.875rem 0.75rem;
+        font-size: 0.9375rem;
+    }
 }
