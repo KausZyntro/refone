@@ -5,7 +5,7 @@ import Footer from "@/components/layout/Footer";
 import ReduxProvider from "@/redux/ReduxProvider";
 import PreventLeadingSpaces from "@/components/common/PreventLeadingSpaces";
 import { ToastContainer } from "react-toastify";
-// import "react-toastify/dist/ReactToastify.css";
+import "react-toastify/dist/ReactToastify.css";
 
 import { Suspense } from "react";
 import { Spline_Sans, Playball } from "next/font/google";

@@ -22,6 +22,7 @@ const AddressSelector: React.FC = () => {
     const [deleteId, setDeleteId] = React.useState<number | null>(null);
     const [isDeleting, setIsDeleting] = React.useState(false);
     const [isSavingAddress, setIsSavingAddress] = React.useState(false);
+    const [formResetKey, setFormResetKey] = React.useState(0);
 
     useEffect(() => {
         if (user?.id && addresses.length === 0) {
@@ -163,20 +164,34 @@ const AddressSelector: React.FC = () => {
         setIsSavingAddress(true);
         try {
             if (editingAddress) {
-                await dispatch(updateAddress({ id: editingAddress.id, data: addressData }));
-                closeForm();
+                const result = await dispatch(updateAddress({ id: editingAddress.id, data: addressData }));
+                if (updateAddress.fulfilled.match(result)) {
+                    toast.success("Address updated successfully");
+                    closeForm();
+                } else {
+                    const msg = typeof result.payload === "string" ? result.payload : "Failed to update address";
+                    toast.error(msg);
+                }
             } else {
                 const result = await dispatch(addAddress(addressData));
-                // Auto select newly added address
                 if (addAddress.fulfilled.match(result)) {
+                    // Auto select newly added address
                     const newAddr = result.payload?.data || result.payload;
                     if (newAddr?.id) {
                         dispatch(setSelectedAddress(newAddr.id));
                     }
+                    toast.success("Address saved successfully");
+                    closeForm();
+                    setIsDrawerOpen(false);
+                    // Remount the always-open inline form so its fields become empty
+                    setFormResetKey((key) => key + 1);
+                } else {
+                    const msg = typeof result.payload === "string" ? result.payload : "Failed to add address";
+                    toast.error(msg);
                 }
-                closeForm();
-                setIsDrawerOpen(false);
             }
+        } catch {
+            toast.error(editingAddress ? "Failed to update address" : "Failed to add address");
         } finally {
             setIsSavingAddress(false);
         }
@@ -244,6 +259,7 @@ const AddressSelector: React.FC = () => {
             {/* Inline add new address form under the summary */}
             <div className="addr-summary-form">
                 <AddressModal
+                    key={formResetKey}
                     isOpen
                     inline
                     onClose={() => {}}

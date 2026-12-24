@@ -4,6 +4,7 @@ import { MdClose } from 'react-icons/md';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/redux/store';
 import AddressMapPicker, { MapAddressDetails } from './AddressMapPicker';
+import { userAPI } from '@/services/api';
 import "@/styles/AddressManagement.css";
 
 interface AddressModalProps {
@@ -56,6 +57,7 @@ const AddressModal: React.FC<AddressModalProps> = ({ isOpen, onClose, onSave, in
         state: '',
         pincode: '',
         phone: '',
+        email: '',
         country: 'India',
         isDefault: false,
     });
@@ -75,6 +77,7 @@ const AddressModal: React.FC<AddressModalProps> = ({ isOpen, onClose, onSave, in
                 state: stripLeadingSpaces(rest.state || ''),
                 pincode: stripLeadingSpaces(rest.pincode || ''),
                 phone: (rest.phone || '').replace(/\D/g, ''),
+                email: stripLeadingSpaces((rest as any).email || ''),
                 country: rest.country || 'India',
                 isDefault: rest.isDefault || false,
             });
@@ -86,12 +89,46 @@ const AddressModal: React.FC<AddressModalProps> = ({ isOpen, onClose, onSave, in
                 state: '',
                 pincode: '',
                 phone: '',
+                email: '',
                 country: 'India',
                 isDefault: false,
             });
         }
         setErrors({});
     }, [initialData, isOpen]);
+
+    // Autofill phone and email from the user profile when adding a new address
+    useEffect(() => {
+        if (!isOpen || initialData) return;
+
+        let cancelled = false;
+
+        const loadProfile = async () => {
+            try {
+                const response = await userAPI.getUserProfile();
+                if (cancelled) return;
+
+                const data = response?.data || response;
+                if (!data) return;
+
+                const profileEmail = stripLeadingSpaces((data.email || '').trim());
+                const profilePhone = sanitizePhoneInput(String(data.mobile || data.phone || '')).replace(/\D/g, '').slice(0, 10);
+
+                setFormData((prev) => ({
+                    ...prev,
+                    email: prev.email.trim() ? prev.email : profileEmail,
+                    phone: prev.phone.trim() ? prev.phone : profilePhone,
+                }));
+            } catch {
+                // Autofill is optional; ignore errors
+            }
+        };
+
+        loadProfile();
+        return () => {
+            cancelled = true;
+        };
+    }, [isOpen, initialData]);
 
     if (!isOpen) return null;
 
@@ -138,6 +175,10 @@ const AddressModal: React.FC<AddressModalProps> = ({ isOpen, onClose, onSave, in
         ...prev,
         [name]: value,
     }));
+
+    if (name === "email") {
+        return;
+    }
 
     if (name === "pincode" && value.length === 6) {
         try {
@@ -202,6 +243,12 @@ const AddressModal: React.FC<AddressModalProps> = ({ isOpen, onClose, onSave, in
             newErrors.phone = "Phone number must be exactly 10 digits.";
         }
 
+        if (!formData.email.trim()) {
+            newErrors.email = "Email is required.";
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+            newErrors.email = "Enter a valid email address.";
+        }
+
         setErrors(newErrors);
         return Object.keys(newErrors).length === 0;
     };
@@ -216,6 +263,10 @@ const AddressModal: React.FC<AddressModalProps> = ({ isOpen, onClose, onSave, in
             value = value.replace(/\D/g, "").slice(0, 10);
         } else {
             value = stripLeadingSpaces(value);
+        }
+
+        if (name === "email") {
+            value = value.trim();
         }
 
         if (value !== e.target.value) {
@@ -275,6 +326,7 @@ const AddressModal: React.FC<AddressModalProps> = ({ isOpen, onClose, onSave, in
             address_line1: stripLeadingSpaces(formData.address_line1),
             pincode: formData.pincode.replace(/\D/g, "").slice(0, 6),
             phone: formData.phone.replace(/\D/g, "").slice(0, 10),
+            email: formData.email.trim(),
         });
     };
 
@@ -311,6 +363,20 @@ const AddressModal: React.FC<AddressModalProps> = ({ isOpen, onClose, onSave, in
                                 className={`form-input-addr${errors.name ? ' input-error' : ''}`}
                             />
                             {errors.name && <span className="field-error">{errors.name}</span>}
+                        </div>
+                        <div className="form-group-addr">
+                            <input
+                                type="email"
+                                name="email"
+                                value={formData.email}
+                                onChange={handleChange}
+                                onBlur={handleBlur}
+                                onKeyDown={blockLeadingSpace}
+                                placeholder="Email *"
+                                required
+                                className={`form-input-addr${errors.email ? ' input-error' : ''}`}
+                            />
+                            {errors.email && <span className="field-error">{errors.email}</span>}
                         </div>
                         <div className="form-group-addr">
                             <input
