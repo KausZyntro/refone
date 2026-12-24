@@ -63,7 +63,7 @@ const CheckoutSummary: React.FC = () => {
                             <div key={item.id} className="checkout-item-micro">
                                 <div className="checkout-item-micro-img">
                                     {imageUrl ? (
-                                        <Image src={imageUrl} alt={item.product?.name || "Product"} fill sizes="48px" className="object-cover" style={{ objectFit: "cover" }} />
+                                        <Image src={imageUrl} alt={item.product?.name || "Product"} fill sizes="48px" className="object-cover" style={{ objectFit: "contain" }} />
                                     ) : (
                                         <div className="no-img-micro" />
                                     )}

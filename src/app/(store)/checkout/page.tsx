@@ -8,12 +8,10 @@ import AddressSelector from "@/components/checkout/AddressSelector";
 import CheckoutSummary from "@/components/checkout/CheckoutSummary";
 import { FiLock } from "react-icons/fi";
 import "./checkout.css";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function CheckoutPage() {
     const dispatch = useDispatch<AppDispatch>();
-    const router = useRouter();
-
     const [mounted, setMounted] = useState(false);
     const { user } = useSelector((state: RootState) => state.auth);
     const { items, isLoading, error } = useSelector((state: RootState) => state.cart);
@@ -27,12 +25,6 @@ export default function CheckoutPage() {
             // router.push("/login");
         }
     }, [dispatch, user]);
-
-    useEffect(() => {
-   if (!isLoading && items.length === 0) {
-      router.push("/order-success");
-   }
-}, [isLoading, items, router]);
 
     if (!mounted) {
         return (
@@ -67,6 +59,16 @@ export default function CheckoutPage() {
                     </div>
                 </div>
             </div>
+        );
+    }
+
+    if (!isLoading && items.length === 0) {
+        return (
+            <main className="checkout-empty-state">
+                <h1>{error ? "Could not load your cart" : "Your cart is empty"}</h1>
+                <p>{error || "Add an item to your cart before starting checkout."}</p>
+                <Link href="/cart" className="btn-return">Return to Cart</Link>
+            </main>
         );
     }
 

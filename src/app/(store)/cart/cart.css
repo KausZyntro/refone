@@ -128,7 +128,6 @@
 .cart-item-image-wrapper {
     width: 6rem;
     height: 6rem;
-    background-color: var(--cart-bg);
     border-radius: 0.5rem;
     display: flex;
     align-items: center;
@@ -146,7 +145,7 @@
 }
 
 .cart-item-image {
-    object-fit: cover;
+    object-fit: contain;
     height: 6rem;
 }
 

@@ -534,6 +534,32 @@
     font-weight: 500;
 }
 
+.checkout-empty-state {
+    max-width: 560px;
+    margin: 56px auto;
+    padding: 32px 24px;
+    border: 1px solid var(--checkout-border);
+    border-radius: 12px;
+    background: #fff;
+    text-align: center;
+}
+
+.checkout-empty-state h1 {
+    margin: 0 0 8px;
+    color: var(--checkout-text-dark);
+    font-size: 1.5rem;
+}
+
+.checkout-empty-state p {
+    margin: 0;
+    color: var(--checkout-text-medium);
+}
+
+.checkout-empty-state .btn-return {
+    display: inline-block;
+    text-decoration: none;
+}
+
 /* Coupon System Styles */
 .checkout-coupon-section {
     padding: 0.5rem 0;
