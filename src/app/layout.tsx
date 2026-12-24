@@ -6,7 +6,7 @@ import ReduxProvider from "@/redux/ReduxProvider";
 import PreventLeadingSpaces from "@/components/common/PreventLeadingSpaces";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-
+import Script from "next/script";
 import { Suspense } from "react";
 import { Spline_Sans, Playball } from "next/font/google";
 
@@ -52,6 +52,25 @@ export default function RootLayout({
       lang="en"
       className={`${playball.variable} ${splineSans.variable}`}
     >
+      <head>
+        {/* Google Tag Manager */}
+        <Script
+          id="google-tag-manager"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-N5XD96V3"
+          strategy="afterInteractive"
+        />
+
+        <Script
+          id="google-tag-manager-init"
+          strategy="afterInteractive"
+        >
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
+      </head>
       <body>
         <ReduxProvider>
           <PreventLeadingSpaces />

@@ -270,7 +270,7 @@ const ReelsSlider: React.FC<ReelsSliderProps> = ({ reels }) => {
           <Swiper
             modules={[Navigation, FreeMode]}
             spaceBetween={12}
-            slidesPerView={"auto"}
+            slidesPerView={2.15}
             centeredSlides={false}
             freeMode
             grabCursor
@@ -278,10 +278,11 @@ const ReelsSlider: React.FC<ReelsSliderProps> = ({ reels }) => {
             preventClicksPropagation={false}
             touchStartPreventDefault={false}
             breakpoints={{
-              360: { spaceBetween: 14 },
-              480: { spaceBetween: 14 },
-              640: { spaceBetween: 14 },
-              768: { spaceBetween: 14 },
+              360: { slidesPerView: 2.2, spaceBetween: 12 },
+              480: { slidesPerView: 2.5, spaceBetween: 12 },
+              640: { slidesPerView: 3.2, spaceBetween: 14 },
+              768: { slidesPerView: 3.8, spaceBetween: 14 },
+              900: { slidesPerView: 4.5, spaceBetween: 14 },
             }}
           >
             {reels.map((reel) => (

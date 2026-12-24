@@ -27,6 +27,12 @@
   display: flex;
   align-items: center;
   gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.reels-header-left > div {
+  min-width: 0;
 }
 
 .reels-header-icon {
@@ -304,8 +310,25 @@
   
 }
 
+/* Slider cards fill their slide width */
+.reels-slider-mobile .swiper-slide {
+  height: auto;
+}
+
+.reels-slider-mobile .reel-card {
+  width: 100%;
+}
+
 /* ── Responsive: mobile ──────────────────────── */
 @media (max-width: 768px) {
+  .reels-header {
+    gap: 10px;
+  }
+
+  .reels-header-left {
+    gap: 10px;
+  }
+
   .reels-title {
     font-size: 18px;
   }
@@ -324,9 +347,25 @@
     font-size: 12px;
     padding: 6px 13px;
   }
-  
-  .reel-card {
-    width: 135px;
+
+  .reel-play-btn {
+    width: 42px;
+    height: 42px;
+    font-size: 16px;
+  }
+
+  .reel-bottom {
+    padding: 10px 10px 12px;
+  }
+
+  .reel-title {
+    font-size: 12px;
+  }
+
+  .reel-mute-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
   }
 }
 
@@ -335,14 +374,53 @@
     font-size: 16px;
   }
 
+  .reels-subtitle {
+    font-size: 11px;
+  }
+
+  .reels-view-all {
+    font-size: 11px;
+    padding: 5px 10px;
+  }
+
   .reels-header {
     margin-bottom: 14px;
   }
 
-  .reel-card {
-    width: 125px;
+  .reels-header-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 15px;
+    border-radius: 10px;
   }
-  .swiper-slide{
-    width: auto;
+
+  .reel-card,
+  .reel-video,
+  .reel-overlay {
+    border-radius: 12px;
+  }
+
+  .reel-bottom {
+    padding: 8px 8px 10px;
+  }
+
+  .reel-title {
+    font-size: 11px;
+  }
+
+  .reel-views {
+    font-size: 10px;
+  }
+
+  .reel-mute-btn {
+    width: 26px;
+    height: 26px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  .reels-subtitle {
+    display: none;
   }
 }
