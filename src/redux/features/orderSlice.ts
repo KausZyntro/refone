@@ -17,6 +17,7 @@ export interface PlaceOrderPayload {
     address_id: number;
     order_id: string;
     pymt_id: number;
+    payment_method?: "online" | "cod";
 }
 
 export const createPaymentStatus = createAsyncThunk(
@@ -51,6 +52,7 @@ export const placeOrder = createAsyncThunk(
             formData.append("address_id", payload.address_id.toString());
             formData.append("order_id", payload.order_id);
             formData.append("pymt_id", payload.pymt_id.toString());
+            if (payload.payment_method) formData.append("payment_method", payload.payment_method);
 
             
             for (const pair of formData.entries()) {

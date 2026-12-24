@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import RazorpayButton from "./RazorpayButton";
 
 const CheckoutSummary: React.FC = () => {
+    const [paymentMethod, setPaymentMethod] = useState<"online" | "cod">("online");
     const dispatch = useDispatch<AppDispatch>();
     const router = useRouter();
 
@@ -119,10 +120,34 @@ const CheckoutSummary: React.FC = () => {
                 <span className="grand-total-val">{formatPrice(finalGrandTotal)}</span>
             </div>
 
+            <div className="checkout-payment-options" role="radiogroup" aria-label="Payment method">
+                <label className={`checkout-payment-option${paymentMethod === "online" ? " selected" : ""}`}>
+                    <input
+                        type="radio"
+                        name="checkout-payment-method"
+                        value="online"
+                        checked={paymentMethod === "online"}
+                        onChange={() => setPaymentMethod("online")}
+                    />
+                    <span><strong>Pay online</strong><small>Pay the full order amount using Razorpay</small></span>
+                </label>
+                <label className={`checkout-payment-option${paymentMethod === "cod" ? " selected" : ""}`}>
+                    <input
+                        type="radio"
+                        name="checkout-payment-method"
+                        value="cod"
+                        checked={paymentMethod === "cod"}
+                        onChange={() => setPaymentMethod("cod")}
+                    />
+                    <span><strong>Cash on delivery</strong><small>Pay ₹300 online now; pay the remaining balance on delivery</small></span>
+                </label>
+            </div>
+
             <RazorpayButton
                 className="btn-place-order"
-                label="Proceed to Payment"
-                amount={finalGrandTotal}
+                label={paymentMethod === "cod" ? "Pay ₹300 & Place COD Order" : "Pay Online"}
+                amount={paymentMethod === "cod" ? 300 : finalGrandTotal}
+                paymentMethod={paymentMethod}
             />
 
             {!selectedAddressId && totalQuantity > 0 && (

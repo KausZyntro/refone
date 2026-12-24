@@ -648,3 +648,38 @@
     border-top: 1px solid #f1f5f9;
     margin: 0.5rem 0;
 } */
+.checkout-payment-options {
+    display: grid;
+    gap: 0.65rem;
+    margin: 1rem 0;
+}
+
+.checkout-payment-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.8rem;
+    border: 1px solid var(--checkout-border, #d1d5db);
+    border-radius: 0.6rem;
+    cursor: pointer;
+}
+
+.checkout-payment-option.selected {
+    border-color: var(--checkout-primary, #006aaf);
+    background: #f5faff;
+}
+
+.checkout-payment-option input {
+    margin-top: 0.2rem;
+    accent-color: var(--checkout-primary, #006aaf);
+}
+
+.checkout-payment-option span {
+    display: grid;
+    gap: 0.2rem;
+}
+
+.checkout-payment-option small {
+    color: #64748b;
+    line-height: 1.4;
+}

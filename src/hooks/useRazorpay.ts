@@ -14,9 +14,10 @@ interface UseRazorpayProps {
     amount: number;
     items: any[];
     addressId: number | null;
+    paymentMethod?: "online" | "cod";
 }
 
-export const useRazorpay = ({ amount, items, addressId }: UseRazorpayProps) => {
+export const useRazorpay = ({ amount, items, addressId, paymentMethod = "online" }: UseRazorpayProps) => {
     const dispatch = useDispatch<AppDispatch>();
     const router = useRouter();
     const { user } = useSelector((state: RootState) => state.auth);
@@ -54,7 +55,7 @@ export const useRazorpay = ({ amount, items, addressId }: UseRazorpayProps) => {
             currency: "INR",
             name: "Refone",
             image: "https://refone.in/logo.png",
-            description: "Order Payment",
+            description: paymentMethod === "cod" ? "COD booking advance" : "Order Payment",
             prefill: {
                 name: user.name || "",
                 email: user.email || "",
@@ -93,6 +94,7 @@ export const useRazorpay = ({ amount, items, addressId }: UseRazorpayProps) => {
                                 address_id: addressId,
                                 order_id: response.razorpay_order_id || response.razorpay_payment_id || "ord_" + Date.now(),
                                 pymt_id: pymt_id,
+                                payment_method: paymentMethod,
                             })
                         ).unwrap()
                     );
@@ -150,7 +152,7 @@ export const useRazorpay = ({ amount, items, addressId }: UseRazorpayProps) => {
     }
   }
 );
-    }, [user, addressId, amount, items, dispatch, router]);
+    }, [user, addressId, amount, items, paymentMethod, dispatch, router]);
 
     return { initiatePayment };
 };
