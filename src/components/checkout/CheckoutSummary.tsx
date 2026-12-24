@@ -152,7 +152,7 @@ const CheckoutSummary: React.FC<{ buyNowItem?: any | null }> = ({ buyNowItem = n
 
             <RazorpayButton
                 className="btn-place-order"
-                label={paymentMethod === "cod" ? "Pay ₹300 & Place COD Order" : "Pay Online"}
+                label={paymentMethod === "cod" ? "Pay ₹300 & Place COD Order" : "Secure Checkout"}
                 amount={paymentMethod === "cod" ? 300 : finalGrandTotal}
                 paymentMethod={paymentMethod}
                 checkoutItems={checkoutItems}

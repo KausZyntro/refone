@@ -12,6 +12,8 @@ interface AddressModalProps {
     onSave: (address: Omit<Address, 'id' | 'userId'>) => void;
     initialData?: Address | null;
     isSaving?: boolean;
+    inline?: boolean;
+    showCancel?: boolean;
 }
 
 // Leading spaces are not allowed in any field
@@ -45,7 +47,7 @@ const blockLeadingSpace = (e: React.KeyboardEvent<HTMLInputElement>) => {
     }
 };
 
-const AddressModal: React.FC<AddressModalProps> = ({ isOpen, onClose, onSave, initialData, isSaving = false }) => {
+const AddressModal: React.FC<AddressModalProps> = ({ isOpen, onClose, onSave, initialData, isSaving = false, inline = false, showCancel = false }) => {
 
     const [formData, setFormData] = useState<Omit<Address, 'id' | 'userId'>>({
         name: '',
@@ -59,9 +61,11 @@ const AddressModal: React.FC<AddressModalProps> = ({ isOpen, onClose, onSave, in
     });
 
     const [errors, setErrors] = useState<Record<string, string>>({});
+    const [isMapOpen, setIsMapOpen] = useState(false);
     const formRef = React.useRef<HTMLFormElement>(null);
 
     useEffect(() => {
+        setIsMapOpen(false);
         if (initialData) {
             const { id, userId, name, ...rest } = initialData;
             setFormData({
@@ -274,33 +278,26 @@ const AddressModal: React.FC<AddressModalProps> = ({ isOpen, onClose, onSave, in
         });
     };
 
-    return (
-        <div className="modal-overlay" onClick={isSaving ? undefined : onClose}>
-            <div
-                className="modal-content"
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="address-modal-title"
-                onClick={(e) => e.stopPropagation()}
-            >
-                <div className="modal-header">
-                    <h2 className="modal-title" id="address-modal-title">
-                        {initialData ? 'Edit Address' : 'Add New Address'}
-                    </h2>
-                    <button
-                        type="button"
-                        onClick={onClose}
-                        className="modal-close"
-                        aria-label="Close address form"
-                    >
-                        <MdClose size={22} />
-                    </button>
-                </div>
+    const handleModalMapSelect = (details: MapAddressDetails) => {
+        handleMapAddressSelect(details);
+        setIsMapOpen(false);
+    };
 
-                <div className="modal-body">
-                    <AddressMapPicker onAddressSelect={handleMapAddressSelect} />
+    const formContent = (
+        <>
+            {inline ? (
+                <button
+                    type="button"
+                    className="btn-add-map-location"
+                    onClick={() => setIsMapOpen(true)}
+                >
+                    Add location from map
+                </button>
+            ) : (
+                <AddressMapPicker onAddressSelect={handleMapAddressSelect} />
+            )}
 
-                    <form onSubmit={handleSubmit} noValidate ref={formRef} aria-busy={isSaving}>
+            <form onSubmit={handleSubmit} noValidate ref={formRef} aria-busy={isSaving}>
                         <div className="form-group-addr">
                             <input
                                 type="text"
@@ -392,29 +389,117 @@ const AddressModal: React.FC<AddressModalProps> = ({ isOpen, onClose, onSave, in
                             {errors.phone && <span className="field-error">{errors.phone}</span>}
                         </div>
 
-                        <div className="checkbox-group-addr" style={{ marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                            <input
-                                type="checkbox"
-                                id="isDefault"
-                                name="isDefault"
-                                checked={formData.isDefault}
-                                onChange={(e) => setFormData(prev => ({ ...prev, isDefault: e.target.checked }))}
-                                style={{ width: '18px', height: '18px', cursor: 'pointer' }}
-                            />
-                            <label htmlFor="isDefault" style={{ fontSize: '14px', color: '#555', cursor: 'pointer', fontWeight: 500 }}>
-                                Set as default address
-                            </label>
-                        </div>
+                        {!inline && (
+                            <div className="checkbox-group-addr" style={{ marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                                <input
+                                    type="checkbox"
+                                    id="isDefault"
+                                    name="isDefault"
+                                    checked={formData.isDefault}
+                                    onChange={(e) => setFormData(prev => ({ ...prev, isDefault: e.target.checked }))}
+                                    style={{ width: '18px', height: '18px', cursor: 'pointer' }}
+                                />
+                                <label htmlFor="isDefault" style={{ fontSize: '14px', color: '#555', cursor: 'pointer', fontWeight: 500 }}>
+                                    Set as default address
+                                </label>
+                            </div>
+                        )}
 
-                        <button type="submit" className="btn-submit" disabled={isSaving} aria-busy={isSaving}>
-                            {isSaving && <span className="btn-spinner" aria-hidden="true" />}
-                            {isSaving
-                                ? 'Saving...'
-                                : initialData
-                                    ? 'Update Address'
-                                    : 'Save Address'}
-                        </button>
+                        <div className={inline ? "address-inline-actions" : undefined}>
+                            {inline && showCancel && (
+                                <button
+                                    type="button"
+                                    className="btn-inline-cancel"
+                                    onClick={onClose}
+                                    disabled={isSaving}
+                                >
+                                    Cancel
+                                </button>
+                            )}
+                            <button type="submit" className="btn-submit" disabled={isSaving} aria-busy={isSaving}>
+                                {isSaving && <span className="btn-spinner" aria-hidden="true" />}
+                                {isSaving
+                                    ? 'Saving...'
+                                    : initialData
+                                        ? 'Update Address'
+                                        : inline
+                                            ? 'Add New Address'
+                                            : 'Save Address'}
+                            </button>
+                        </div>
                     </form>
+        </>
+    );
+
+    if (inline) {
+        return (
+            <>
+                <div className="address-inline-card">
+                    <div className="address-inline-header">
+                        <h3 className="address-inline-title">
+                            {initialData ? 'Edit Address' : 'Add New Address'}
+                        </h3>
+                    </div>
+                    {formContent}
+                </div>
+
+                {isMapOpen && (
+                    <div className="modal-overlay" onClick={() => setIsMapOpen(false)}>
+                        <div
+                            className="modal-content"
+                            role="dialog"
+                            aria-modal="true"
+                            aria-labelledby="address-map-title"
+                            onClick={(e) => e.stopPropagation()}
+                        >
+                            <div className="modal-header">
+                                <h2 className="modal-title" id="address-map-title">
+                                    Select Location
+                                </h2>
+                                <button
+                                    type="button"
+                                    onClick={() => setIsMapOpen(false)}
+                                    className="modal-close"
+                                    aria-label="Close map"
+                                >
+                                    <MdClose size={22} />
+                                </button>
+                            </div>
+                            <div className="modal-body">
+                                <AddressMapPicker onAddressSelect={handleModalMapSelect} />
+                            </div>
+                        </div>
+                    </div>
+                )}
+            </>
+        );
+    }
+
+    return (
+        <div className="modal-overlay" onClick={isSaving ? undefined : onClose}>
+            <div
+                className="modal-content"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="address-modal-title"
+                onClick={(e) => e.stopPropagation()}
+            >
+                <div className="modal-header">
+                    <h2 className="modal-title" id="address-modal-title">
+                        {initialData ? 'Edit Address' : 'Add New Address'}
+                    </h2>
+                    <button
+                        type="button"
+                        onClick={onClose}
+                        className="modal-close"
+                        aria-label="Close address form"
+                    >
+                        <MdClose size={22} />
+                    </button>
+                </div>
+
+                <div className="modal-body">
+                    {formContent}
                 </div>
             </div>
         </div>
