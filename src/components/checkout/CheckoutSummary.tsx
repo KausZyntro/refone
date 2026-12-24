@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
 import { useRouter } from "next/navigation";
+import { FiLock, FiRefreshCw, FiShield } from "react-icons/fi";
 
 import RazorpayButton from "./RazorpayButton";
 
@@ -153,6 +154,15 @@ const CheckoutSummary: React.FC = () => {
                 amount={paymentMethod === "cod" ? 300 : finalGrandTotal}
                 paymentMethod={paymentMethod}
             />
+
+            <div className="checkout-trust-strip">
+                <p className="checkout-secure-payment"><FiShield aria-hidden="true" /> <span>100% Secure Payments powered by <strong>Razorpay</strong></span></p>
+                <div className="checkout-trust-benefits">
+                    <div><FiLock aria-hidden="true" /><span>256-bit SSL<br />Encrypted</span></div>
+                    <div><FiRefreshCw aria-hidden="true" /><span>7-Day Easy<br />Replacement</span></div>
+                    <div><FiShield aria-hidden="true" /><span>12-Month<br />Warranty</span></div>
+                </div>
+            </div>
 
             {!selectedAddressId && totalQuantity > 0 && (
                 <p className="checkout-warning">Please select a delivery address to proceed.</p>
