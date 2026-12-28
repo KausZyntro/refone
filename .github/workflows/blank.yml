@@ -62,7 +62,7 @@ jobs:
             test "$(git branch --show-current)" = main
 
             echo "Pulling latest code..."
-            git pull --ff-only origin main
+            git pull --ff-only https://github.com/h56409461-sys/nextjs.git main
 
             echo "Installing dependencies..."
             npm ci
@@ -80,6 +80,7 @@ jobs:
             fi
 
             pm2 save
+            sudo -n systemctl restart nginx
             pm2 list
 
             echo "========== DEPLOYMENT SUCCESSFUL =========="
