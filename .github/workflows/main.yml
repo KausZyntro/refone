@@ -21,7 +21,7 @@ jobs:
     env:
       VPS_HOST: ${{ secrets.VPS_HOST }}
       VPS_PORT: "22"
-      VPS_USER: "deploy"
+      VPS_USER: "root"
 
     steps:
 
