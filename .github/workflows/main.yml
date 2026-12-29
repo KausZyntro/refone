@@ -1,0 +1,110 @@
+name: Refone VPS Auto Deployment
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: refone-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    env:
+      VPS_HOST: ${{ secrets.VPS_HOST }}
+      VPS_PORT: "22"
+      VPS_USER: "root"
+      DEPLOY_PATH: "/var/www/refone/refone_deploy"
+
+    steps:
+
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/refone_vps
+          chmod 600 ~/.ssh/refone_vps
+
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Test VPS Connection
+        run: |
+          ssh -i ~/.ssh/refone_vps \
+            -p "$VPS_PORT" \
+            -o IdentitiesOnly=yes \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            "$VPS_USER@$VPS_HOST" \
+            "node -v && npm -v && command -v rsync"
+
+      - name: Upload Project Files
+        run: |
+          rsync -az --delete --no-owner --no-group \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='.env*' \
+            --exclude='node_modules/' \
+            --exclude='.next/' \
+            --exclude='*.log' \
+            -e "ssh -i $HOME/.ssh/refone_vps -p $VPS_PORT -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes" \
+            ./ "$VPS_USER@$VPS_HOST:$DEPLOY_PATH/"
+
+      - name: Build and Restart Application
+        run: |
+          ssh -i ~/.ssh/refone_vps \
+            -p "$VPS_PORT" \
+            -o IdentitiesOnly=yes \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            "$VPS_USER@$VPS_HOST" 'bash -se' <<'EOF'
+
+            set -e
+            set -o pipefail
+
+            echo "========== DEPLOYMENT STARTED =========="
+
+            cd /var/www/refone/refone_deploy
+
+            echo "Installing dependencies..."
+            npm ci
+
+            echo "Building Next.js application..."
+            npm run build
+
+            echo "Restarting PM2 application..."
+            pm2 restart refone
+
+            echo "Saving PM2 configuration..."
+            pm2 save
+
+            pm2 list
+
+            echo "Checking application..."
+            curl --fail --silent --show-error \
+              --retry 10 --retry-connrefused \
+              --max-time 15 \
+              http://127.0.0.1:3000/ > /dev/null
+
+            echo "========== DEPLOYMENT SUCCESSFUL =========="
+
+          EOF

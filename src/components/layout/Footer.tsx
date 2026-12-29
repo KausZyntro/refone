@@ -138,7 +138,7 @@ const Footer = () => {
         {/* Bottom Section */}
         <div className="footer-bottom">
           <div className="footer-copy">
-            © 2026 Refone Pvt. Ltd. All rights reserved.
+            © 2026 Refone Pvt.
           </div>
         </div>
       </div>
