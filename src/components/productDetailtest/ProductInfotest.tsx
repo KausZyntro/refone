@@ -10,6 +10,7 @@ import { LuRefreshCcw } from "react-icons/lu";
 import { FaTruckFast } from "react-icons/fa6";
 import { FaCreditCard, FaShieldAlt } from "react-icons/fa";
 import styless from "./ProductGallerytest.module.css";
+import { getProductReviewStats, loadProductReviews } from "./productReviewData";
 
 
 interface ProductInfoTestProps {
@@ -37,6 +38,15 @@ interface ProductInfoTestProps {
 
 
 const ProductInfotest: React.FC<ProductInfoTestProps> = ({ product, selectedVariant, setSelectedVariant }) => {
+    const [reviewStats, setReviewStats] = useState({ average: 0, count: 0, distribution: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 } });
+
+    useEffect(() => {
+        let active = true;
+        loadProductReviews(Number(product.id)).then((reviews) => {
+            if (active) setReviewStats(getProductReviewStats(reviews));
+        });
+        return () => { active = false; };
+    }, [product.id]);
 
     /* ── Delivery check state ── */
     const [pincode, setPincode] = useState("");
@@ -267,7 +277,7 @@ const ProductInfotest: React.FC<ProductInfoTestProps> = ({ product, selectedVari
 
             {/* ── Rating ── */}
             <div className={styles.ratingRow}>
-                <RatingStarstest rating={4.6} reviewCount={12458} />
+                <RatingStarstest rating={reviewStats.average} reviewCount={reviewStats.count} />
             </div>
 
             {/* ── Trust checks ── */}

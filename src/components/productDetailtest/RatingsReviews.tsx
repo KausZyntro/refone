@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import styles from "./RatingsReviews.module.css";
 import { FaRegStar, FaStar, FaStarHalfAlt, FaCheckCircle, FaChevronDown } from "react-icons/fa";
-import { feedbackAPI } from "@/services/api";
+import { getProductReviewStats, loadProductReviews } from "./productReviewData";
 import WriteReviewModal from "./WriteReviewModal";
 
 interface RatingsReviewsProps {
@@ -16,32 +16,6 @@ const SORT_OPTIONS: { value: SortKey; label: string }[] = [
     { value: "helpful", label: "Helpful" },
     { value: "newest", label: "Newest" },
     { value: "highest", label: "Highest rating" },
-];
-
-// Reviews from the Howrah store page (/refurbished-iphone-store-howrah).
-// Used when a product has no reviews in the API yet.
-const FALLBACK_REVIEWS = [
-    {
-        id: "fallback-1",
-        name: "Shruti Singh Rai",
-        title: "Condition was excellent",
-        message: "I purchased a refurbished I phone from Refone and the condition was excellent. Totally worth the price.",
-        rating: 5,
-    },
-    {
-        id: "fallback-2",
-        name: "Uttam Kumar",
-        title: "Good quality phone",
-        message: "i experience good quality phones from this website and Im fully satisfied with their services.",
-        rating: 5,
-    },
-    {
-        id: "fallback-3",
-        name: "Sonali Vishwakarma",
-        title: "Works like a brand-new device",
-        message: "I bought a refurbished phone from Refone and the quality is outstanding. It looks and works like a brand-new device. Great pricing and reliable service—definitely recommend!",
-        rating: 5,
-    },
 ];
 
 const RatingsReviews: React.FC<RatingsReviewsProps> = ({ productId }) => {
@@ -65,13 +39,10 @@ const RatingsReviews: React.FC<RatingsReviewsProps> = ({ productId }) => {
     const loadReviews = useCallback(async () => {
         try {
             setLoading(true);
-            const response = await feedbackAPI.getFeedbacks(`product_id=${productId}&per_page=100`);
-            const list = response?.data?.data || response?.data || [];
-            const items = Array.isArray(list) ? list : [];
-            setReviews(items.length > 0 ? items : FALLBACK_REVIEWS);
+            setReviews(await loadProductReviews(productId));
         } catch (error) {
             console.error("Failed to fetch reviews:", error);
-            setReviews(FALLBACK_REVIEWS);
+            setReviews([]);
         } finally {
             setLoading(false);
         }
@@ -81,24 +52,7 @@ const RatingsReviews: React.FC<RatingsReviewsProps> = ({ productId }) => {
         if (productId) loadReviews();
     }, [productId, loadReviews]);
 
-    const stats = useMemo(() => {
-        const distribution: Record<number, number> = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
-        let total = 0;
-        reviews.forEach((r) => {
-            const rating = Number(r.rating) || 0;
-            if (rating >= 1 && rating <= 5) {
-                distribution[rating] += 1;
-                total += rating;
-            }
-        });
-        const count = reviews.length;
-        const average = count > 0 ? total / count : 0;
-        return {
-            average: Math.round(average * 10) / 10,
-            count,
-            distribution,
-        };
-    }, [reviews]);
+    const stats = useMemo(() => getProductReviewStats(reviews), [reviews]);
 
     const sentiments = useMemo(() => {
         const count = stats.count;

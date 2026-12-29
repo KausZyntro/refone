@@ -7,7 +7,7 @@ import "swiper/css/navigation";
 import Image from "next/image";
 import { productAPI } from "@/services/api";
 import { slugify } from "@/utils/slug";
-import { productReviews } from "@/data/productReviews";
+import { getProductReviewStats, loadProductReviews } from "@/components/productDetailtest/productReviewData";
 import "@/styles/PhoneDetail.css";
 
 const FALLBACK_IMG = "/placeholder.png";
@@ -48,14 +48,6 @@ const PhoneDetail = () => {
 
             const price = Number(variant?.pricing?.selling_price ?? 0);
             const mrp = Number(variant?.pricing?.mrp ?? 0);
-            const review = (productReviews as Record<string, { rating?: number }>)[String(product.id)];
-            const rating =
-              typeof review?.rating === "number"
-                ? review.rating
-                : typeof product.rating === "number"
-                  ? product.rating
-                  : 4.6;
-
             return {
               id: product.id,
               name: product.name,
@@ -64,15 +56,22 @@ const PhoneDetail = () => {
               img: variant?.images?.[0]?.image_url || FALLBACK_IMG,
               price: Number.isFinite(price) ? price : 0,
               mrp: Number.isFinite(mrp) ? mrp : 0,
-              rating,
+              rating: null,
               seoTitle: product.seo_meta?.meta_title || "",
             };
           })
         );
 
+        const withRatings = await Promise.all(
+          baseList.map(async (item) => {
+            const reviews = await loadProductReviews(Number(item.id));
+            return { ...item, rating: getProductReviewStats(reviews).average };
+          }),
+        );
+
         // The list API does not include seo_meta, so load it per product.
         const withSeo = await Promise.all(
-          baseList.map(async (item) => {
+          withRatings.map(async (item) => {
             if (item.seoTitle) return item;
             try {
               const res = await productAPI.getProductById(item.id);
