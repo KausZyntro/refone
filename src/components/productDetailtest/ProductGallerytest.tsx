@@ -34,6 +34,7 @@ const ProductGallerytest: React.FC<ProductGalleryTestProps> = ({ product, select
     const [galleryIndex, setGalleryIndex] = useState(0);
 
     const images = selectedVariant?.images ?? [];
+    const useOriginalImage = (src?: string) => Boolean(src?.includes(".r2.dev/"));
 
     // Must match the stock check in ProductDetailTestPage so the banner agrees
     // with the price block and the sidebar stock badge.
@@ -116,6 +117,7 @@ const ProductGallerytest: React.FC<ProductGalleryTestProps> = ({ product, select
                                             height={500}
                                             sizes="(max-width: 1024px) 92vw, 480px"
                                             className={styles.mainImg}
+                                            unoptimized={useOriginalImage(img.image_url)}
                                             /* The first slide is the LCP element: preload it and never lazy-load it. */
                                             priority={i === 0}
                                         />
@@ -175,6 +177,7 @@ const ProductGallerytest: React.FC<ProductGalleryTestProps> = ({ product, select
                                         height={70}
                                         sizes="(max-width: 768px) 22vw, 80px"
                                         className={styles.thumbImg}
+                                        unoptimized={useOriginalImage(img.image_url)}
                                     />
                                 </div>
                             </SwiperSlide>
@@ -219,6 +222,7 @@ const ProductGallerytest: React.FC<ProductGalleryTestProps> = ({ product, select
                                 height={800}
                                 sizes="(max-width: 768px) 92vw, 60vw"
                                 className={styles.lightboxImg}
+                                unoptimized={useOriginalImage(images[galleryIndex]?.image_url)}
                             />
                         </div>
 
@@ -240,6 +244,7 @@ const ProductGallerytest: React.FC<ProductGalleryTestProps> = ({ product, select
                                             height={160}
                                             sizes="120px"
                                             className={styles.lightboxThumbImg}
+                                            unoptimized={useOriginalImage(img.image_url)}
                                         />
                                     </button>
                                 ))}
