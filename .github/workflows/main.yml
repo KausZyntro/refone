@@ -21,7 +21,7 @@ jobs:
     env:
       VPS_HOST: ${{ secrets.VPS_HOST }}
       VPS_PORT: "22"
-      VPS_USER: "deploy"
+      VPS_USER: "root"
 
     steps:
 
@@ -52,14 +52,21 @@ jobs:
             set -e
             set -o pipefail
 
+            export GIT_TERMINAL_PROMPT=0
+
             echo "========== DEPLOYMENT STARTED =========="
 
-            export GIT_TERMINAL_PROMPT=0
+            echo "Checking Node.js..."
+            node -v
+            npm -v
 
             cd /var/www/refone/refone_deploy
 
             echo "Checking Git branch..."
             test "$(git branch --show-current)" = main
+
+            echo "Checking PM2 process..."
+            pm2 describe refone > /dev/null
 
             echo "Pulling latest code..."
             git pull --ff-only origin main
@@ -67,13 +74,15 @@ jobs:
             echo "Installing dependencies..."
             npm ci
 
-            echo "Building Next.js..."
+            echo "Building Next.js application..."
             npm run build
 
             echo "Restarting application..."
-            pm2 restart refone_deploy --update-env
+            pm2 restart refone
 
+            echo "Saving PM2 configuration..."
             pm2 save
+
             pm2 list
 
             echo "========== DEPLOYMENT SUCCESSFUL =========="
