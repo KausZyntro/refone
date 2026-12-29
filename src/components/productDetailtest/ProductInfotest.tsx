@@ -38,7 +38,11 @@ interface ProductInfoTestProps {
 
 
 const ProductInfotest: React.FC<ProductInfoTestProps> = ({ product, selectedVariant, setSelectedVariant }) => {
-    const [reviewStats, setReviewStats] = useState({ average: 0, count: 0, distribution: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 } });
+    const [reviewStats, setReviewStats] = useState<ReturnType<typeof getProductReviewStats>>({
+        average: 0,
+        count: 0,
+        distribution: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+    });
 
     useEffect(() => {
         let active = true;
