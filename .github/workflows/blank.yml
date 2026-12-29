@@ -80,7 +80,6 @@ jobs:
             fi
 
             pm2 save
-            sudo -n systemctl restart nginx
             pm2 list
 
             echo "========== DEPLOYMENT SUCCESSFUL =========="
