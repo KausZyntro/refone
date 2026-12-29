@@ -22,8 +22,15 @@ jobs:
       VPS_HOST: ${{ secrets.VPS_HOST }}
       VPS_PORT: "22"
       VPS_USER: "root"
+      DEPLOY_PATH: "/var/www/refone/refone_deploy"
 
     steps:
+
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
 
       - name: Configure SSH
         env:
@@ -40,7 +47,29 @@ jobs:
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/known_hosts
 
-      - name: Deploy Next.js Application
+      - name: Test VPS Connection
+        run: |
+          ssh -i ~/.ssh/refone_vps \
+            -p "$VPS_PORT" \
+            -o IdentitiesOnly=yes \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            "$VPS_USER@$VPS_HOST" \
+            "node -v && npm -v && command -v rsync"
+
+      - name: Upload Project Files
+        run: |
+          rsync -az --no-owner --no-group \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='.env*' \
+            --exclude='node_modules/' \
+            --exclude='.next/' \
+            --exclude='*.log' \
+            -e "ssh -i $HOME/.ssh/refone_vps -p $VPS_PORT -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes" \
+            ./ "$VPS_USER@$VPS_HOST:$DEPLOY_PATH/"
+
+      - name: Build and Restart Application
         run: |
           ssh -i ~/.ssh/refone_vps \
             -p "$VPS_PORT" \
@@ -52,24 +81,9 @@ jobs:
             set -e
             set -o pipefail
 
-            export GIT_TERMINAL_PROMPT=0
-
             echo "========== DEPLOYMENT STARTED =========="
 
-            echo "Checking Node.js..."
-            node -v
-            npm -v
-
             cd /var/www/refone/refone_deploy
-
-            echo "Checking Git branch..."
-            test "$(git branch --show-current)" = main
-
-            echo "Checking PM2 process..."
-            pm2 describe refone > /dev/null
-
-            echo "Pulling latest code..."
-            git pull --ff-only origin main
 
             echo "Installing dependencies..."
             npm ci
@@ -77,13 +91,19 @@ jobs:
             echo "Building Next.js application..."
             npm run build
 
-            echo "Restarting application..."
+            echo "Restarting PM2 application..."
             pm2 restart refone
 
             echo "Saving PM2 configuration..."
             pm2 save
 
             pm2 list
+
+            echo "Checking application..."
+            curl --fail --silent --show-error \
+              --retry 10 --retry-connrefused \
+              --max-time 15 \
+              http://127.0.0.1:3000/ > /dev/null
 
             echo "========== DEPLOYMENT SUCCESSFUL =========="
 
