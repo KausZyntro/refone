@@ -960,6 +960,9 @@ const ProductDetailTestPage: React.FC<ProductDetailTestPageProps> = ({ productId
                     />
                 )}
 
+                {/* RATINGS & REVIEWS */}
+                {product && <RatingsReviews productId={Number(product.id)} />}
+
                 {/* GRADE EXPLANATION */}
                 <GradeExplanation />
 
@@ -968,9 +971,6 @@ const ProductDetailTestPage: React.FC<ProductDetailTestPageProps> = ({ productId
 
                 {/* FAQ SECTION */}
                 <FAQSectionLocal />
-
-                {/* RATINGS & REVIEWS */}
-                {product && <RatingsReviews productId={Number(product.id)} />}
 
                 {/* DESKTOP TABS */}
               

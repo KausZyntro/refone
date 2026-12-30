@@ -21,6 +21,8 @@ const SORT_OPTIONS: { value: SortKey; label: string }[] = [
     { value: "highest", label: "Highest rating" },
 ];
 
+const INITIAL_REVIEW_COUNT = 5;
+
 const RatingsReviews: React.FC<RatingsReviewsProps> = ({ productId }) => {
     const dispatch = useDispatch<AppDispatch>();
     const { user } = useSelector((state: RootState) => state.auth);
@@ -29,6 +31,7 @@ const RatingsReviews: React.FC<RatingsReviewsProps> = ({ productId }) => {
     const [sortBy, setSortBy] = useState<SortKey>("helpful");
     const [sortOpen, setSortOpen] = useState(false);
     const [reviewModalOpen, setReviewModalOpen] = useState(false);
+    const [showAllReviews, setShowAllReviews] = useState(false);
     const sortRef = useRef<HTMLDivElement>(null);
     const sectionRef = useRef<HTMLDivElement>(null);
     const reviewListRef = useRef<HTMLDivElement>(null);
@@ -144,6 +147,10 @@ const RatingsReviews: React.FC<RatingsReviewsProps> = ({ productId }) => {
         });
         return list;
     }, [reviews, sortBy]);
+
+    const visibleReviews = showAllReviews
+        ? sortedReviews
+        : sortedReviews.slice(0, INITIAL_REVIEW_COUNT);
 
     const formatDate = (value?: string) => {
         if (!value) return "";
@@ -286,7 +293,7 @@ const RatingsReviews: React.FC<RatingsReviewsProps> = ({ productId }) => {
                 ) : sortedReviews.length === 0 ? (
                     <p className={styles.emptyText}>No reviews yet. Be the first to review this product!</p>
                 ) : (
-                    sortedReviews.map((review: any) => {
+                    visibleReviews.map((review: any) => {
                         const rating = Number(review.rating) || 0;
                         return (
                             <div key={review.id} className={styles.reviewItem}>
@@ -307,6 +314,17 @@ const RatingsReviews: React.FC<RatingsReviewsProps> = ({ productId }) => {
                     })
                 )}
             </div>
+            {!loading && sortedReviews.length > INITIAL_REVIEW_COUNT && !showAllReviews && (
+                <div className={styles.viewMoreRow}>
+                    <button
+                        type="button"
+                        className={styles.viewMoreButton}
+                        onClick={() => setShowAllReviews(true)}
+                    >
+                        View more reviews
+                    </button>
+                </div>
+            )}
 
             <WriteReviewModal
                 isOpen={reviewModalOpen}

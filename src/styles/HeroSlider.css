@@ -125,15 +125,13 @@
   display: block;
   border-radius: 15px;
 }
-.christmas-banner-slide {
+.new-year-banner-slide {
   display: block;
   width: 100%;
 }
-.christmas-banner-slide img {
+.new-year-banner-slide img {
   width: 100%;
   height: auto;
-  aspect-ratio: 1600 / 566;
-  object-fit: cover;
   display: block;
   border-radius: 15px;
 }
@@ -154,7 +152,7 @@
 .discount-banner-slide img.hero-img-mobile,
 .deals-banner-slide img.hero-img-mobile,
 .sell-banner-slide img.hero-img-mobile,
-.christmas-banner-slide img.hero-img-mobile {
+.new-year-banner-slide img.hero-img-mobile {
   display: none;
 }
 .why-buy-card {
@@ -598,18 +596,14 @@
   .discount-banner-slide img.hero-img-desktop,
   .deals-banner-slide img.hero-img-desktop,
   .sell-banner-slide img.hero-img-desktop,
-  .christmas-banner-slide img.hero-img-desktop {
+  .new-year-banner-slide img.hero-img-desktop {
     display: none;
   }
   .discount-banner-slide img.hero-img-mobile,
   .deals-banner-slide img.hero-img-mobile,
   .sell-banner-slide img.hero-img-mobile,
-  .christmas-banner-slide img.hero-img-mobile {
+  .new-year-banner-slide img.hero-img-mobile {
     display: block;
-  }
-  .christmas-banner-slide img.hero-img-mobile {
-    aspect-ratio: auto;
-    object-fit: contain;
   }
 }
 

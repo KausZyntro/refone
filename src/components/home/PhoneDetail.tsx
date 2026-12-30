@@ -183,7 +183,7 @@ const PhoneDetail = () => {
                 const discount = cat.mrp > 0 && off > 0
                   ? Math.round((off / cat.mrp) * 100)
                   : 0;
-                const saleTag = ["Buy & Win", "Christmas Sale", "Christmas Sale", "Buy & Win", "Buy & Win"][index % 5];
+                const saleTag = ["Buy & Win", "New Year Sale", "New Year Sale", "Buy & Win", "Buy & Win"][index % 5];
 
                 return (
                   <SwiperSlide key={index}>

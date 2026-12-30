@@ -315,6 +315,29 @@
     margin-top: 8px;
 }
 
+.viewMoreRow {
+    display: flex;
+    justify-content: center;
+    margin-top: 18px;
+}
+
+.viewMoreButton {
+    padding: 10px 22px;
+    border: 1px solid #cfd5dd;
+    border-radius: 8px;
+    background: #fff;
+    color: #1b2430;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.viewMoreButton:hover {
+    border-color: #0b63a8;
+    color: #0b63a8;
+}
+
 .reviewItem {
     padding: 16px 0;
     border-bottom: 1px solid #eceff3;

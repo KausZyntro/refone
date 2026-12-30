@@ -61,10 +61,10 @@ const HeroSlider = () => {
         className="heroSwiper"
       >
         <SwiperSlide>
-          <Link href="/allProduct" className="christmas-banner-slide">
+          <Link href="/allProduct" className="new-year-banner-slide">
             <Image
-              src="/banner/marryCrismistmas.png"
-              alt="Christmas offers at Refone"
+              src="/banner/new_year_1.jpg.jpeg"
+              alt="New Year offers at Refone"
               width={1600}
               height={566}
               sizes={HERO_DESKTOP_SIZES}
@@ -73,8 +73,8 @@ const HeroSlider = () => {
               className="hero-img-desktop"
             />
             <Image
-              src="/banner/marryCrismistmas-mobile.png"
-              alt="Christmas offers at Refone"
+              src="/banner/new_year_1-mobile.png"
+              alt="New Year offers at Refone"
               width={800}
               height={649}
               sizes={HERO_MOBILE_SIZES}
