@@ -484,7 +484,7 @@ export const feedbackAPI = {
         const response = await api.get(`feedback/${id}`);
         return response.data;
     },
-    createFeedback: async (payload: { product_id: number; user_id: number; name: string; email: string; rating: number; message: string; images?: string[] }) => {
+    createFeedback: async (payload: { product_id: number; user_id: number; name: string; email: string; rating: number; message: string }) => {
         const response = await api.post("feedback", payload);
         return response.data;
     },

@@ -970,7 +970,7 @@ const ProductDetailTestPage: React.FC<ProductDetailTestPageProps> = ({ productId
                 <FAQSectionLocal />
 
                 {/* RATINGS & REVIEWS */}
-                <RatingsReviews productId={Number(productId)} />
+                {product && <RatingsReviews productId={Number(product.id)} />}
 
                 {/* DESKTOP TABS */}
               

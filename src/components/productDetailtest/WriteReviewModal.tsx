@@ -3,7 +3,7 @@ import styles from "./WriteReviewModal.module.css";
 import { FaStar } from "react-icons/fa";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
-import { openLoginModal } from "@/redux/features/authSlice";
+import { openLoginModal, setRedirectPath } from "@/redux/features/authSlice";
 import { feedbackAPI } from "@/services/api";
 import { toast } from "react-toastify";
 
@@ -11,7 +11,7 @@ interface WriteReviewModalProps {
     isOpen: boolean;
     onClose: () => void;
     productId: number;
-    onReviewSubmitted: () => void;
+    onReviewSubmitted: () => void | Promise<void>;
 }
 
 export default function WriteReviewModal({ isOpen, onClose, productId, onReviewSubmitted }: WriteReviewModalProps) {
@@ -29,6 +29,9 @@ export default function WriteReviewModal({ isOpen, onClose, productId, onReviewS
         
         if (!user) {
             onClose();
+            // Return to this product; the one-time session flag reopens this form.
+            window.sessionStorage.setItem("openReviewAfterLogin", "1");
+            dispatch(setRedirectPath(`${window.location.pathname}${window.location.search}`));
             dispatch(openLoginModal());
             return;
         }
@@ -54,11 +57,11 @@ export default function WriteReviewModal({ isOpen, onClose, productId, onReviewS
                 message: message
             });
             
-            toast.success("Review submitted successfully!");
             setRating(0);
             setMessage("");
-            onReviewSubmitted();
             onClose();
+            await onReviewSubmitted();
+            toast.success("Review submitted successfully!");
         } catch (error: any) {
             console.error("Failed to submit review:", error);
             toast.error(error?.response?.data?.message || "Failed to submit review. Please try again.");

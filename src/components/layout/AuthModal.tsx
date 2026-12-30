@@ -136,6 +136,10 @@ const AuthModal = ({ isOpen, onClose, openOtp, openForgotPassword }: { isOpen: b
   };
 
   const handleGoogleLogin = () => {
+    if (redirectPath) {
+      // Keep the redirect path across the full-page Google redirect.
+      sessionStorage.setItem("postLoginRedirect", redirectPath);
+    }
     dispatch(googleLoginUser())
       .unwrap()
       .then((res: any) => {

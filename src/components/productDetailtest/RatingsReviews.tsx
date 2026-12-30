@@ -1,10 +1,13 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import styles from "./RatingsReviews.module.css";
 import { FaRegStar, FaStar, FaStarHalfAlt, FaCheckCircle, FaChevronDown } from "react-icons/fa";
 import { getProductReviewStats, loadProductReviews } from "./productReviewData";
 import WriteReviewModal from "./WriteReviewModal";
+import { openLoginModal, setRedirectPath } from "@/redux/features/authSlice";
+import { AppDispatch, RootState } from "@/redux/store";
 
 interface RatingsReviewsProps {
     productId: number;
@@ -19,12 +22,50 @@ const SORT_OPTIONS: { value: SortKey; label: string }[] = [
 ];
 
 const RatingsReviews: React.FC<RatingsReviewsProps> = ({ productId }) => {
+    const dispatch = useDispatch<AppDispatch>();
+    const { user } = useSelector((state: RootState) => state.auth);
     const [reviews, setReviews] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
     const [sortBy, setSortBy] = useState<SortKey>("helpful");
     const [sortOpen, setSortOpen] = useState(false);
     const [reviewModalOpen, setReviewModalOpen] = useState(false);
     const sortRef = useRef<HTMLDivElement>(null);
+    const sectionRef = useRef<HTMLDivElement>(null);
+    const reviewListRef = useRef<HTMLDivElement>(null);
+
+    // Clear any old return hash so refreshing cannot reopen the review form.
+    useEffect(() => {
+        if (typeof window === "undefined") return;
+        if (!window.location.hash) return;
+        const shouldScrollToReviews = window.location.hash === "#ratings-reviews";
+        window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+        if (!shouldScrollToReviews) return;
+        let cancelled = false;
+        const scrollToSection = () => {
+            if (cancelled) return;
+            sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+        scrollToSection();
+        const timer = window.setTimeout(scrollToSection, 350);
+        const lateTimer = window.setTimeout(() => {
+            scrollToSection();
+        }, 900);
+        return () => {
+            cancelled = true;
+            window.clearTimeout(timer);
+            window.clearTimeout(lateTimer);
+        };
+    }, []);
+
+    // The login modal can authenticate without remounting this page. Reopen
+    // the review form when auth state updates in that case as well.
+    useEffect(() => {
+        if (!user || typeof window === "undefined") return;
+        if (window.sessionStorage.getItem("openReviewAfterLogin") !== "1") return;
+        window.sessionStorage.removeItem("openReviewAfterLogin");
+        sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+        setReviewModalOpen(true);
+    }, [user]);
 
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
@@ -47,6 +88,16 @@ const RatingsReviews: React.FC<RatingsReviewsProps> = ({ productId }) => {
             setLoading(false);
         }
     }, [productId]);
+
+    const handleReviewSubmitted = async () => {
+        window.sessionStorage.removeItem("openReviewAfterLogin");
+        setSortBy("newest");
+        await loadReviews();
+        await new Promise<void>((resolve) => window.requestAnimationFrame(() => {
+            reviewListRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+            resolve();
+        }));
+    };
 
     useEffect(() => {
         if (productId) loadReviews();
@@ -75,13 +126,22 @@ const RatingsReviews: React.FC<RatingsReviewsProps> = ({ productId }) => {
 
     const sortedReviews = useMemo(() => {
         const list = [...reviews];
-        if (sortBy === "newest") {
-            list.sort((a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime());
-        } else if (sortBy === "highest") {
-            list.sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0));
-        } else {
-            list.sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0));
-        }
+        const getRating = (review: any) => Number(review.rating) || 0;
+        const getDate = (review: any) => {
+            const value = review.created_at ?? review.createdAt ?? review.date;
+            const timestamp = value ? new Date(value).getTime() : 0;
+            return Number.isNaN(timestamp) ? 0 : timestamp;
+        };
+        const getHelpful = (review: any) =>
+            Number(review.helpful_count ?? review.helpful_votes ?? review.helpful ?? review.likes) || 0;
+
+        list.sort((a, b) => {
+            if (sortBy === "newest") return getDate(b) - getDate(a);
+            if (sortBy === "highest") {
+                return getRating(b) - getRating(a) || getDate(b) - getDate(a);
+            }
+            return getHelpful(b) - getHelpful(a) || getRating(b) - getRating(a) || getDate(b) - getDate(a);
+        });
         return list;
     }, [reviews, sortBy]);
 
@@ -101,14 +161,24 @@ const RatingsReviews: React.FC<RatingsReviewsProps> = ({ productId }) => {
         });
     };
 
+    const handleWriteReview = () => {
+        if (!user) {
+            window.sessionStorage.setItem("openReviewAfterLogin", "1");
+            dispatch(setRedirectPath(`${window.location.pathname}${window.location.search}`));
+            dispatch(openLoginModal());
+            return;
+        }
+        setReviewModalOpen(true);
+    };
+
     return (
-        <div className={styles.wrapper}>
+        <div className={styles.wrapper} id="ratings-reviews" ref={sectionRef}>
             <div className={styles.headingRow}>
                 <h2 className={styles.heading}>Ratings &amp; Reviews</h2>
                 <button
                     type="button"
                     className={styles.writeReviewBtn}
-                    onClick={() => setReviewModalOpen(true)}
+                    onClick={handleWriteReview}
                 >
                     Write a Review
                 </button>
@@ -210,7 +280,7 @@ const RatingsReviews: React.FC<RatingsReviewsProps> = ({ productId }) => {
                 </div>
             </div>
 
-            <div className={styles.reviewList}>
+            <div className={styles.reviewList} ref={reviewListRef}>
                 {loading ? (
                     <p className={styles.emptyText}>Loading reviews...</p>
                 ) : sortedReviews.length === 0 ? (
@@ -242,7 +312,7 @@ const RatingsReviews: React.FC<RatingsReviewsProps> = ({ productId }) => {
                 isOpen={reviewModalOpen}
                 onClose={() => setReviewModalOpen(false)}
                 productId={productId}
-                onReviewSubmitted={loadReviews}
+                onReviewSubmitted={handleReviewSubmitted}
             />
         </div>
     );

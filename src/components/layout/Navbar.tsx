@@ -95,7 +95,11 @@ const Navbar = () => {
 
         toast.success("Logged in successfully with Google!");
 
-        router.replace("/my-account");
+        // The redirect path is also kept in sessionStorage because a full-page
+        // redirect to Google clears the Redux state.
+        const savedRedirect = sessionStorage.getItem("postLoginRedirect");
+        sessionStorage.removeItem("postLoginRedirect");
+        router.replace(savedRedirect || "/my-account");
         dispatch(clearRedirectPath());
       })
       .catch((err: any) => {
@@ -782,11 +786,11 @@ useEffect(() => {
                 const userObj = res?.user || res?.data?.user || res;
                 const isNewUser = res?.is_new_user || res?.data?.is_new_user || !userObj?.name || userObj?.name.trim() === '' || !userObj?.email || userObj?.email.trim() === '';
 
-                if (isNewUser) {
-                  router.push('/my-account');
-                } else if (redirectPath) {
+                if (redirectPath) {
                   router.push(redirectPath);
                   dispatch(clearRedirectPath());
+                } else if (isNewUser) {
+                  router.push('/my-account');
                 }
               })
               .catch((err: any) => {
