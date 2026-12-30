@@ -10,12 +10,53 @@ import { RootState, AppDispatch } from '@/redux/store';
 import { fetchFilters } from '@/redux/features/productSlice';
 import { useProductFilters } from '@/hooks/useProductFilters';
 
+const allProductFaqs = [
+    {
+        question: "Are refurbished iPhones from Refone genuine?",
+        answer: "Refone sells pre-owned Apple iPhones that are inspected before sale. Its 52-point check covers the display, cameras, Face ID, sensors, battery and IMEI status. A genuine iPhone can still have a replaced part, so check these on delivery: Settings > General > About: match the serial number and IMEI with your invoice, and look for Parts and Service History. This section appears when there is a repair to report. Apple's Check Coverage page lets you enter the serial number to confirm Apple recognises the device. This does not prove every part is original.",
+    },
+    {
+        question: "What warranty do refurbished iPhones come with?",
+        answer: "Every Refone Premium Renewed iPhone comes with a 12-month warranty, supported across India.",
+    },
+    {
+        question: "What battery health will my refurbished iPhone have?",
+        answer: "Every Refone iPhone has at least 90% battery health. Check it in Settings > Battery > Battery Health.",
+    },
+    {
+        question: "Which is the best refurbished iPhone to buy in 2027?",
+        answer: "For many buyers, the iPhone 13 is a strong value choice, with an A15 Bionic chip, 5G, a capable dual camera and support for iOS 27. If you want Apple Intelligence, choose the iPhone 15 Pro, iPhone 16e, iPhone 16 or a newer compatible model. Compare current prices, battery health and warranty before you decide.",
+    },
+    {
+        question: "Can I buy a refurbished iPhone on EMI?",
+        answer: "Yes, EMI is available through Bajaj Finserv on eligible models.",
+    },
+    {
+        question: "Where can I buy a refurbished iPhone in India?",
+        answer: "You can order online from refone.co.in or visit Refone's Howrah store. Refone delivers all over India.",
+    },
+];
+
+const allProductFaqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: allProductFaqs.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: {
+            "@type": "Answer",
+            text: answer,
+        },
+    })),
+};
+
 export default function AllProductPage() {
     const dispatch = useDispatch<AppDispatch>();
     const { products, filters: availableFilters, isProductsLoading, pagination, error } = useSelector(
         (state: RootState) => state.product,
     );
     const [showMobileFilters, setShowMobileFilters] = React.useState(false);
+    const [openFaqIndex, setOpenFaqIndex] = React.useState<number | null>(null);
 
     const { filters, handleFilterChange, handlePageChange, clearAllFilters } = useProductFilters();
 
@@ -85,17 +126,17 @@ export default function AllProductPage() {
         ))
     );
     const sortedProducts = React.useMemo(() => {
-    return [...products].sort((a, b) => {
-        const stockA = a.variants?.[0]?.inventory?.available_stock || 0;
-        const stockB = b.variants?.[0]?.inventory?.available_stock || 0;
+        return [...products].sort((a, b) => {
+            const stockA = a.variants?.[0]?.inventory?.available_stock || 0;
+            const stockB = b.variants?.[0]?.inventory?.available_stock || 0;
 
 
-        if (stockA > 0 && stockB === 0) return -1;
-        if (stockA === 0 && stockB > 0) return 1;
+            if (stockA > 0 && stockB === 0) return -1;
+            if (stockA === 0 && stockB > 0) return 1;
 
-        return 0;
-    });
-}, [products]);
+            return 0;
+        });
+    }, [products]);
 
     return (
         <div className={styles.pageContainer}>
@@ -136,7 +177,10 @@ export default function AllProductPage() {
                     {/* Header Area */}
                     <div className={styles.contentHeader}>
                         <div className={styles.titleArea}>
-                            <h1 className={styles.contentTitle}>Smartphones</h1>
+                            <h1 className={styles.contentTitle}>Refurbished iPhones</h1>
+                            <p className={styles.introDescription}>
+                                Buy certified refurbished iPhones in India from Refone. Every phone is SUPER Grade: zero visible scratches, 90%+ battery health, a clean IMEI, an unlocked iCloud and a 52-point inspection before it ships. Each iPhone comes with a 12-month warranty, a 7-day replacement policy, free delivery across India and an unboxing video as proof. Pick a model above or shop by budget.
+                            </p>
                             <p className={styles.contentSubtitle}>
                                 {pagination?.total ?? 0} products found
                             </p>
@@ -196,6 +240,75 @@ export default function AllProductPage() {
                     )}
                 </div>
             </div>
+            <section className={styles.seoContent}>
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(allProductFaqSchema) }}
+                />
+
+
+                <h2>SUPER Grade refurbished iPhones</h2>
+                <p>
+                    SUPER Grade is the only grade Refone sells. The phone looks and works like new, with 90%+ battery health, a fully working display and no major cosmetic marks. We do not list lower grades.
+                </p>
+                <h3 className={styles.seoSubheading}>Every phone is checked on:</h3>
+                <ul>
+                    <li>Display, touch response and True Tone</li>
+                    <li>Front and rear cameras, flash and autofocus</li>
+                    <li>Face ID or Touch ID</li>
+                    <li>Speakers, microphones, buttons and vibration</li>
+                    <li>Sensors, Wi-Fi, Bluetooth, mobile network and charging port</li>
+                    <li>Battery health and charging behaviour</li>
+                    <li>IMEI status and iCloud lock</li>
+                </ul>
+
+                <h2>Delivery, warranty and replacement</h2>
+                <ul>
+                    <li>Delivery is free across India to 25,000+ PIN codes. Orders arrive in 7 to 10 business days with tracking.</li>
+                    <li>Record an unboxing video when you open the parcel. You need it for any replacement claim.</li>
+                    <li>The 12-month warranty covers eligible internal hardware, display responsiveness, cameras, charging port and sensors.</li>
+                    <li>Raise a replacement request within 7 days with your order details and the unboxing video.</li>
+                    <li>Pay in advance using UPI, cards or net banking.</li>
+                </ul>
+
+                <h2>Frequently asked questions</h2>
+                <div className={styles.seoFaqList}>
+                    {allProductFaqs.map(({ question, answer }, index) => {
+                        const isOpen = openFaqIndex === index;
+                        const answerId = `all-product-faq-answer-${index}`;
+                        return (
+                        <article className={styles.seoFaq} key={question}>
+                            <h3 className={styles.seoFaqHeading}>
+                                <button
+                                    type="button"
+                                    className={styles.seoFaqTrigger}
+                                    aria-expanded={isOpen}
+                                    aria-controls={answerId}
+                                    onClick={() => setOpenFaqIndex(isOpen ? null : index)}
+                                >
+                                    <span>{question}</span>
+                                    <svg
+                                        className={`${styles.seoFaqChevron} ${isOpen ? styles.seoFaqChevronOpen : ""}`}
+                                        width="18"
+                                        height="18"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                    </svg>
+                                </button>
+                            </h3>
+                            {isOpen && (
+                                <div className={styles.seoFaqAnswer} id={answerId}>
+                                    <p>{answer}</p>
+                                </div>
+                            )}
+                        </article>
+                        );
+                    })}
+                </div>
+            </section>
             {/* Sticky Bottom Bar for Mobile */}
             <div className={styles.stickyBottomBar}>
                 <button className={styles.stickyBarBtn} onClick={() => setShowMobileFilters(true)}>
@@ -225,7 +338,7 @@ export default function AllProductPage() {
                     >
                         <div className={styles.mobileFilterHeader}>
                             <h3 style={{ fontSize: '18px', fontWeight: 600 }}>Filters</h3>
-                            <button 
+                            <button
                                 onClick={() => setShowMobileFilters(false)}
                                 style={{ background: 'none', border: 'none', fontSize: '24px', cursor: 'pointer' }}
                             >

@@ -1,11 +1,104 @@
 .pageContainer {
     max-width: 1400px;
     /* margin: 0 auto; */
-    margin: 162px auto 32px;
+    margin: 138px auto 32px;
     /* padding: 20px; */
     padding: 12px;
     font-family: 'Inter', sans-serif;
     color: #333;
+}
+
+.seoContent {
+    margin: 56px 0 32px;
+    padding: 36px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #4b5563;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.seoContent p {
+    max-width: 1000px;
+    margin: 0 0 18px;
+}
+
+.seoContent h2 {
+    margin: 36px 0 14px;
+    color: #000;
+    font-size: 22px;
+    line-height: 1.3;
+}
+
+.seoSubheading {
+    margin: 20px 0 8px;
+    color: #000;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.seoContent ul {
+    max-width: 1000px;
+    margin: 8px 0 24px;
+    padding-left: 24px;
+    line-height: 1.85;
+}
+
+.seoFaqList {
+    width: 100%;
+}
+
+.seoFaq {
+    border-bottom: 1px solid #d8d8d8;
+}
+
+.seoFaqHeading {
+    margin: 0;
+}
+
+.seoFaqTrigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    padding: 12px 0;
+    border: 0;
+    background: transparent;
+    color: #000;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: left;
+    cursor: pointer;
+}
+
+.seoFaqChevron {
+    flex: 0 0 auto;
+    transition: transform 0.2s ease;
+}
+
+.seoFaqChevronOpen {
+    transform: rotate(180deg);
+}
+
+.seoFaqAnswer {
+    display: block;
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    padding: 0 32px 12px 0;
+    line-height: 1.55;
+}
+
+.seoFaqAnswer p {
+    max-width: none;
+    margin: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .skeletonBox {
@@ -364,6 +457,19 @@
     }
 }
 
+@media (max-width: 768px) {
+    .seoContent {
+        margin-top: 36px;
+        padding: 22px 0;
+        font-size: 14px;
+    }
+
+    .seoContent h2 {
+        margin-top: 28px;
+        font-size: 20px;
+    }
+}
+
 .titleArea {
     display: flex;
     flex-direction: column;
@@ -372,8 +478,76 @@
 .contentTitle {
     font-size: 32px;
     font-weight: 500;
-    margin: 0 0 8px 0;
+    line-height: 1.25;
+    margin: 0 0 12px 0;
     color: #111827;
+}
+
+.contentHeader {
+    display: block;
+    padding: 0 0 32px;
+    margin-bottom: 24px;
+    border-bottom: 0;
+    text-align: left;
+}
+
+.titleArea {
+    align-items: flex-start;
+    width: 100%;
+}
+
+.contentTitle {
+    margin-bottom: 22px;
+    font-size: clamp(42px, 5vw, 64px);
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 1.08;
+    color: #050505;
+}
+
+.introDescription {
+    max-width: 1240px;
+    margin: 0;
+    color: #171717;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.65;
+    text-align: left;
+}
+
+.contentSubtitle {
+    align-self: flex-start;
+    margin-top: 16px;
+    text-align: left;
+}
+
+@media (max-width: 768px) {
+    .contentHeader {
+        padding: 0 0 24px;
+        margin-bottom: 18px;
+    }
+
+    .contentTitle {
+        margin-bottom: 16px;
+        font-size: 40px;
+    }
+
+    .introDescription {
+        max-width: 620px;
+        font-size: 15px;
+        line-height: 1.65;
+    }
+}
+
+@media (max-width: 480px) {
+    .contentTitle {
+        font-size: 32px;
+    }
+
+    .introDescription {
+        font-size: 14px;
+    }
 }
 
 .contentSubtitle {
@@ -731,7 +905,7 @@
     .pageContainer {
         padding-bottom: 80px;
         /* margin: 80px auto 16px; */
-        margin: 155px auto 16px;
+        margin: 136px auto 16px;
     }
 }
 
@@ -858,7 +1032,7 @@
 @media (max-width: 400px) {
     .pageContainer {
         padding: 6px;
-        margin: 130px auto 10px;
+        margin: 118px auto 10px;
     }
 
     .productGrid {
@@ -940,5 +1114,70 @@
 
     .contentSubtitle {
         font-size: 12px;
+    }
+}
+
+/* Product introduction styling, kept after legacy responsive rules. */
+.contentHeader {
+    display: block;
+    padding: 0 0 32px;
+    margin-bottom: 24px;
+    border-bottom: 0;
+    text-align: left;
+}
+
+.titleArea {
+    align-items: flex-start;
+    width: 100%;
+}
+
+.contentTitle {
+    margin: 0 0 22px;
+    color: #050505;
+    font-size: clamp(42px, 5vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 1.08;
+}
+
+.introDescription {
+    max-width: 1240px;
+    margin: 0;
+    color: #171717;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.65;
+    text-align: left;
+}
+
+.contentSubtitle {
+    margin-top: 16px;
+}
+
+@media (max-width: 768px) {
+    .contentHeader {
+        padding: 0 0 24px;
+        margin-bottom: 18px;
+    }
+
+    .contentTitle {
+        margin-bottom: 16px;
+        font-size: 40px;
+    }
+
+    .introDescription {
+        max-width: 620px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .contentTitle {
+        font-size: 32px;
+    }
+
+    .introDescription {
+        font-size: 14px;
     }
 }
