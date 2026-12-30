@@ -246,33 +246,38 @@ export default function AllProductPage() {
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(allProductFaqSchema) }}
                 />
 
+                <div className={styles.seoInner}>
+                <section className={styles.seoBlock}>
+                    <h2>SUPER Grade refurbished iPhones</h2>
+                    <p className={styles.seoLead}>
+                        SUPER Grade is the only grade Refone sells. The phone looks and works like new, with 90%+ battery health, a fully working display and no major cosmetic marks. We do not list lower grades.
+                    </p>
+                    <h3 className={styles.seoSubheading}>Every phone is checked on:</h3>
+                    <ul className={`${styles.seoList} ${styles.seoCheckList}`}>
+                        <li>Display, touch response and True Tone</li>
+                        <li>Front and rear cameras, flash and autofocus</li>
+                        <li>Face ID or Touch ID</li>
+                        <li>Speakers, microphones, buttons and vibration</li>
+                        <li>Sensors, Wi-Fi, Bluetooth, mobile network and charging port</li>
+                        <li>Battery health and charging behaviour</li>
+                        <li>IMEI status and iCloud lock</li>
+                    </ul>
+                </section>
 
-                <h2>SUPER Grade refurbished iPhones</h2>
-                <p>
-                    SUPER Grade is the only grade Refone sells. The phone looks and works like new, with 90%+ battery health, a fully working display and no major cosmetic marks. We do not list lower grades.
-                </p>
-                <h3 className={styles.seoSubheading}>Every phone is checked on:</h3>
-                <ul>
-                    <li>Display, touch response and True Tone</li>
-                    <li>Front and rear cameras, flash and autofocus</li>
-                    <li>Face ID or Touch ID</li>
-                    <li>Speakers, microphones, buttons and vibration</li>
-                    <li>Sensors, Wi-Fi, Bluetooth, mobile network and charging port</li>
-                    <li>Battery health and charging behaviour</li>
-                    <li>IMEI status and iCloud lock</li>
-                </ul>
+                <section className={styles.seoBlock}>
+                    <h2>Delivery, warranty and replacement</h2>
+                    <ul className={`${styles.seoList} ${styles.seoDeliveryList}`}>
+                        <li>Delivery is free across India to 25,000+ PIN codes. Orders arrive in 7 to 10 business days with tracking.</li>
+                        <li>Record an unboxing video when you open the parcel. You need it for any replacement claim.</li>
+                        <li>The 12-month warranty covers eligible internal hardware, display responsiveness, cameras, charging port and sensors.</li>
+                        <li>Raise a replacement request within 7 days with your order details and the unboxing video.</li>
+                        <li>Pay in advance using UPI, cards or net banking.</li>
+                    </ul>
+                </section>
 
-                <h2>Delivery, warranty and replacement</h2>
-                <ul>
-                    <li>Delivery is free across India to 25,000+ PIN codes. Orders arrive in 7 to 10 business days with tracking.</li>
-                    <li>Record an unboxing video when you open the parcel. You need it for any replacement claim.</li>
-                    <li>The 12-month warranty covers eligible internal hardware, display responsiveness, cameras, charging port and sensors.</li>
-                    <li>Raise a replacement request within 7 days with your order details and the unboxing video.</li>
-                    <li>Pay in advance using UPI, cards or net banking.</li>
-                </ul>
-
-                <h2>Frequently asked questions</h2>
-                <div className={styles.seoFaqList}>
+                <section className={styles.seoBlock}>
+                    <h2>Frequently asked questions</h2>
+                    <div className={styles.seoFaqList}>
                     {allProductFaqs.map(({ question, answer }, index) => {
                         const isOpen = openFaqIndex === index;
                         const answerId = `all-product-faq-answer-${index}`;
@@ -307,6 +312,8 @@ export default function AllProductPage() {
                         </article>
                         );
                     })}
+                    </div>
+                </section>
                 </div>
             </section>
             {/* Sticky Bottom Bar for Mobile */}
