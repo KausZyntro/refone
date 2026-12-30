@@ -13,7 +13,7 @@ import { useProductFilters } from '@/hooks/useProductFilters';
 const allProductFaqs = [
     {
         question: "Are refurbished iPhones from Refone genuine?",
-        answer: "Refone sells pre-owned Apple iPhones that are inspected before sale. Its 52-point check covers the display, cameras, Face ID, sensors, battery and IMEI status. A genuine iPhone can still have a replaced part, so check these on delivery: Settings > General > About: match the serial number and IMEI with your invoice, and look for Parts and Service History. This section appears when there is a repair to report. Apple's Check Coverage page lets you enter the serial number to confirm Apple recognises the device. This does not prove every part is original.",
+        answer: "Refone sells pre-owned Apple iPhones that are inspected before sale. Its 52-point check covers the display, cameras, Face ID, sensors, battery and IMEI status. A genuine iPhone can still have a replaced part, so check these on delivery: Settings > General > About: match the serial number and IMEI with your invoice, and look for Parts and Service History. This section appears when there is a repair to report. Apple's Check Coverage page: enter the serial number to confirm Apple recognises the device. This does not prove every part is original.",
     },
     {
         question: "What warranty do refurbished iPhones come with?",
@@ -33,7 +33,7 @@ const allProductFaqs = [
     },
     {
         question: "Where can I buy a refurbished iPhone in India?",
-        answer: "You can order online from refone.co.in or visit Refone's Howrah store. Refone delivers all over India.",
+        answer: "You can order online from https://refone.co.in or visit Refone's Howrah store. Refone delivers all over India.",
     },
 ];
 
