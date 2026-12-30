@@ -209,7 +209,6 @@ const PhoneDetail = () => {
                           height={220}
                           sizes="(max-width: 480px) 160px, (max-width: 768px) 220px, 240px"
                           className="category-img"
-                          unoptimized={cat.img.includes(".r2.dev/")}
                         />
                       </div>
 

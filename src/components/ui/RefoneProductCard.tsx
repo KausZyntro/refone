@@ -24,7 +24,7 @@ const RefoneProductCard = ({ product }: { product: any }) => {
       <div className="refone-product-card-horizontal">
         <div className="card-left">
           <div className="product-image-container">
-            <Image src={product.image || '/placeholder.png'} alt={product.name} width={110} height={110} sizes="110px" className="card-image" unoptimized={String(product.image || "").includes(".r2.dev/")} />
+            <Image src={product.image || '/placeholder.png'} alt={product.name} width={110} height={110} sizes="110px" className="card-image" />
           </div>
         </div>
 

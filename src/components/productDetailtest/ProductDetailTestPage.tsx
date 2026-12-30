@@ -476,7 +476,7 @@ const ProductDetailTestPage: React.FC<ProductDetailTestPageProps> = ({ productId
                         {items.map((item, idx) => (
                             <div key={idx} className={styles.boxItem}>
                                 <div className={styles.boxItemImageWrap}>
-                                    <Image src={item.img} alt={item.name} width={item.width} height={item.height} sizes="(max-width: 1024px) 60px, 256px" className={styles.boxItemImage} unoptimized={item.img.includes(".r2.dev/")} />
+                                    <Image src={item.img} alt={item.name} width={item.width} height={item.height} sizes="(max-width: 1024px) 60px, 256px" className={styles.boxItemImage} />
                                 </div>
                                 <span className={styles.boxItemName}>{item.name}</span>
                             </div>

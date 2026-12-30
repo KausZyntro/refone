@@ -19,7 +19,7 @@ const ProductCard = ({ product }: { product: any }) => {
     <Link href={`/product/${product.id || product.slug || ""}`}>
       <div className={styles.productCard}>
             <div className={styles.productImageWrapper}>
-                <Image src={product.image || '/placeholder.png'} alt={product.name} width={220} height={220} sizes="(max-width: 768px) 50vw, 220px" className={styles.productImage} unoptimized={String(product.image || "").includes(".r2.dev/")} />
+                <Image src={product.image || '/placeholder.png'} alt={product.name} width={220} height={220} sizes="(max-width: 768px) 50vw, 220px" className={styles.productImage} />
             </div>
             <div className={styles.productDetails}>
                 <h3 className={styles.productName}>{product.name}</h3>

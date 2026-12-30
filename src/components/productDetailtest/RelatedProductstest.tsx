@@ -104,7 +104,6 @@ const RelatedProductstest: React.FC<RelatedProductsTestProps> = ({ products, sel
                                     width={120}
                                     height={120}
                                     className={styles.cardImage}
-                                    unoptimized={(variant?.images?.[0]?.thumbnail_url || variant?.images?.[0]?.image_url || "").includes(".r2.dev/")}
                                 />
                             </div>
                             <div className={styles.cardInfo}>
