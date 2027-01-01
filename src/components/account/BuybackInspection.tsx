@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
 import "@/styles/BuybackInspection.css";
 import { FaCheck, FaCheckCircle, FaApple } from "react-icons/fa";
 import {
@@ -27,11 +28,11 @@ const STEPS = [
 ];
 
 const PHOTOS = [
-    '/images/iPhone14Pro.jpg',
-    '/images/iPhone14.jpg',
-    '/images/iphone-13pro.jpg',
-    '/images/iphone12.webp',
-    '/images/iphone15pro.webp'
+    { src: '/images/iPhone14Pro.jpg', width: 653, height: 914 },
+    { src: '/images/iPhone14.jpg', width: 653, height: 914 },
+    { src: '/images/iphone-13pro.jpg', width: 1300, height: 1300 },
+    { src: '/images/iphone12.webp', width: 1481, height: 2000 },
+    { src: '/images/iphone15pro.webp', width: 600, height: 600 }
 ];
 
 type PhoneVariant =
@@ -310,10 +311,11 @@ const PART_IMAGES: Record<PartArtKind, string> = {
 };
 
 const PartArt = ({ art }: { art: PartArtKind }) => (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
+    <Image
         src={`/images/buyback_assets/body_inspection/${PART_IMAGES[art]}.png`}
         alt=""
+        width={281}
+        height={210}
         className="bi-part-img"
         loading="lazy"
     />
@@ -370,6 +372,12 @@ const BODY_QUESTIONS: {
 ];
 
 const SCREEN_ART_PATH = '/images/buyback_assets/screen_inspection/';
+
+const SCREEN_BIG_SIZES: Record<string, { width: number; height: number }> = {
+    '1_crack.png': { width: 2400, height: 1011 },
+    '2_line.png': { width: 2400, height: 1150 },
+    '3_display.png': { width: 2400, height: 972 }
+};
 
 const SCREEN_QUESTIONS: {
     id: number;
@@ -462,17 +470,32 @@ const BATTERY_QUESTIONS: {
     }
 ];
 
-const BATTERY_ART_IMAGES: Record<'health' | 'message' | 'repair', string> = {
-    health: 'Maximum_Capacity.png',
-    message: 'Important_Battery.png',
-    repair: 'Check_for.png'
+const BATTERY_ART_IMAGES: Record<'health' | 'message' | 'repair', { file: string; width: number; height: number }> = {
+    health: { file: 'Maximum_Capacity.png', width: 2400, height: 1060 },
+    message: { file: 'Important_Battery.png', width: 2400, height: 1058 },
+    repair: { file: 'Check_for.png', width: 2400, height: 732 }
+};
+
+const BATTERY_ICON_SIZES: Record<string, { width: number; height: number }> = {
+    'good.png': { width: 2048, height: 2048 },
+    'moderate.png': { width: 2048, height: 2048 },
+    'low.png': { width: 2048, height: 2048 },
+    'very_low.png': { width: 2048, height: 2048 },
+    'no_service_warning.png': { width: 760, height: 640 },
+    'service_recommended.png': { width: 2048, height: 2048 },
+    'service_required.png': { width: 2048, height: 2048 },
+    'no_original_repair.png': { width: 2048, height: 2048 },
+    'genuine_repair.png': { width: 680, height: 640 },
+    'non_genuine_repair.png': { width: 660, height: 640 },
+    'opened_unknown.png': { width: 2048, height: 2048 }
 };
 
 const BatteryArt = ({ kind }: { kind: 'health' | 'message' | 'repair' }) => (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-        src={`${BATTERY_ART_PATH}${BATTERY_ART_IMAGES[kind]}`}
+    <Image
+        src={`${BATTERY_ART_PATH}${BATTERY_ART_IMAGES[kind].file}`}
         alt=""
+        width={BATTERY_ART_IMAGES[kind].width}
+        height={BATTERY_ART_IMAGES[kind].height}
         className="bi-batt-art-img"
         loading="lazy"
     />
@@ -485,44 +508,56 @@ const PARTS_QUESTIONS: {
     title: string;
     help: string;
     image: string;
+    width: number;
+    height: number;
 }[] = [
     {
         id: 1,
         title: 'Display (Screen)',
         help: 'Check if the display is original or has been replaced.',
-        image: 'display_screen.png'
+        image: 'display_screen.png',
+        width: 2300,
+        height: 1792
     },
     {
         id: 2,
         title: 'Camera (Front & Rear)',
         help: 'Check if the camera module(s) are original or replaced.',
-        image: 'camera_module.png'
+        image: 'camera_module.png',
+        width: 1000,
+        height: 800
     },
     {
         id: 3,
         title: 'Back Glass',
         help: 'Check if the back glass is original or has been replaced.',
-        image: 'back_glass.png'
+        image: 'back_glass.png',
+        width: 760,
+        height: 810
     },
     {
         id: 4,
         title: 'Motherboard',
         help: 'Check if the motherboard is original or has been replaced.',
-        image: 'motherboard.png'
+        image: 'motherboard.png',
+        width: 2400,
+        height: 1592
     },
     {
         id: 5,
         title: 'Charging Port',
         help: 'Check if the charging port is original or has been replaced.',
-        image: 'charging_port.png'
+        image: 'charging_port.png',
+        width: 1040,
+        height: 560
     }
 ];
 
-const PART_OPTIONS: { label: string; desc: string; icon: string }[] = [
-    { label: 'Original', desc: 'No replacement.', icon: 'original_green_check.png' },
-    { label: 'Genuine replaced', desc: 'Replaced with genuine Apple part', icon: 'genuine_replaced_blue_tools.png' },
-    { label: 'Non-genuine replaced', desc: 'Replaced with third-party part', icon: 'non_genuine_replaced_orange_wrench.png' },
-    { label: 'Unknown', desc: 'Unable to confirm', icon: 'unknown_question.png' }
+const PART_OPTIONS: { label: string; desc: string; icon: string; width: number; height: number }[] = [
+    { label: 'Original', desc: 'No replacement.', icon: 'original_green_check.png', width: 760, height: 640 },
+    { label: 'Genuine replaced', desc: 'Replaced with genuine Apple part', icon: 'genuine_replaced_blue_tools.png', width: 680, height: 640 },
+    { label: 'Non-genuine replaced', desc: 'Replaced with third-party part', icon: 'non_genuine_replaced_orange_wrench.png', width: 660, height: 640 },
+    { label: 'Unknown', desc: 'Unable to confirm', icon: 'unknown_question.png', width: 760, height: 640 }
 ];
 
 const VERIFIED_PARTS = [
@@ -585,6 +620,10 @@ const BuybackInspection = () => {
         eligibility: 'Eligible'
     });
 
+    useEffect(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+    }, [step]);
+
     const handleDetail = (field: keyof typeof details, value: string) => {
         setDetails((prev) => ({ ...prev, [field]: value }));
     };
@@ -604,10 +643,11 @@ const BuybackInspection = () => {
                                     </div>
                                 </div>
                                 <div className="bi-q-art bi-q-art--img">
-                                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                                    <img
+                                    <Image
                                         src={`${SCREEN_ART_PATH}${q.big}`}
                                         alt=""
+                                        width={SCREEN_BIG_SIZES[q.big].width}
+                                        height={SCREEN_BIG_SIZES[q.big].height}
                                         className="bi-q-art-img"
                                         loading="lazy"
                                     />
@@ -625,10 +665,11 @@ const BuybackInspection = () => {
                                             onClick={() => setScreenAnswers((prev) => ({ ...prev, [q.id]: index }))}
                                         >
                                             <span className="bi-opt-art bi-opt-art--screen">
-                                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                                <img
+                                                <Image
                                                     src={`${SCREEN_ART_PATH}${opt.icon}`}
                                                     alt=""
+                                                    width={179}
+                                                    height={152}
                                                     className="bi-opt-art-img"
                                                     loading="lazy"
                                                 />
@@ -768,8 +809,13 @@ const BuybackInspection = () => {
                                                 onClick={() => setBatteryAnswers((prev) => ({ ...prev, [q.id]: index }))}
                                             >
                                                 <span className="bi-batt-icon">
-                                                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                                                    <img src={`${BATTERY_ART_PATH}${opt.icon}`} alt="" loading="lazy" />
+                                                    <Image
+                                                        src={`${BATTERY_ART_PATH}${opt.icon}`}
+                                                        alt=""
+                                                        width={BATTERY_ICON_SIZES[opt.icon].width}
+                                                        height={BATTERY_ICON_SIZES[opt.icon].height}
+                                                        loading="lazy"
+                                                    />
                                                 </span>
                                                 <strong>{opt.label}</strong>
                                                 <span className="bi-opt-desc">{opt.desc}</span>
@@ -795,8 +841,12 @@ const BuybackInspection = () => {
                     <div className="bi-final-row">
                         <section className="bi-final-card bi-final-device">
                             <div className="bi-final-device-img">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src="/images/iphone131.jpg" alt={`${details.brand} ${details.model}`} />
+                                <Image
+                                    src="/images/iphone131.jpg"
+                                    alt={`${details.brand} ${details.model}`}
+                                    width={1000}
+                                    height={1000}
+                                />
                             </div>
                             <div className="bi-final-device-info">
                                 <h3>{details.brand} {details.model}</h3>
@@ -913,8 +963,13 @@ const BuybackInspection = () => {
                                 </div>
                             </div>
                             <div className="bi-parts-art">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src={`${PARTS_ART_PATH}${q.image}`} alt="" loading="lazy" />
+                                <Image
+                                    src={`${PARTS_ART_PATH}${q.image}`}
+                                    alt=""
+                                    width={q.width}
+                                    height={q.height}
+                                    loading="lazy"
+                                />
                             </div>
                             <div className="bi-parts-opts">
                                 {PART_OPTIONS.map((opt, index) => {
@@ -928,8 +983,13 @@ const BuybackInspection = () => {
                                             onClick={() => setPartAnswers((prev) => ({ ...prev, [q.id]: index }))}
                                         >
                                             <span className="bi-parts-icon">
-                                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                                <img src={`${PARTS_ART_PATH}${opt.icon}`} alt="" loading="lazy" />
+                                                <Image
+                                                    src={`${PARTS_ART_PATH}${opt.icon}`}
+                                                    alt=""
+                                                    width={opt.width}
+                                                    height={opt.height}
+                                                    loading="lazy"
+                                                />
                                             </span>
                                             <strong>{opt.label}</strong>
                                             <span className="bi-opt-desc">{opt.desc}</span>
@@ -1071,17 +1131,27 @@ const BuybackInspection = () => {
 
                         <div className="bi-preview">
                             <div className="bi-preview-main">
-                                <img src={PHOTOS[activePhoto]} alt={`Device preview, photo ${activePhoto + 1}`} />
+                                <Image
+                                    src={PHOTOS[activePhoto].src}
+                                    alt={`Device preview, photo ${activePhoto + 1}`}
+                                    width={PHOTOS[activePhoto].width}
+                                    height={PHOTOS[activePhoto].height}
+                                />
                             </div>
                             <div className="bi-thumbs">
-                                {PHOTOS.map((src, index) => (
+                                {PHOTOS.map((photo, index) => (
                                     <button
                                         type="button"
                                         key={index}
                                         className={`bi-thumb ${activePhoto === index ? 'active' : ''}`}
                                         onClick={() => setActivePhoto(index)}
                                     >
-                                        <img src={src} alt={`Device photo ${index + 1}`} />
+                                        <Image
+                                            src={photo.src}
+                                            alt={`Device photo ${index + 1}`}
+                                            width={photo.width}
+                                            height={photo.height}
+                                        />
                                     </button>
                                 ))}
                             </div>
