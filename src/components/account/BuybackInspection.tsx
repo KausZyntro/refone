@@ -19,7 +19,12 @@ import {
     FiInfo,
     FiCopy,
     FiShield,
-    FiClipboard
+    FiClipboard,
+    FiActivity,
+    FiSliders,
+    FiTrendingUp,
+    FiAlertTriangle,
+    FiClock
 } from "react-icons/fi";
 
 const STEPS = [
@@ -599,38 +604,33 @@ const NEXT_STEPS = [
     }
 ];
 
-const DEDUCTION_GROUPS: {
-    title: string;
-    total: string;
-    items: { label: string; amount: string }[];
-}[] = [
+const DEDUCTION_GROUPS = [
     {
-        title: 'Manual Inspection',
+        title: 'Manual Inspection Deductions',
+        subtitle: '2 factors identified',
         total: '- ₹2,574.00',
+        percentage: '(9.00%)',
         items: [
-            { label: 'Screen Scratches', amount: '- ₹1,716.00' },
-            { label: 'Camera Lens Condition', amount: '- ₹858.00' }
+            { label: 'Screen Scratches', condition: 'Minor scratches', amount: '- ₹1,716.00' },
+            { label: 'Camera Lens Condition', condition: 'Minor scratches', amount: '- ₹858.00' }
         ]
     },
     {
-        title: 'Diagnostic Failures',
+        title: 'Diagnostic Test Deductions',
+        subtitle: '2 failed tests',
         total: '- ₹6,000.00',
+        percentage: '(20.98%)',
         items: [
-            { label: 'Face ID test', amount: '- ₹4,000.00' },
-            { label: 'Proximity sensors test', amount: '- ₹2,000.00' }
+            { label: 'Face id test', condition: '0.00%', amount: '- ₹4,000.00' },
+            { label: 'Proximity sensors test', condition: '0.00%', amount: '- ₹2,000.00' }
         ]
-    },
-    {
-        title: 'Model-Region',
-        total: '- ₹1,000.00',
-        items: []
     }
 ];
-
 const BuybackInspection = () => {
     const router = useRouter();
     const [step, setStep] = useState(5); // TEMP-PREVIEW
     const [completed, setCompleted] = useState(false);
+    const [openDeductionGroups, setOpenDeductionGroups] = useState<number[]>([0, 1]);
     const [details, setDetails] = useState({
         brand: 'Apple',
         model: 'iPhone 14',
@@ -896,24 +896,35 @@ const BuybackInspection = () => {
 
                         <section className="bi-final-card bi-final-tests">
                             <div className="bi-final-tests-head">
-                                <h3>Diagnostic Tests: 15 / 15 tests completed</h3>
+                                <div className="bi-final-tests-copy">
+                                    <span>Diagnostics Overview</span>
+                                    <h3>Diagnostic Tests: 15 / 15 tests completed</h3>
+                                </div>
                                 <span className="bi-final-badge">
                                     <FaCheckCircle size={13} />
                                     Completed
                                 </span>
                             </div>
-                            <div className="bi-final-stats">
-                                <div className="bi-final-stat bi-final-stat--pass">
-                                    <strong>13</strong>
-                                    <span>Passed</span>
+                            <div className="bi-final-diagnostics-results">
+                                <div className="bi-final-donut" role="img" aria-label="15 diagnostic tests: 13 passed and 2 failed">
+                                    <span>15</span>
                                 </div>
-                                <div className="bi-final-stat bi-final-stat--fail">
-                                    <strong>2</strong>
-                                    <span>Failed</span>
-                                </div>
-                                <div className="bi-final-stat bi-final-stat--pending">
-                                    <strong>0</strong>
-                                    <span>Pending</span>
+                                <div className="bi-final-stats">
+                                    <div className="bi-final-stat bi-final-stat--pass">
+                                        <FiTrendingUp size={17} />
+                                        <strong>13</strong>
+                                        <span>Passed</span>
+                                    </div>
+                                    <div className="bi-final-stat bi-final-stat--fail">
+                                        <FiAlertTriangle size={17} />
+                                        <strong>2</strong>
+                                        <span>Failed</span>
+                                    </div>
+                                    <div className="bi-final-stat bi-final-stat--pending">
+                                        <FiClock size={17} />
+                                        <strong>0</strong>
+                                        <span>Pending</span>
+                                    </div>
                                 </div>
                             </div>
                         </section>
@@ -936,50 +947,67 @@ const BuybackInspection = () => {
                             </ul>
                         </section>
 
-                        <section className="bi-final-card">
-                            <h3 className="bi-final-title">Deduction Breakdown</h3>
-                            {DEDUCTION_GROUPS.map((group) => (
-                                <div className="bi-deduct-group" key={group.title}>
-                                    <div className="bi-deduct-row">
-                                        <span>{group.title}</span>
-                                        <strong>{group.total}</strong>
-                                    </div>
-                                    {group.items.length > 0 && (
-                                        <ul className="bi-deduct-items">
-                                            {group.items.map((item) => (
-                                                <li key={item.label}>
-                                                    <span>{item.label}</span>
-                                                    <strong>{item.amount}</strong>
-                                                </li>
+                        <section className="bi-final-card bi-deduction-card">
+                            <h3 className="bi-final-title bi-deduct-title">
+                                <span className="bi-deduct-title-icon" aria-hidden="true">
+                                    <FiShield size={22} strokeWidth={1.8} />
+                                    <FaCheck size={9} />
+                                </span>
+                                Deduction Breakdown
+                            </h3>
+                            <div className="bi-deduct-sections">
+                                {DEDUCTION_GROUPS.map((group, index) => (
+                                    <div className="bi-deduct-group" key={group.title}>
+                                        <button
+                                            type="button"
+                                            className="bi-deduct-heading"
+                                            aria-expanded={openDeductionGroups.includes(index)}
+                                            onClick={() => setOpenDeductionGroups((open) => (
+                                                open.includes(index) ? open.filter((item) => item !== index) : [...open, index]
                                             ))}
-                                        </ul>
-                                    )}
-                                </div>
-                            ))}
+                                        >
+                                            <span className={`bi-deduct-icon bi-deduct-icon--${index}`} aria-hidden="true">
+                                                {index === 0 ? <FiSliders size={17} strokeWidth={2} /> : <FiActivity size={17} strokeWidth={2} />}
+                                            </span>
+                                            <div className="bi-deduct-heading-copy"><strong>{group.title}</strong><span>{group.subtitle}</span></div>
+                                            <div className="bi-deduct-total"><strong>{group.total}</strong><span>{group.percentage}</span></div>
+                                            <span className={`bi-deduct-chevron${openDeductionGroups.includes(index) ? ' is-open' : ''}`} aria-hidden="true">⌄</span>
+                                        </button>
+                                        {openDeductionGroups.includes(index) && (
+                                            <ul className="bi-deduct-items">
+                                                {group.items.map((item) => (
+                                                    <li key={item.label}>
+                                                        <span className="bi-deduct-x" aria-hidden="true">×</span>
+                                                        <span className="bi-deduct-item-label">{item.label}</span>
+                                                        <span className={`bi-deduct-condition${index === 1 ? ' bi-deduct-condition--test' : ''}`}>{item.condition}</span>
+                                                        <strong>{item.amount}</strong>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        )}
+                                    </div>
+                                ))}
+                            </div>
                         </section>
                     </div>
 
                     <section className="bi-final-offer">
-                        <div className="bi-final-offer-left">
-                            <span className="bi-final-offer-label">Final Offer Price</span>
-                            <strong className="bi-final-offer-price">₹19,026.00</strong>
-                            <span className="bi-final-ready">
-                                <FaCheck size={11} />
-                                Final buyback offer is ready.
-                            </span>
-                        </div>
-                        <div className="bi-final-offer-right">
-                            <div className="bi-final-offer-row">
-                                <span>Base Price</span>
-                                <strong>₹28,600.00</strong>
+                        <h3 className="bi-final-title">Final Buyback Offer</h3>
+                        <div className="bi-final-offer-content">
+                            <div className="bi-final-offer-col">
+                                <div className="bi-final-offer-row"><span>Base Price</span><strong>₹28,600.00</strong></div>
+                                <div className="bi-final-offer-row bi-final-offer-deduction"><span>Manual Deduction</span><strong>- ₹2,574.00</strong></div>
+                                <div className="bi-final-offer-row bi-final-offer-deduction"><span>Model-Region Deduction</span><strong>- ₹1,000.00</strong></div>
                             </div>
-                            <div className="bi-final-offer-row">
-                                <span>Total Deductions</span>
-                                <strong>- ₹9,574.00</strong>
+                            <div className="bi-final-offer-col">
+                                <div className="bi-final-offer-row"><span>Initial Offer</span><strong>₹25,026.00</strong></div>
+                                <div className="bi-final-offer-row bi-final-offer-deduction"><span>Diagnostic Deduction</span><strong>- ₹6,000.00</strong></div>
+                                <div className="bi-final-offer-row bi-final-offer-deduction"><span>Total Deduction</span><strong>- ₹9,574.00</strong></div>
                             </div>
-                            <div className="bi-final-offer-row bi-final-offer-total">
+                            <div className="bi-final-offer-total">
                                 <span>Final Offer Price</span>
                                 <strong>₹19,026.00</strong>
+                                <span className="bi-final-offer-sparkle" aria-hidden="true">✦</span>
                             </div>
                         </div>
                     </section>
