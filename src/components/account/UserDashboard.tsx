@@ -1,15 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import "@/styles/UserDashboard.css";
 import { toast } from 'react-toastify';
-import {
-    FiUser,
-    FiShoppingBag,
-    FiMapPin,
-    FiCreditCard,
-    FiLock,
-    FiLogOut,
-    FiEdit2
-} from "react-icons/fi";
+import AccountSidebar from './AccountSidebar';
 import { userAPI } from '@/services/api';
 import { useDispatch } from 'react-redux';
 import { logout, updateProfileThunk } from '@/redux/features/authSlice';
@@ -17,7 +9,6 @@ import { AppDispatch, RootState } from '@/redux/store';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/navigation';
 import AddressList from '../address/AddressList';
-import Link from 'next/link';
 
 // Leading spaces are not allowed in any field
 const stripLeadingSpaces = (value: string) => value.replace(/^\s+/, '');
@@ -85,6 +76,15 @@ const UserDashboard = () => {
 
     const dispatch = useDispatch<AppDispatch>();
     const router = useRouter();
+
+    useEffect(() => {
+        const tab = new URLSearchParams(window.location.search).get('tab');
+        if (tab === 'address') {
+            setActiveTab('address');
+        } else if (tab === 'personal-info') {
+            setActiveTab('personal-info');
+        }
+    }, []);
 
     useEffect(() => {
         const fetchUserData = async () => {
@@ -253,52 +253,17 @@ const UserDashboard = () => {
             <div className="dashboard-main">
 
                 {/* Left Sidebar */}
-                <div className="dashboard-sidebar">
-                    <ul className="sidebar-menu">
-                        <li
-                            className={`sidebar-item ${activeTab === 'personal-info' ? 'active' : ''}`}
-                            onClick={() => setActiveTab('personal-info')}
-                        >
-                            <FiUser className="sidebar-icon" />
-                            Personal Information
-                        </li>
-                        {/* <li
-                            className={`sidebar-item ${activeTab === 'orders' ? 'active' : ''}`}
-                            onClick={() => setActiveTab('orders')}
-                        >
-                            <Link href={"/my-orders"}
-                                className="sidebar-link"
-                                onClick={() => setActiveTab('orders')}
-                            >
-                                <FiShoppingBag className="sidebar-icon" />
-                                    My Orders
-                            </Link>
-                        </li> */}
-                        <li
-                            className={`sidebar-item ${activeTab === 'address' ? 'active' : ''}`}
-                            onClick={() => setActiveTab('address')}
-                        >
-                            <FiMapPin className="sidebar-icon" />
-                            Manage Address
-                        </li>
-                        {/* <li
-                            className={`sidebar-item ${activeTab === 'payment' ? 'active' : ''}`}
-                            onClick={() => setActiveTab('payment')}
-                        >
-                            <FiCreditCard className="sidebar-icon" />
-                            Payment Method
-                        </li> */}
-
-                        <li
-                            className="sidebar-item"
-                            onClick={handleLogout}
-                            style={{ color: '#e74c3c' }}
-                        >
-                            <FiLogOut className="sidebar-icon" />
-                            Logout
-                        </li>
-                    </ul>
-                </div>
+                <AccountSidebar
+                    active={activeTab === 'address' ? 'address' : 'personal-info'}
+                    onNavigate={(tab) => {
+                        if (tab === 'buyback-inspection') {
+                            router.push('/buyback-inspection');
+                            return;
+                        }
+                        setActiveTab(tab);
+                    }}
+                    onLogout={handleLogout}
+                />
 
                 {/* Right Content Area */}
                 <div className="dashboard-content">
