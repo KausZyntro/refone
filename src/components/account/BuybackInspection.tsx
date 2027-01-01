@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import "@/styles/BuybackInspection.css";
 import { FaCheck, FaCheckCircle, FaApple } from "react-icons/fa";
 import {
@@ -15,7 +16,10 @@ import {
     FiChevronRight,
     FiCamera,
     FiImage,
-    FiInfo
+    FiInfo,
+    FiCopy,
+    FiShield,
+    FiClipboard
 } from "react-icons/fi";
 
 const STEPS = [
@@ -568,6 +572,33 @@ const VERIFIED_PARTS = [
     'Charging Port'
 ];
 
+const DONE_REASONS: {
+    label: string;
+    desc: string;
+    points?: number;
+    amount: string;
+}[] = [
+    { label: 'Screen Inspection', desc: 'Moderate scratches', points: 15, amount: '- ₹8,580' },
+    { label: 'What is the condition of body / frame?', desc: 'Minor dents', points: 5, amount: '- ₹2,860' },
+    { label: 'What is the back glass condition?', desc: 'Minor scratches', points: 3, amount: '- ₹1,716' },
+    { label: 'Model Region (global)', desc: '(1.75%)', amount: '- ₹1,000' }
+];
+
+const NEXT_STEPS = [
+    {
+        title: 'Device Handover',
+        desc: 'Our executive will visit for doorstep pickup and quick physical handoff.'
+    },
+    {
+        title: 'Payment Transfer',
+        desc: '₹43,044 will be credited instantly to your registered payment method.'
+    },
+    {
+        title: 'Order Tracking',
+        desc: 'Track your pickup status in the My Orders section.'
+    }
+];
+
 const DEDUCTION_GROUPS: {
     title: string;
     total: string;
@@ -597,7 +628,9 @@ const DEDUCTION_GROUPS: {
 ];
 
 const BuybackInspection = () => {
+    const router = useRouter();
     const [step, setStep] = useState(5); // TEMP-PREVIEW
+    const [completed, setCompleted] = useState(false);
     const [details, setDetails] = useState({
         brand: 'Apple',
         model: 'iPhone 14',
@@ -622,7 +655,11 @@ const BuybackInspection = () => {
 
     useEffect(() => {
         window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
-    }, [step]);
+    }, [step, completed]);
+
+    const copyText = (text: string) => {
+        navigator.clipboard?.writeText(text).catch(() => {});
+    };
 
     const handleDetail = (field: keyof typeof details, value: string) => {
         setDetails((prev) => ({ ...prev, [field]: value }));
@@ -1240,6 +1277,156 @@ const BuybackInspection = () => {
         );
     };
 
+    if (completed) {
+        return (
+            <div className="bi-done">
+                <div className="bi-done-head">
+                    <div className="bi-done-head-left">
+                        <span className="bi-done-check"><FaCheck size={22} /></span>
+                        <div>
+                            <h1>Buyback Completed!</h1>
+                            <p>Your offer has been accepted and confirmed successfully.</p>
+                        </div>
+                    </div>
+                    <div className="bi-progress" aria-label="Completed">
+                        <div className="bi-progress-bars">
+                            {STEPS.map((item) => (
+                                <span key={item.id} className="active" />
+                            ))}
+                        </div>
+                        <span className="bi-progress-text">{STEPS.length} / {STEPS.length}</span>
+                    </div>
+                </div>
+
+                <div className="bi-done-grid">
+                    <div className="bi-done-col">
+                        <section className="bi-final-card">
+                            <h3 className="bi-done-title">Device Details</h3>
+                            <div className="bi-done-device">
+                                <div className="bi-done-device-img">
+                                    <Image
+                                        src="/images/iphone131.jpg"
+                                        alt={`${details.brand} ${details.model}`}
+                                        width={1000}
+                                        height={1000}
+                                    />
+                                </div>
+                                <div className="bi-done-device-info">
+                                    <h4>
+                                        {details.brand === 'Apple' && <FaApple size={15} />}
+                                        {details.brand} {details.model}
+                                    </h4>
+                                    <p>{details.storage} | {details.color}</p>
+                                    <p>
+                                        IMEI 1: {details.imei}
+                                        <button type="button" className="bi-copy" aria-label="Copy IMEI 1" onClick={() => copyText(details.imei)}>
+                                            <FiCopy size={13} />
+                                        </button>
+                                    </p>
+                                    <p>
+                                        IMEI 2: {details.imei2 || '--'}
+                                        <button type="button" className="bi-copy" aria-label="Copy IMEI 2" onClick={() => copyText(details.imei2)}>
+                                            <FiCopy size={13} />
+                                        </button>
+                                    </p>
+                                </div>
+                            </div>
+                            <div className="bi-done-assess">
+                                <span>Assessment Number</span>
+                                <strong>
+                                    REF-BB-20261231-OIQHHN
+                                    <button
+                                        type="button"
+                                        className="bi-copy"
+                                        aria-label="Copy assessment number"
+                                        onClick={() => copyText('REF-BB-20261231-OIQHHN')}
+                                    >
+                                        <FiCopy size={13} />
+                                    </button>
+                                </strong>
+                            </div>
+                        </section>
+
+                        <section className="bi-final-card">
+                            <h3 className="bi-done-title">
+                                <FiShield size={16} />
+                                Deduction Reasons
+                            </h3>
+                            <ul className="bi-done-reasons">
+                                {DONE_REASONS.map((reason) => (
+                                    <li key={reason.label}>
+                                        <div>
+                                            <strong>{reason.label}</strong>
+                                            <span>{reason.desc}</span>
+                                        </div>
+                                        <div className="bi-done-reason-right">
+                                            {reason.points !== undefined && (
+                                                <span className="bi-done-points">{reason.points}</span>
+                                            )}
+                                            <strong>{reason.amount}</strong>
+                                        </div>
+                                    </li>
+                                ))}
+                            </ul>
+                        </section>
+                    </div>
+
+                    <div className="bi-done-col">
+                        <section className="bi-final-card">
+                            <h3 className="bi-done-title">
+                                <FiClipboard size={16} />
+                                What Happens Next?
+                            </h3>
+                            <ol className="bi-done-next">
+                                {NEXT_STEPS.map((item, index) => (
+                                    <li key={item.title}>
+                                        <span className="bi-done-next-num">{index + 1}.</span>
+                                        <div>
+                                            <strong>{item.title}</strong>
+                                            <p>{item.desc}</p>
+                                        </div>
+                                    </li>
+                                ))}
+                            </ol>
+                        </section>
+
+                        <section className="bi-final-card">
+                            <h3 className="bi-done-title">Price Breakdown</h3>
+                            <div className="bi-done-price-row">
+                                <span>Base Price</span>
+                                <strong>₹57200</strong>
+                            </div>
+                            <div className="bi-done-price-row bi-done-price-row--deduct">
+                                <span>Total Deduction</span>
+                                <strong>-₹13,156 <em>(23.00%)</em></strong>
+                            </div>
+                            <div className="bi-done-price-row bi-done-price-row--deduct">
+                                <span>Model Region (global)</span>
+                                <strong>-₹1,000 <em>(1.75%)</em></strong>
+                            </div>
+                            <div className="bi-done-accepted">
+                                <div className="bi-done-accepted-left">
+                                    <span>Final Accepted Price</span>
+                                    <em>
+                                        <FaCheck size={10} />
+                                        Offer Accepted &amp; Confirmed
+                                    </em>
+                                </div>
+                                <strong>₹43,044</strong>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <div className="bi-done-footer">
+                    <button type="button" className="bi-btn-back" onClick={() => router.push('/my-account')}>
+                        Back to Dashboard
+                    </button>
+                </div>
+            </div>
+        );
+    }
+
     return (
         <div className={`bi-wrapper${step > 1 ? ' bi-wrapper--steps' : ''}`}>
             {/* Left stepper */}
@@ -1307,7 +1494,13 @@ const BuybackInspection = () => {
                     <button
                         type="button"
                         className="bi-btn-next"
-                        onClick={() => setStep((s) => Math.min(STEPS.length, s + 1))}
+                        onClick={() => {
+                            if (step === STEPS.length) {
+                                setCompleted(true);
+                            } else {
+                                setStep((s) => Math.min(STEPS.length, s + 1));
+                            }
+                        }}
                     >
                         {step === STEPS.length ? 'Accept & Complete Buyback' : 'Next: ' + STEPS[step].title}
                         <FiChevronRight size={16} />
